@@ -217,9 +217,10 @@ Deno.serve(async (req) => {
   /** Le lien de la personne (créé une seule fois, puis toujours le même) + le code, par e-mail ET SMS : règle du 26/11/2026,
    *  « le tout premier lien + code part par SMS + e-mail » (l'audit du 10/12 l'avait limité au bouton du bureau : remis).
    *  Seule la tâche planifiée l'appelle sans SMS. */
+  const codeTech = (): string => { const c = env('TECH_CODE'); if (!/^\d{4}$/.test(c)) throw new Error('Secret TECH_CODE manquant (4 chiffres).'); return c }
   async function nouveauLien(c: Contact, avecSms = true): Promise<{ lien: string; code: string; sms: boolean; email: boolean }> {
-    // code d'accès commun à tous les techniciens (demande du 25/11/2026) : 2600, modifiable par le secret TECH_CODE ; c'est le lien qui reste secret
-    const code = /^\d{4}$/.test(env('TECH_CODE')) ? env('TECH_CODE') : '2600'
+    // code d'accès commun à tous les techniciens : secret TECH_CODE (4 chiffres, obligatoire) ; c'est le lien qui reste secret
+    const code = codeTech()
     // 28/11/2026 (demande du propriétaire) : UN SEUL lien par personne, pour toujours. S'il existe, on le renvoie tel quel (jamais régénéré).
     let lien = await lienDe(c.id)
     if (!lien) {
@@ -754,7 +755,7 @@ Deno.serve(async (req) => {
           if (!c || !TYPES_LIEN.includes(c.type)) return json(404, { error: 'Personne introuvable.' })
           const lien = await lienDe(c.id)
           if (!lien) return json(404, { error: 'Pas de lien enregistré : cliquez sur « Envoyer son lien et son code ».' })
-          return json(200, { lien, code: /^\d{4}$/.test(env('TECH_CODE')) ? env('TECH_CODE') : '2600' })
+          return json(200, { lien, code: codeTech() })
         }
         if (b.action === 'crm_lien') {
           const c = uuid('contact') ? await contactDe(uuid('contact')) : undefined

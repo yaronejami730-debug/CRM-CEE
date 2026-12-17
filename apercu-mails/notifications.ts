@@ -60,7 +60,7 @@ const ROLES: { role: string; qui: string; liste: Notif[] }[] = [
     { quand: 'Météo du rendez-vous bascule (pluie ↔ beau)', canaux: ['email', 'sms'], titre: 'Météo du rendez-vous : D-26-0057', texte: messageAlerte({ numero: 'D-26-0057', plaque: 'CR-200-ZD', date: '2026-11-27', sens: 'pluie', probaMax: 70, pluieMm: 2.1, parkings: ['Parking Gare'], parkingActuel: false } as Parameters<typeof messageAlerte>[0]) },
   ] },
   { role: 'Technicien', qui: 'Le technicien (interne ou partenaire), WEB APP technicien /tech (pas l’app native iPhone/Android) : notification + e-mail, plus de SMS (sauf le tout premier lien et code).', liste: [
-    { quand: 'Ajouté dans Équipe (« Envoyer son lien et son code »)', canaux: ['email', 'sms'], titre: 'Votre app technicien', texte: 'Mail avec son lien et son code.', sms: smsTechnicien('lien', { lien: lienT, code: '2600' }), mail: 'tlien' },
+    { quand: 'Ajouté dans Équipe (« Envoyer son lien et son code »)', canaux: ['email', 'sms'], titre: 'Votre app technicien', texte: 'Mail avec son lien et son code.', sms: smsTechnicien('lien', { lien: lienT, code: '0000' }), mail: 'tlien' },
     { quand: 'Bureau : « Envoyer au technicien » (sans date)', canaux: ['push', 'email'], ...pt(texteNouvelle(R)), mail: 'tnouv' },
     { quand: 'Bureau valide une de ses dates, OU dossier avec technicien + date + heure (et à chaque changement de date)', canaux: ['push', 'email'], ...pt(texteConfirmee(R, debut)), mail: 'tconf' },
     { quand: '1 h après le début du rendez-vous (ex. RDV 14 h → 15 h), s’il manque des photos', canaux: ['push', 'email'], titre: '📸 Pensez aux photos', texte: 'Omar, n’oubliez pas de prendre les photos : de face avec la plaque, avant, pendant, après.' },
@@ -71,7 +71,7 @@ const ROLES: { role: string; qui: string; liste: Notif[] }[] = [
     { quand: 'Nouveau message du bureau dans la messagerie', canaux: ['push', 'email'], titre: 'Message du bureau', texte: 'Julie Dupont : nouveau message.', mail: 'tmsg' },
   ] },
   { role: 'Calibreur', qui: 'Le calibreur (un lien par entreprise), app /calibreur : même règle que le technicien : notification + e-mail.', liste: [
-    { quand: 'Ajouté dans Équipe', canaux: ['email', 'sms'], titre: 'Votre espace calibreur', texte: 'Mail avec son lien et son code.', sms: smsCalibreur('lien', { lien: lienC, code: '2600' }), mail: 'clien' },
+    { quand: 'Ajouté dans Équipe', canaux: ['email', 'sms'], titre: 'Votre espace calibreur', texte: 'Mail avec son lien et son code.', sms: smsCalibreur('lien', { lien: lienC, code: '0000' }), mail: 'clien' },
     { quand: 'Bureau envoie le véhicule au calibreur', canaux: ['push', 'email'], titre: 'Nouveau véhicule à calibrer', texte: 'CR-200-ZD · ven. 27/11 à 14 h', mail: 'cnouv' },
     { quand: '15 min après l’heure prévue, si pas de rapport', canaux: ['push', 'email'], titre: 'Rapport de calibrage', texte: 'Envoyez le rapport PDF : répondez au mail ou déposez-le dans l’app.', mail: 'crapp' },
   ] },

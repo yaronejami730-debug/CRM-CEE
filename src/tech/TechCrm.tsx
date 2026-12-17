@@ -509,7 +509,7 @@ export default function TechCrm({ dossier, onChange }: { dossier: { id: string; 
       </div>
       </>}
       {creer && <NouveauTech onAnnuler={() => setCreer(false)} onCree={(id) => { setCreer(false); setChoix(id); void lire(); setMsg({ ok: true, t: 'Technicien créé. Cliquez sur « Envoyer au technicien » : il reçoit son lien et son code par SMS, puis l’intervention.' }) }} />}
-      {!dossier.tech_envoye_at && !creer && <p className="muted small">Au premier envoi, le technicien reçoit par SMS (et e-mail) son lien et son code 2600, puis la notification de l’intervention.</p>}
+      {!dossier.tech_envoye_at && !creer && <p className="muted small">Au premier envoi, le technicien reçoit par SMS (et e-mail) son lien et son code d’accès, puis la notification de l’intervention.</p>}
       {actuel && dossier.tech_envoye_at && <p className="muted small">Envoyé à {nomTech(actuel)} le {fmt({ day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(dossier.tech_envoye_at))}.</p>}
 
       {creneauxVus.length > 0 && <>

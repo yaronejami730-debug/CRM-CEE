@@ -273,7 +273,7 @@ Ouvrir sur **iPhone d'abord** : c'est là que les problèmes de cache et de mani
 
 ### Technicien : `/tech/<jeton>/` (lecture seule pour nous : on regarde, on ne modifie pas)
 
-- Ouvrir le lien d'un technicien de test, code 2600 : liste des interventions, une intervention, prise de photo par la caméra, bouton Lire du guide (`/guide` = PDF).
+- Ouvrir le lien d'un technicien de test, avec son code : liste des interventions, une intervention, prise de photo par la caméra, bouton Lire du guide (`/guide` = PDF).
 - Depuis l'icône de l'écran d'accueil (« EPB Technicien ») : elle rouvre bien `/tech/<jeton>/`, en plein écran.
 
 ### Calibreur : `/calibreur/<jeton>/` (même page `tech.html`, même lecture seule)

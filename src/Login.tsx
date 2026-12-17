@@ -98,7 +98,7 @@ export default function Login() {
           <div className="login-ou"><span>ou</span></div>
           {/* 16/12/2026 (propriétaire : « le code doit différencier les liens depuis /crm, là ça ne marche pas ») : le code est TOUJOURS demandé.
               Avant, un appareil qui avait déjà ouvert un lien y repartait directement (lienPret), sans jamais afficher le champ du code :
-              impossible d'ouvrir un autre lien avec son code (2652 pour le lien nominatif, 2600 pour le principal). */}
+              impossible d'ouvrir un autre lien avec son code. */}
           <button type="button" className="btn lg login-code" onClick={() => { setParCode(true); setError('') }}>🔢 Se connecter avec le code d’accès</button>
         </form>)}
       </section>
