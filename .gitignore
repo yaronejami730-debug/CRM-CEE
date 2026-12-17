@@ -9,3 +9,7 @@ supabase/.temp
 .DS_Store
 !.env.production
 .claude/worktrees
+
+# secrets du serveur (jamais dans le dépôt)
+supabase/secrets.local.env
+supabase/acces.local.sql
