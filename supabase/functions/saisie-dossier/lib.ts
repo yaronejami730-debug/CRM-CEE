@@ -64,6 +64,9 @@ export type Requete = { action: 'info'; token: string }
   | { action: 'cadeau_regle'; token: string; session: string; id: string; fait: boolean }
   // 15/12/2026 : adresse d'intervention saisie à la main (jamais copiée de l’avis d’impôt) ; vide = effacée
   | { action: 'souhaits'; token: string; session: string; id: string; souhaits: { date: string; moment: string }[] }
+  | { action: 'pose_infos'; token: string; session: string; id: string; poseur: string | null; date: string | null }
+  | { action: 'pose'; token: string; session: string; id: string; date: string | null; heure: string | null; fin: string | null; poseur: string | null }
+  | { action: 'constapp'; token: string; session: string; id: string }
   | { action: 'adresse_rdv'; token: string; session: string; id: string; adresse: string | null; lat: number | null; lon: number | null; insee: string | null; commune: string | null }
   | { action: 'pieces'; token: string; session: string; id: string }
   | { action: 'avis'; token: string; session: string; id: string }
@@ -192,7 +195,7 @@ export function parseRequete(raw: string, now = new Date()): { ok: true; req: Re
     if (!hote || endpoint.length > 1000 || !PUSH_HOTES.test(hote) || !b64u(p256dh, 40, 200) || !b64u(auth, 10, 100)) return { ok: false, error: 'Abonnement invalide.' }
     return { ok: true, req: { action: 'abonner', token: o.token, session, sub: { endpoint, p256dh: p256dh as string, auth: auth as string } } }
   }
-  if (o.action === 'fiche' || o.action === 'resume' || o.action === 'messages' || o.action === 'ecrire' || o.action === 'annuler_message' || o.action === 'piece' || o.action === 'renvoyer' || o.action === 'etape' || o.action === 'circonstances' || o.action === 'calibrage' || o.action === 'rdv' || o.action === 'rappel' || o.action === 'rappel_annuler' || o.action === 'principe' || o.action === 'cadeau' || o.action === 'merci' || o.action === 'facturer' || o.action === 'cession' || o.action === 'cadeau_regle' || o.action === 'adresse_rdv' || o.action === 'souhaits' || o.action === 'lieu' || o.action === 'photos_client' || o.action === 'pieces' || o.action === 'avis') {
+  if (o.action === 'pose_infos' || o.action === 'pose' || o.action === 'constapp' || o.action === 'fiche' || o.action === 'resume' || o.action === 'messages' || o.action === 'ecrire' || o.action === 'annuler_message' || o.action === 'piece' || o.action === 'renvoyer' || o.action === 'etape' || o.action === 'circonstances' || o.action === 'calibrage' || o.action === 'rdv' || o.action === 'rappel' || o.action === 'rappel_annuler' || o.action === 'principe' || o.action === 'cadeau' || o.action === 'merci' || o.action === 'facturer' || o.action === 'cession' || o.action === 'cadeau_regle' || o.action === 'adresse_rdv' || o.action === 'souhaits' || o.action === 'lieu' || o.action === 'photos_client' || o.action === 'pieces' || o.action === 'avis') {
     if (typeof o.id !== 'string' || !UUID.test(o.id)) return { ok: false, error: 'Dossier introuvable.' }
     const id = o.id.toLowerCase()
     if (o.action === 'circonstances') { if (typeof o.texte === 'string') { const v = verifierCirconstances(o.texte); if (!v.ok) return { ok: false, error: `Circonstances : ${v.raison}` } } }
@@ -237,6 +240,18 @@ export function parseRequete(raw: string, now = new Date()): { ok: true; req: Re
       const ok = l.slice(0, 12).filter((x): x is { date: string; moment: string } => !!x && typeof x === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String((x as { date?: unknown }).date)) && /^\d{2}:\d{2}$/.test(String((x as { moment?: unknown }).moment)))
         .map((x) => ({ date: x.date, moment: x.moment }))
       return { ok: true, req: { action: 'souhaits', token: o.token, session, id, souhaits: ok } }
+    }
+    // 17/12/2026 (Eco Habitat) : pose fixée depuis le CRM (date, heure, poseur ; confirmée d'office) et lien ConstApp
+    if (o.action === 'constapp') return { ok: true, req: { action: 'constapp', token: o.token, session, id } }
+    if (o.action === 'pose_infos' || o.action === 'pose') {
+      const D = (x: unknown) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null
+      const T = (x: unknown) => typeof x === 'string' && /^\d{2}:\d{2}$/.test(x) ? x : null
+      const U = (x: unknown) => typeof x === 'string' && UUID.test(x) ? x.toLowerCase() : null
+      if (o.action === 'pose_infos') return { ok: true, req: { action: 'pose_infos', token: o.token, session, id, poseur: U(o.poseur), date: D(o.date) } }
+      const date = D(o.date), poseur = U(o.poseur)
+      if (o.date != null && !date) return { ok: false, error: 'Date de pose invalide.' }
+      if (date && !poseur) return { ok: false, error: 'Choisissez le poseur.' }
+      return { ok: true, req: { action: 'pose', token: o.token, session, id, date, heure: date ? T(o.heure) : null, fin: date ? T(o.fin) : null, poseur } }
     }
     if (o.action === 'adresse_rdv') {
       const a = typeof o.adresse === 'string' ? o.adresse.replace(/[\u0000-\u001F]/g, ' ').trim().slice(0, 200) : ''
@@ -310,19 +325,13 @@ export function parseRequete(raw: string, now = new Date()): { ok: true; req: Re
 
 /** 02/12/2026 : ce que la saisie peut redemander au client (même nom que dans son espace) */
 export const PHOTOS_DEMANDABLES: Record<string, string> = {
-  cl_bris_2: 'la photo en gros plan de l’impact',
-  cl_bris_3: 'la photo du kilométrage (compteur)',
-  cl_bris_1: 'la photo de la voiture de face, plaque visible (plan large)',
   cl_carte_grise: 'l’avis d’impôt',
   cl_memo_assurance: 'la taxe foncière',
+  cl_identite: 'la carte d’identité',
 }
 
-/** 09/12/2026 : mêmes noms, adaptés à ce que la saisie a coché (custode, vitre gauche, lunette…) */
-export const photosDemandables = (zn: Zone): Record<string, string> => ({
-  ...PHOTOS_DEMANDABLES,
-  cl_bris_2: `la photo en ${courtGrosPlan(zn).replace(/^le /, '')}`,
-  cl_bris_1: `la photo d’ensemble : ${courtPlanLarge(zn)}`,
-})
+/** 17/12/2026 (Eco Habitat) : plus de photos du véhicule, seulement les 3 documents */
+export const photosDemandables = (_zn: Zone): Record<string, string> => ({ ...PHOTOS_DEMANDABLES })
 
 /** 01/12/2026 : longueur minimale des circonstances (une vraie phrase, pas « bris ») */
 // 02/12/2026 : règles partagées (vraies circonstances, lieu = ville ou code postal)

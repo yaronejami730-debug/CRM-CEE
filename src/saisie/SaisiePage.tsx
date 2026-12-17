@@ -41,6 +41,8 @@ import InstallerApp from './InstallerApp'
 import QualifCee from './QualifCee'
 import { QUALIF_VIDE, zoneDe, type Qualif } from '../../supabase/functions/_shared/cee'
 import QualifResume from '../dossiers/QualifResume'
+import PoseCee, { type PoseApi } from '../dossiers/PoseCee'
+import ConstAppBouton from '../dossiers/ConstAppBouton'
 import type { Dossier } from '../dossiers/types'
 import { OuiNon } from '../ui/Choix'
 import ApercuPiece, { IconeAttestation, IconeCarteGrise, IconePhotos } from './ApercuPiece'
@@ -72,7 +74,7 @@ const dateFr = (d: string | null | undefined) => (d ? d.slice(0, 10).split('-').
 interface Ligne extends LigneRecherche { id: string; numero: string | null; client_prenom: string | null; client_nom: string | null; client_telephone: string | null; statut: string; created_at: string; etape_bureau?: string | null
   rg_dossier?: string | null; date_intervention?: string | null; heure_intervention?: string | null
   /** 15/12/2026 (SQL 158) */ alerte_plaque?: string | null; cession_signee?: boolean | null; /** SQL 162 */ verif_bdg?: 'ok' | 'assure_attente' | 'attente' | 'refuse' | null }
-type PieceFiche = { ref: string; quoi: 'carte_grise' | 'attestation' | 'photo'; mime: string; slot?: string; recu?: string; prise?: string | null; mode?: string | null }
+type PieceFiche = { ref: string; quoi: 'carte_grise' | 'attestation' | 'identite' | 'photo'; mime: string; slot?: string; recu?: string; prise?: string | null; mode?: string | null }
 type DemandeFiche = { slot: string; le: string; message: string | null; recu: string | null }
 interface Fiche {
   dossier: Ligne & { client_email: string | null; client_adresse: string | null; rdv_adresse?: string | null; rdv_commune?: string | null; elements_endommages: string[] | null; contexte_sinistre: string | null; date_sinistre: string | null; date_declaration: string | null; lieu_sinistre?: string | null
@@ -1106,6 +1108,12 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
   const [ouvre, setOuvre] = useState<null | 'espace' | 'docs'>(null)
   const cessionSaisie = useMemo(() => ({ lire: () => appel<{ signee: boolean | null }>({ action: 'cession', token, session, id }), repondre: async (v: boolean) => { await appel({ action: 'cession', token, session, id, valeur: v }) } }), [token, session, id])
   const charger = useCallback(() => appel<Fiche>({ action: 'fiche', token, session, id }).then(setFiche).catch((e: Error) => setErr(e.message)), [token, session, id, setFiche])
+  // 17/12/2026 (Eco Habitat) : la pose fixée depuis cet écran (lien CRM) passe par saisie-dossier
+  const poseApi = useMemo<PoseApi>(() => ({
+    poseurs: async () => (await appel<{ poseurs: { id: string; label: string; ville: string | null }[] }>({ action: 'pose_infos', token, session, id })).poseurs,
+    autres: async (poseur, date) => (await appel<{ autres: Parameters<PoseApi['autres']> extends never ? never : Awaited<ReturnType<PoseApi['autres']>> }>({ action: 'pose_infos', token, session, id, poseur, date })).autres,
+    enregistrer: async (v) => { await appel({ action: 'pose', token, session, id, ...(v ? { date: v.date, heure: v.heure, fin: v.fin, poseur: v.poseur } : { date: null }) }); return true },
+  }), [token, session, id])
   useEffect(() => { const f = () => void charger(); window.addEventListener('cession-maj', f); return () => window.removeEventListener('cession-maj', f) }, [charger])
   useEffect(() => surMajBdg((m) => { if (m.id === id) void charger() }), [id, charger])   // 16/12/2026 : Vérif BDG en direct   // 15/12/2026 : bandeau cession à jour
   // 02/12/2026 : photos et documents du client en direct (sans recharger) : toutes les 8 s s'il y a une demande en attente, sinon toutes les 30 s
@@ -1158,9 +1166,9 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
     } catch (e) { setAjoutMsg({ ok: false, text: (e as Error).message || 'Envoi impossible. Réessayez.' }) }
     setAjout(''); void charger()
   }
-  const piece = (quoi: 'carte_grise' | 'attestation', nom: string) => {
+  const piece = (quoi: 'carte_grise' | 'attestation' | 'identite', nom: string) => {
     const p = f?.pieces.find((x) => x.quoi === quoi)
-    const slot = quoi === 'carte_grise' ? 'cl_carte_grise' : 'cl_memo_assurance'
+    const slot = quoi === 'carte_grise' ? 'cl_carte_grise' : quoi === 'identite' ? 'cl_identite' : 'cl_memo_assurance'
     // 02/12/2026 : une carte par pièce — icône, nom, état, actions
     return <div className={`pc2${p ? ' ok' : ' absent'}`}>
       <div className="pc2-tete"><span className="pc2-ic" aria-hidden="true">{quoi === 'carte_grise' ? <IconeCarteGrise /> : <IconeAttestation />}</span>
@@ -1174,7 +1182,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
   }
   const photos = f?.pieces.filter((x) => x.quoi === 'photo') ?? []
   // toutes les demandes de l'équipe (30 derniers jours), la plus récente en premier
-  const demandesVues = [...(f?.demandes ?? [])].filter((x) => x.slot.startsWith('cl_bris')).sort((a, b) => b.le.localeCompare(a.le))   // seulement les photos redemandées
+  const demandesVues = [...(f?.demandes ?? [])].filter((x) => x.slot.startsWith('cl_')).sort((a, b) => b.le.localeCompare(a.le))   // seulement les photos redemandées
   // 02/12/2026 : une photo du LIEN (ce que le client a envoyé de lui-même) : la version d'avant toute demande de l'équipe
   const carteLien = (slot: string) => {
     const nom = NOM_PHOTO[slot]!, dem = (f?.demandes ?? []).find((x) => x.slot === slot)
@@ -1216,14 +1224,11 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           <div style={{ margin: '6px 0 0' }}><EtapeChip etape={f.etape} /></div>
           <div id="zone-pieces" className="zone">
           <h2>Ses documents</h2>
-          <p className="muted small" style={{ margin: '-4px 0 6px' }}>Ce que le client a envoyé dans son lien (ou ajouté par vous). Les photos redemandées sont plus bas.</p>
+          <p className="muted small" style={{ margin: '-4px 0 6px' }}>Ce que le client a envoyé dans son lien (ou ajouté par vous). Documents chiffrés, supprimés 6 mois après la pose.</p>
           <div className="saisie-pieces">
             {piece('carte_grise', 'Avis d’impôt')}
             {piece('attestation', 'Taxe foncière')}
-          </div>
-          <h3 className="pc2-sous-titre">Photos du bris de glace</h3>
-          <div className="saisie-pieces saisie-photos3">
-            {['cl_bris_2', 'cl_bris_1', 'cl_bris_3'].map((slot) => carteLien(slot))}
+            {piece('identite', 'Carte d’identité')}
           </div>
           <input ref={fichierRef} type="file" hidden onChange={(e) => { const x = e.target.files?.[0]; e.target.value = ''; if (x) void ajouter(x) }} />
           {ajoutMsg && <p className={ajoutMsg.ok ? 'okmsg' : 'error'} role="status">{ajoutMsg.text}</p>}
@@ -1287,8 +1292,11 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           <div id="zone-rdv-bloc" className="zone">
           {/* 15/12/2026 (propriétaire) : le calibrage (oui / non) se renseigne dans le CRM, pas dans la saisie (elle ne peut pas le savoir) */}
           {/* 10/12/2026 : la saisie propose le rendez-vous (souhaits de la cliente → calibreur → technicien) ; la saisie confirme (le CRM peut aussi) */}
-          {/* 17/12/2026 (Eco Habitat) : la pose se fixe dans le CRM ; la saisie la voit seulement */}
-          {ligne('Pose', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}
+          {/* 17/12/2026 (Eco Habitat) : la pose se fixe dans le CRM (lien au menu complet, code CRM) ; les télépros la voient seulement */}
+          {VUES_LIEN === null ? <div className="card step-card"><h2>📅 La pose</h2>
+            <PoseCee dossier={d as unknown as Dossier} onChange={() => void charger()} api={poseApi} />
+            <ConstAppBouton dossierId={id} lienVia={async () => (await appel<{ lien?: string }>({ action: 'constapp', token, session, id })).lien ?? null} />
+          </div> : ligne('Pose', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}
           </div>
         </>}
       </div>
@@ -2076,10 +2084,10 @@ function AvisGoogle({ envoyer, email }: { envoyer: () => Promise<string>; email:
 }
 
 /** 02/12/2026 : redemander au client une ou plusieurs photos / pièces (e-mail + SMS avec son lien ; marquées « à refaire » dans son espace) */
-const aDemander = (z: Zone): { k: string; nom: string; aide: string; ic: string; photo: boolean }[] => [
-  { k: 'cl_bris_2', nom: z.court === 'pare-brise' ? 'Gros plan de l’impact' : grosPlan(z), aide: z.court === 'pare-brise' ? 'L’impact bien net, de près' : `Les dégâts sur ${z.nom}, de près`, ic: '🔍', photo: true },
-  { k: 'cl_bris_3', nom: 'Kilométrage', aide: 'Le compteur du tableau de bord', ic: '⏱️', photo: true },
-  { k: 'cl_bris_1', nom: 'Plan large', aide: aidePlanLarge(z), ic: '🚗', photo: true },
+const aDemander = (_z: Zone): { k: string; nom: string; aide: string; ic: string; photo: boolean }[] => [
+  { k: 'cl_carte_grise', nom: 'Avis d’impôt', aide: 'Le dernier avis d’impôt, toutes les pages', ic: '🧾', photo: true },
+  { k: 'cl_memo_assurance', nom: 'Taxe foncière', aide: 'La dernière taxe foncière', ic: '🏠', photo: true },
+  { k: 'cl_identite', nom: 'Carte d’identité', aide: 'Recto et verso, lisible', ic: '🪪', photo: true },
 ]
 function DemanderPhotos({ envoyer, zone }: { envoyer: (slots: string[], note: string) => Promise<string>; zone: Zone }) {
   const A_DEMANDER = aDemander(zone)
@@ -2087,12 +2095,12 @@ function DemanderPhotos({ envoyer, zone }: { envoyer: (slots: string[], note: st
   const photos = A_DEMANDER.filter((x) => x.photo).map((x) => x.k)
   const toutes = photos.every((p) => choix.includes(p))
   const bascule = (k: string) => setChoix((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]))
-  if (!ouvert) return <>{msg && <p className={msg.ok ? 'okmsg' : 'error'} role="status">{msg.t}</p>}<button type="button" className="btn saisie-renvoyer" onClick={() => { setOuvert(true); setMsg(null) }}>📷 Demander des photos au client</button></>
+  if (!ouvert) return <>{msg && <p className={msg.ok ? 'okmsg' : 'error'} role="status">{msg.t}</p>}<button type="button" className="btn saisie-renvoyer" onClick={() => { setOuvert(true); setMsg(null) }}>📄 Redemander un document au client</button></>
   return (
     <div className="dp">
       <div className="dp-tete">
         <div><b>Que demander au client ?</b><span>Touchez une ou plusieurs pièces.</span></div>
-        <button type="button" className="dp-tout" onClick={() => setChoix((c) => (toutes ? c.filter((x) => !photos.includes(x)) : [...new Set([...c, ...photos])]))}>{toutes ? 'Retirer les 3 photos' : 'Les 3 photos'}</button>
+        <button type="button" className="dp-tout" onClick={() => setChoix((c) => (toutes ? c.filter((x) => !photos.includes(x)) : [...new Set([...c, ...photos])]))}>{toutes ? 'Tout décocher' : 'Les 3 documents'}</button>
       </div>
       <div className="dp-grille" role="group" aria-label="Pièces à demander">{A_DEMANDER.map((x) => {
         const on = choix.includes(x.k)

@@ -520,7 +520,7 @@ Deno.serve(async (req) => {
       return json(req, 200, { conversations })
     }
     // Fiche, messages, pièces : tout dossier du CRM non purgé
-    if (p.req.action === 'fiche' || p.req.action === 'resume' || p.req.action === 'messages' || p.req.action === 'ecrire' || p.req.action === 'annuler_message' || p.req.action === 'piece' || p.req.action === 'renvoyer' || p.req.action === 'etape' || p.req.action === 'circonstances' || p.req.action === 'calibrage' || p.req.action === 'rdv' || p.req.action === 'rappel' || p.req.action === 'rappel_annuler' || p.req.action === 'principe' || p.req.action === 'cadeau' || p.req.action === 'merci' || p.req.action === 'facturer' || p.req.action === 'cession' || p.req.action === 'cadeau_regle' || p.req.action === 'adresse_rdv' || p.req.action === 'souhaits' || p.req.action === 'lieu' || p.req.action === 'photos_client' || p.req.action === 'pieces' || p.req.action === 'avis') {
+    if (p.req.action === 'pose_infos' || p.req.action === 'pose' || p.req.action === 'constapp' || p.req.action === 'fiche' || p.req.action === 'resume' || p.req.action === 'messages' || p.req.action === 'ecrire' || p.req.action === 'annuler_message' || p.req.action === 'piece' || p.req.action === 'renvoyer' || p.req.action === 'etape' || p.req.action === 'circonstances' || p.req.action === 'calibrage' || p.req.action === 'rdv' || p.req.action === 'rappel' || p.req.action === 'rappel_annuler' || p.req.action === 'principe' || p.req.action === 'cadeau' || p.req.action === 'merci' || p.req.action === 'facturer' || p.req.action === 'cession' || p.req.action === 'cadeau_regle' || p.req.action === 'adresse_rdv' || p.req.action === 'souhaits' || p.req.action === 'lieu' || p.req.action === 'photos_client' || p.req.action === 'pieces' || p.req.action === 'avis') {
       const id = p.req.id
       if (p.req.action !== 'fiche' && p.req.action !== 'piece') {   // la fiche lit le dossier elle-même ; une pièce est lue avec son dossier_id (02/12/2026 : un aller-retour de moins)
         const a = await fetch(`${url}/rest/v1/dossiers?id=eq.${id}&purged_at=is.null&select=id&limit=1`, { headers: H })
@@ -528,7 +528,7 @@ Deno.serve(async (req) => {
       }
 
       // 02/12/2026 : les pièces du client (documents + photos du bris, toutes les versions) et les demandes en cours (« à refaire »)
-      type Piece = { ref: string; quoi: 'carte_grise' | 'attestation' | 'photo'; mime: string; slot?: string; recu?: string; prise?: string | null; mode?: string | null }
+      type Piece = { ref: string; quoi: 'carte_grise' | 'attestation' | 'identite' | 'photo'; mime: string; slot?: string; recu?: string; prise?: string | null; mode?: string | null }
       const lirePieces = async () => {
         const [ph, docs, rv] = await Promise.all([
           fetch(`${url}/rest/v1/photos?dossier_id=eq.${id}&origine=eq.client&select=id,step_key,server_time,device_time,capture_mode&order=server_time`, { headers: H }),
@@ -540,11 +540,11 @@ Deno.serve(async (req) => {
         const revues = rv.ok ? ((await rv.json()) as { slot: string; decision: string; message: string | null; created_at: string }[]) : []
         const derniere = (kind: string, step: string): Piece[] => {
           const doc = docsL.filter((x) => x.kind === kind).slice(-1)[0], ph1 = photos.filter((x) => x.step_key === step).slice(-1)[0]
-          const quoi = kind === 'carte_grise_client' ? 'carte_grise' : 'attestation'
+          const quoi = kind === 'carte_grise_client' ? 'carte_grise' : kind === 'identite_client' ? 'identite' : 'attestation'
           if (doc && (!ph1 || doc.created_at >= ph1.server_time)) return [{ ref: `doc:${doc.id}`, quoi, mime: doc.mime === 'application/pdf' ? 'application/pdf' : 'image/jpeg', slot: step, recu: doc.created_at }]
           return ph1 ? [{ ref: `photo:${ph1.id}`, quoi, mime: 'image/jpeg', slot: step, recu: ph1.server_time, prise: ph1.device_time }] : []
         }
-        const pieces: Piece[] = [...derniere('carte_grise_client', 'cl_carte_grise'), ...derniere('attestation_client', 'cl_memo_assurance'),
+        const pieces: Piece[] = [...derniere('carte_grise_client', 'cl_carte_grise'), ...derniere('attestation_client', 'cl_memo_assurance'), ...derniere('identite_client', 'cl_identite'),
           ...photos.filter((x) => x.step_key.startsWith('cl_bris')).map((x): Piece => ({ ref: `photo:${x.id}`, quoi: 'photo', mime: 'image/jpeg', slot: x.step_key, recu: x.server_time, prise: x.device_time, mode: x.capture_mode }))]
         // dernière demande « à refaire » par pièce, et si le client a renvoyé quelque chose depuis
         const dern = new Map<string, { slot: string; decision: string; message: string | null; created_at: string }>()
@@ -677,6 +677,34 @@ Deno.serve(async (req) => {
       if (p.req.action === 'souhaits') {   // 16/12/2026 (SQL 163)
         const r = await fetch(`${url}/rest/v1/dossiers?id=eq.${id}`, { method: 'PATCH', headers: { ...H, Prefer: 'return=minimal' }, body: JSON.stringify({ rdv_souhaits: p.req.souhaits.length ? p.req.souhaits : null }) })
         return r.ok ? json(req, 200, { ok: true }) : json(req, 502, { error: 'Dates non enregistrées. Réessayez.' })
+      }
+      // 17/12/2026 (Eco Habitat) : la pose et ConstApp, réservés au lien CRM (menu complet) : les télépros ne fixent pas les poses
+      if (p.req.action === 'pose_infos' || p.req.action === 'pose' || p.req.action === 'constapp') {
+        if (lien.vues !== null) return json(req, 403, { error: 'Réservé au CRM.' })
+        if (p.req.action === 'constapp') {
+          const r = await fetch(`${url}/functions/v1/fidealis`, { method: 'POST', headers: { Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lien', dossier: id }) }).catch(() => null)
+          const j = r ? ((await r.json().catch(() => ({}))) as { lien?: string; error?: string }) : {}
+          return r?.ok && j.lien ? json(req, 200, { lien: j.lien }) : json(req, 502, { error: j.error ?? 'ConstApp indisponible. Réessayez.' })
+        }
+        if (p.req.action === 'pose') {
+          const q = p.req
+          const r = await fetch(`${url}/rest/v1/dossiers?id=eq.${id}`, { method: 'PATCH', headers: { ...H, Prefer: 'return=minimal' },
+            body: JSON.stringify(q.date ? { date_intervention: q.date, heure_intervention: q.heure ?? '08:00', heure_fin_intervention: q.fin, creneau: 'Journée', tech_contact_id: q.poseur } : { date_intervention: null, heure_intervention: null, heure_fin_intervention: null, creneau: null }) })
+          return r.ok ? json(req, 200, { ok: true }) : json(req, 502, { error: 'Enregistrement impossible. Réessayez.' })
+        }
+        const q = p.req
+        const [pz, dz] = await Promise.all([
+          fetch(`${url}/rest/v1/contacts?type=in.(Technicien,%22Partenaire%20technicien%22)&statut=neq.Inactif&select=id,prenom,nom,entreprise,ville&order=entreprise,nom`, { headers: H }),
+          fetch(`${url}/rest/v1/dossiers?id=eq.${id}&select=client_adresse,rdv_lat,rdv_lon,tech_contact_id,date_intervention,heure_intervention`, { headers: H }),
+        ])
+        const poseurs = pz.ok ? ((await pz.json()) as { id: string; prenom: string | null; nom: string | null; entreprise: string | null; ville: string | null }[]).map((c) => ({ id: c.id, label: c.entreprise || [c.prenom, c.nom].filter(Boolean).join(' ') || 'Poseur', ville: c.ville })) : []
+        let autres: unknown[] = []
+        if (q.poseur && q.date) {
+          const j = new Date(`${q.date}T12:00:00Z`), du = new Date(j.getTime() - 3 * 864e5).toISOString().slice(0, 10), au = new Date(j.getTime() + 3 * 864e5).toISOString().slice(0, 10)
+          const a = await fetch(`${url}/rest/v1/dossiers?tech_contact_id=eq.${q.poseur}&id=neq.${id}&purged_at=is.null&date_intervention=gte.${du}&date_intervention=lte.${au}T23:59&select=id,numero,client_nom,client_adresse,date_intervention,heure_intervention,rdv_lat,rdv_lon&order=date_intervention`, { headers: H })
+          autres = a.ok ? await a.json() : []
+        }
+        return json(req, 200, { poseurs, autres, dossier: dz.ok ? ((await dz.json()) as unknown[])[0] ?? null : null })
       }
       if (p.req.action === 'adresse_rdv') {
         const q = p.req

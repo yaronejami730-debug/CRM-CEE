@@ -3,16 +3,17 @@
 import { useState } from 'react'
 import { supabase } from '../supabase'
 
-export default function ConstAppBouton({ dossierId }: { dossierId: string }) {
+export default function ConstAppBouton({ dossierId, lienVia }: { dossierId: string; lienVia?: () => Promise<string | null> }) {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
   async function ouvrir() {
     setBusy(true); setErr(null)
     const w = window.open('', '_blank')   // ouvert tout de suite (sinon bloqué par Safari), rempli ensuite
-    const { data, error } = await supabase.functions.invoke('fidealis', { body: { action: 'lien', dossier: dossierId } })
+    let lien: string | null | undefined
+    if (lienVia) lien = await lienVia().catch(() => null)
+    else { const { data, error } = await supabase.functions.invoke('fidealis', { body: { action: 'lien', dossier: dossierId } }); lien = error ? null : (data as { lien?: string } | null)?.lien }
     setBusy(false)
-    const lien = (data as { lien?: string } | null)?.lien
-    if (error || !lien) { w?.close(); setErr('ConstApp indisponible. Réessayez.'); return }
+    if (!lien) { w?.close(); setErr('ConstApp indisponible. Réessayez.'); return }
     if (w) w.location.href = lien; else window.location.href = lien
   }
   return (

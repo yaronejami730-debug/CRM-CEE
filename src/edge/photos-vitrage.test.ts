@@ -35,9 +35,9 @@ describe('photos selon ce que la saisie a coché (09/12/2026)', () => {
     // le CRM a changé le vitrage après la saisie : le dernier choix gagne
     expect(zoneDossier({ vitrage: 'vitre_avant_gauche', elements_endommages: ['Pare-brise'] }).court).toBe('vitre avant gauche')
   })
-  it('redemande de photos par la saisie', () => {
+  it('redemande par la saisie : seulement les 3 documents CEE (17/12/2026)', () => {
     const n = photosDemandables(zoneDossier({ elements_endommages: ['Vitre porte latérale avant - [Gauche]'] }))
-    expect(n.cl_bris_1).toBe('la photo d’ensemble : le côté gauche de la voiture, la vitre avant gauche en entier')
-    expect(n.cl_bris_2).toBe('la photo en gros plan de la vitre avant gauche cassée')
+    expect(Object.keys(n).sort()).toEqual(['cl_carte_grise', 'cl_identite', 'cl_memo_assurance'])
+    expect(n.cl_identite).toBe('la carte d’identité')
   })
 })
