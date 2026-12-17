@@ -66,3 +66,6 @@ verify_jwt = false
 
 [functions.pieces-purge]
 verify_jwt = false
+
+[functions.fidealis]
+verify_jwt = false

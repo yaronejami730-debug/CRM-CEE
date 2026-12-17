@@ -53,6 +53,7 @@ import VerifBdg from './VerifBdg'
 import { surMajBdg } from '../lib/bdgDirect'
 const DispatchSheet = lazy(() => import('../dispatch/DispatchSheet'))
 import PoseCee from './PoseCee'
+import ConstAppBouton from './ConstAppBouton'
 const PriseRdv = lazy(() => import('../rdv/PriseRdv'))
 const PhotosTech = lazy(() => import('../tech/TechCrm').then((m) => ({ default: m.PhotosTech })))
 const MessagerieTech = lazy(() => import('../tech/TechCrm').then((m) => ({ default: m.MessagerieTech })))
@@ -300,7 +301,7 @@ function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: s
           <section className="bloc" id="sec-commande"><h3>🔧 Commande et pose de la PAC</h3><CommandePac dossier={d} onChange={refresh} /></section>
           <section className="bloc" id="sec-appels"><h3>📞 Appels</h3>{!termine && <RappelCrm dossierId={d.id} email={d.client_email} />}<Appels dossierId={d.id} telephone={d.client_telephone} /></section>
           <section className="bloc" id="sec-infos"><h3>📋 Client et logement</h3><DossierForm dossier={d} techniciens={techniciens} calibreurs={calibreurs} onSave={save} /></section>
-          <section className="bloc" id="sec-prix"><h3>📅 La pose</h3><PoseCee dossier={d} onChange={refresh} /></section>
+          <section className="bloc" id="sec-prix"><h3>📅 La pose</h3><PoseCee dossier={d} onChange={refresh} /><ConstAppBouton dossierId={d.id} /></section>
           <section className="bloc bloc-cloture" id="sec-cloture"><h3>🔒 Clôture du dossier</h3>
             {termine
               ? <p>Dossier <b>{d.statut === 'Annulé' ? 'annulé' : 'clôturé'}</b>. Il est conservé <b>12 mois</b>, puis supprimé définitivement du serveur.</p>

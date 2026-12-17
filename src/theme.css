@@ -3742,3 +3742,4 @@ button.mc-p{cursor:pointer}button.mc-p:hover{border-color:#D6D3D1}
 .side-logo .logo-img{width:224px!important;max-width:100%;margin:0 auto!important;display:block}
 .pose-cee .pose-dist{background:#f6faf3;border:1px solid #dfe9d6;border-radius:10px;padding:8px 12px;margin:8px 0}
 .pose-cee .pose-dist ul{list-style:none;margin:6px 0 0;padding:0}.pose-cee .pose-dist li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-top:1px dashed #e3ecdb;font-size:14px}
+.constapp{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
