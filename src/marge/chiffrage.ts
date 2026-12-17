@@ -146,12 +146,12 @@ export function chiffrer(e: EntreeChiffrage, r: ReglagesChiffrage = CHIFFRAGE_DE
       lignes.push({ libelle: `${e.vitrageLibelle}${code}`, quantite: 1, basseHT: c2(pv * r.coefPiece!), hauteHT: c2(pv * r.coefPiece!),
         justification: `${origine(e.prix)} : ${eur(pv)} HT × coefficient pièce ${coefTxt(r.coefPiece!)}.` })
       lignes.push({ libelle: `Main-d’œuvre dépose / repose (${coefTxt(temps!)} h)`, quantite: temps!, basseHT: c2(temps! * r.tauxHoraireHT!), hauteHT: c2(temps! * r.tauxHoraireHT!),
-        justification: `Temps de pose ${coefTxt(temps!)} h × taux horaire ${eur(r.tauxHoraireHT!)} HT (grille Éco CEE).` })
+        justification: `Temps de pose ${coefTxt(temps!)} h × taux horaire ${eur(r.tauxHoraireHT!)} HT (grille Eco Habitat).` })
     } else {
       lignes.push({ libelle: `${e.vitrageLibelle} fourni et posé${code}`, quantite: 1, basseHT: c2(pv * r.coefMin), hauteHT: c2(pv * r.coefMax),
         justification: `${origine(e.prix)} : ${eur(pv)} HT × ${coefTxt(r.coefMin)} à ${coefTxt(r.coefMax)} (fourniture, dépose, repose).` })
     }
-    lignes.push({ libelle: 'Kit de collage (colle, primaire, activateur)', quantite: 1, basseHT: r.colleFactureHT, hauteHT: r.colleFactureHT, justification: `Forfait ingrédients de collage ${eur(r.colleFactureHT)} HT (grille Éco CEE).` })
+    lignes.push({ libelle: 'Kit de collage (colle, primaire, activateur)', quantite: 1, basseHT: r.colleFactureHT, hauteHT: r.colleFactureHT, justification: `Forfait ingrédients de collage ${eur(r.colleFactureHT)} HT (grille Eco Habitat).` })
     const ca = r.coefAccessoires
     for (const a of e.accessoires) lignes.push({ libelle: `${a.libelle}${a.reference ? ` (réf. ${a.reference})` : ''}`, quantite: 1,
       basseHT: c2(a.prixAchatHT * (ca ?? r.coefMin)), hauteHT: c2(a.prixAchatHT * (ca ?? r.coefMax)),

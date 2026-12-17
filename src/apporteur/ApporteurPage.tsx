@@ -41,11 +41,11 @@ export default function ApporteurPage() {
 
   useEffect(() => {
     const add = (name: string, content: string) => { const m = document.createElement('meta'); m.name = name; m.content = content; document.head.appendChild(m); return m }
-    const a = add('robots', 'noindex, nofollow'), b = add('referrer', 'no-referrer'); document.title = 'Nouveau client · Éco CEE'
+    const a = add('robots', 'noindex, nofollow'), b = add('referrer', 'no-referrer'); document.title = 'Nouveau client · Eco Habitat'
     return () => { a.remove(); b.remove() }
   }, [])
   useEffect(() => {
-    apporteurInfo(token).then(setApporteur).catch((e: ApporteurError) => setFatal(e.status === 404 ? 'Ce lien n’est plus valable. Demande un nouveau lien à Éco CEE.' : e.message))
+    apporteurInfo(token).then(setApporteur).catch((e: ApporteurError) => setFatal(e.status === 404 ? 'Ce lien n’est plus valable. Demande un nouveau lien à Eco Habitat.' : e.message))
   }, [token])
 
   const set = (k: 'prenom' | 'nom' | 'telephone' | 'email', v: string) => setF((p) => ({ ...p, [k]: v }))
@@ -171,7 +171,7 @@ export default function ApporteurPage() {
       </div>
       <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const x = e.target.files?.[0]; if (x) void prendre(forSlot.current, x); e.target.value = '' }} />
       <input ref={fileRef} type="file" accept="image/*,application/pdf,.pdf" hidden onChange={(e) => { const x = e.target.files?.[0]; if (x) void prendre(forSlot.current, x); e.target.value = '' }} />
-      <p className="rgpd">🔒 Informations chiffrées (connexion sécurisée SSL), transmises uniquement à Éco CEE.</p>
+      <p className="rgpd">🔒 Informations chiffrées (connexion sécurisée SSL), transmises uniquement à Eco Habitat.</p>
     </Shell>
   )
 }
@@ -179,7 +179,7 @@ export default function ApporteurPage() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="portal apporteur">
-      <img src="/logo-couleur.png" alt="Éco CEE" className="logo" />
+      <img src="/logo-couleur.png" alt="Eco Habitat" className="logo" />
       {children}
     </div>
   )

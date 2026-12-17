@@ -50,7 +50,7 @@ export function prepMailDueAt(submittedAt: Date): Date {
 export function buildLeadPrepEmail(o: { prenom?: string | null; assureur?: string | null; baseUrl: string; at?: Date }): Mail {
   const hello = o.prenom?.trim() ? `Bonjour ${o.prenom.trim()},` : 'Bonjour,'
   const jour = advisorsOnDuty(o.at ?? new Date())
-  const intro = jour ? 'Un conseiller Éco CEE a pris connaissance de votre demande. Vous allez être contacté très rapidement.' : 'Un conseiller Éco CEE vous recontactera au plus vite.'
+  const intro = jour ? 'Un conseiller Eco Habitat a pris connaissance de votre demande. Vous allez être contacté très rapidement.' : 'Un conseiller Eco Habitat vous recontactera au plus vite.'
   const ask = 'Veuillez préparer les documents ci-dessous.'
   const items = ['Votre avis d’impôt (scannée si possible)', 'Votre taxe foncière ou Mémo Véhicule Assuré (PDF)', 'La date du sinistre']
   const text = [hello, intro, ask, items.map((t) => `- ${t}`).join('\n')].join('\n\n')
@@ -59,7 +59,7 @@ export function buildLeadPrepEmail(o: { prenom?: string | null; assureur?: strin
     body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(intro)}</p><p style="margin:0 0 10px">${esc(ask)}</p>`
       + `<ul style="margin:0;padding-left:20px">${items.map((t) => `<li style="margin-bottom:6px">${esc(t)}</li>`).join('')}</ul>`,
   })
-  return { subject: 'Éco CEE : votre demande est prise en charge', html, text }
+  return { subject: 'Eco Habitat : votre demande est prise en charge', html, text }
 }
 
 // ===== SMS (point d'accroche) =====

@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (req.method !== 'POST') return json(405, { error: 'Méthode non autorisée.' })
   const url = env('SUPABASE_URL'), anon = env('SUPABASE_ANON_KEY'), key = env('BREVO_API_KEY'), base = env('PORTAL_BASE_URL')
-  const senderEmail = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Éco CEE'
+  const senderEmail = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Eco Habitat'
   if (!url || !anon || !key || !base || !senderEmail) return json(503, { error: 'Envoi non configuré.' })
 
   const auth = req.headers.get('authorization') ?? ''

@@ -3,7 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Line, Pie, PieChart,
 import type { Part, Tableau } from './stats'
 
 // Graphiques du tableau de bord (15/12/2026), chargés à part : la page et ses chiffres s'affichent avant recharts.
-const ORANGE = '#CF3A12', VERT = '#157A53', BLEU = '#1D58B5'
+const ORANGE = '#4E8A2A', VERT = '#157A53', BLEU = '#1D58B5'
 const court = (j: string) => new Date(`${j}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
 const long = (j: string) => new Date(`${j}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 const pct = (n: number, t: number) => (t ? `${Math.round((n / t) * 100)} %` : '—')
@@ -61,7 +61,7 @@ export default function Graphiques({ t, jours }: { t: Tableau; jours: number }) 
                 <CartesianGrid vertical={false} stroke="#F2ECE8" />
                 <XAxis dataKey="jour" tickFormatter={court} tick={{ fontSize: 11, fill: '#5E5955' }} tickLine={false} axisLine={{ stroke: '#ECE3DE' }} minTickGap={18} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#5E5955' }} tickLine={false} axisLine={false} width={44} />
-                <Tooltip content={<Bulle />} cursor={{ fill: 'rgba(207,58,18,.06)' }} />
+                <Tooltip content={<Bulle />} cursor={{ fill: 'rgba(78,138,42,.06)' }} />
                 <Bar dataKey="crees" name="Créés" fill={ORANGE} radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 <Bar dataKey="poses" name="Poses" fill={VERT} radius={[4, 4, 0, 0]} isAnimationActive={false} />
                 <Line dataKey="leads" name="Leads" type="monotone" stroke={BLEU} strokeWidth={2.2} dot={jours <= 7 ? { r: 3, fill: BLEU } : false} activeDot={{ r: 4 }} isAnimationActive={false} />

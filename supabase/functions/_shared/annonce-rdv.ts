@@ -22,8 +22,8 @@ const bonjour = (prenom?: string | null) => (prenom?.trim() ? `Bonjour ${prenom.
 export function smsAnnonce(o: { prenom?: string | null; heure: string }): string {
   const salut = `${bonjour(o.prenom)} 👋`
   return momentAnnonce(o.heure) === 'veille'
-    ? `${salut}\nVotre intervention est prévue demain matin.\nNotre technicien vous appellera en début de matinée pour connaître le lieu exact de l'intervention.\nÀ demain !\nL'équipe Éco CEE\n${STOP_MENTION}`
-    : `${salut}\nVotre intervention est prévue aujourd'hui.\nNotre technicien vous appellera dans la journée pour connaître le lieu exact de l'intervention.\nÀ tout à l'heure !\nL'équipe Éco CEE\n${STOP_MENTION}`
+    ? `${salut}\nVotre intervention est prévue demain matin.\nNotre technicien vous appellera en début de matinée pour connaître le lieu exact de l'intervention.\nÀ demain !\nL'équipe Eco Habitat\n${STOP_MENTION}`
+    : `${salut}\nVotre intervention est prévue aujourd'hui.\nNotre technicien vous appellera dans la journée pour connaître le lieu exact de l'intervention.\nÀ tout à l'heure !\nL'équipe Eco Habitat\n${STOP_MENTION}`
 }
 
 export interface MailAnnonce { subject: string; html: string; text: string }
@@ -35,12 +35,12 @@ export function mailAnnonce(o: { baseUrl: string; prenom?: string | null; heure:
   const P = (t: string) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.5">${t}</p>`
   const details = [o.vehicule ? `Véhicule : <b>${esc(o.vehicule)}</b>` : '', o.adresse ? `Adresse : <b>${esc(o.adresse)}</b>` : ''].filter(Boolean)
   return {
-    subject: `Éco CEE : votre intervention est prévue ${quand}`,
+    subject: `Eco Habitat : votre intervention est prévue ${quand}`,
     html: emailLayout({ baseUrl: o.baseUrl, title: titre, preheader: `Notre technicien vous appellera ${appel} pour connaître le lieu exact de l'intervention.`,
       body: P(`${esc(bonjour(o.prenom))},`) + P(`L’intervention sur votre véhicule est prévue <b>${quand}</b>.`)
         + P(`Notre technicien vous appellera <b>${appel}</b> pour connaître le lieu exact de l'intervention. Pensez à garder votre téléphone à portée de main.`)
-        + (details.length ? P(details.join('<br>')) : '') + P('À très bientôt,<br>L’équipe Éco CEE') }),
-    text: `${bonjour(o.prenom)},\nL’intervention sur votre véhicule est prévue ${quand}.\nNotre technicien vous appellera ${appel} pour connaître le lieu exact de l'intervention.\nL’équipe Éco CEE`,
+        + (details.length ? P(details.join('<br>')) : '') + P('À très bientôt,<br>L’équipe Eco Habitat') }),
+    text: `${bonjour(o.prenom)},\nL’intervention sur votre véhicule est prévue ${quand}.\nNotre technicien vous appellera ${appel} pour connaître le lieu exact de l'intervention.\nL’équipe Eco Habitat`,
   }
 }
 
@@ -51,17 +51,17 @@ export function quandRdv(date: string, heure: string): string {
   const [h, m] = heure.split(':'); return `${j} à ${Number(h)} h${m && m !== '00' ? ` ${m}` : ''}`
 }
 export function smsConfirmation(o: { prenom?: string | null; date: string; heure: string; adresse?: string | null }): string {
-  return `${bonjour(o.prenom)} 👋\nVotre intervention est confirmée le ${quandRdv(o.date, o.heure)}.${o.adresse?.trim() ? `\nAdresse : ${o.adresse.trim()}.` : ''}\nNotre technicien vous appellera avant de venir pour connaître le lieu exact de l'intervention.\nL'équipe Éco CEE\n${STOP_MENTION}`
+  return `${bonjour(o.prenom)} 👋\nVotre intervention est confirmée le ${quandRdv(o.date, o.heure)}.${o.adresse?.trim() ? `\nAdresse : ${o.adresse.trim()}.` : ''}\nNotre technicien vous appellera avant de venir pour connaître le lieu exact de l'intervention.\nL'équipe Eco Habitat\n${STOP_MENTION}`
 }
 export function mailConfirmationRdv(o: { baseUrl: string; prenom?: string | null; date: string; heure: string; adresse?: string | null; vehicule?: string | null }): MailAnnonce {
   const q = quandRdv(o.date, o.heure)
   const P = (t: string) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.5">${t}</p>`
   const details = [`Date : <b>${esc(q)}</b>`, o.adresse ? `Adresse : <b>${esc(o.adresse)}</b>` : '', o.vehicule ? `Véhicule : <b>${esc(o.vehicule)}</b>` : ''].filter(Boolean)
   return {
-    subject: `Éco CEE : votre intervention est confirmée le ${q}`,
+    subject: `Eco Habitat : votre intervention est confirmée le ${q}`,
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre intervention est confirmée', preheader: `Le ${q}.`,
       body: P(`${esc(bonjour(o.prenom))},`) + P('Bonne nouvelle : la date de votre intervention est fixée.') + P(details.join('<br>'))
-        + P('Notre technicien vous appellera avant de venir pour connaître le lieu exact de l’intervention.') + P('À très bientôt,<br>L’équipe Éco CEE') }),
-    text: `${bonjour(o.prenom)},\nVotre intervention est confirmée le ${q}.${o.adresse ? `\nAdresse : ${o.adresse}` : ''}\nNotre technicien vous appellera avant de venir pour connaître le lieu exact de l’intervention.\nL’équipe Éco CEE`,
+        + P('Notre technicien vous appellera avant de venir pour connaître le lieu exact de l’intervention.') + P('À très bientôt,<br>L’équipe Eco Habitat') }),
+    text: `${bonjour(o.prenom)},\nVotre intervention est confirmée le ${q}.${o.adresse ? `\nAdresse : ${o.adresse}` : ''}\nNotre technicien vous appellera avant de venir pour connaître le lieu exact de l’intervention.\nL’équipe Eco Habitat`,
   }
 }

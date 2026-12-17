@@ -67,7 +67,7 @@ describe('attestation : PDF', () => {
     expect([Math.round(width), Math.round(height)]).toEqual([595, 842])
     for (const attendu of [
       'ATTESTATION DE REMISE D’UN AVANTAGE COMMERCIAL',
-      'EXPRESS PARE BRISE – SASU – 14 rue Delesseux, 75019 Paris – SIREN 131 644 130 – RCS Paris',
+      'Eco Habitat – [forme, adresse, SIREN et RCS à compléter]',
       'D-26-0100', 'n° F-2026-0042 du 10/12/2026', 'Renault Clio', 'AB-123-CD', '09/12/2026',
       'Mme Éloïse Dupont', 'demeurant 12 rue de l’Église', '(conditions version 2 du 01/12/2026) :',
       'un chèque cadeau de 30,00 € TTC (Cadhoc, n° CH-7781)', 'un cadeau', 'un virement bancaire',
@@ -149,7 +149,7 @@ describe('attestation : PDF', () => {
     vi.stubGlobal('fetch', async () => new Response(logo))
     const { pdf, txt } = await rendu(base({ type: 'cheque', emetteur: 'Cadhoc', numero: '1' }))
     expect(pdf.getPageCount()).toBe(1)
-    expect(txt).not.toContain('EXPRESS PARE-BRISE')
+    expect(txt).not.toContain('ECO HABITAT')
   })
 
   it('caractères spéciaux : tabulations, retours, emoji et contrôles ne cassent pas le PDF', async () => {

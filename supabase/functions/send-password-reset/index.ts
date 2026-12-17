@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
 
     const mail = buildResetEmail({ link: resetLink(base, hashed), baseUrl: base })
     const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail, to: email, mail }), tags: ['reinitialisation-mot-de-passe'] }) })
+      body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail, to: email, mail }), tags: ['reinitialisation-mot-de-passe'] }) })
     if (!r.ok) console.log(JSON.stringify({ erreur: 'brevo-reset', status: r.status }))
   } catch { console.log(JSON.stringify({ erreur: 'reset' })) }
   return ok(req)

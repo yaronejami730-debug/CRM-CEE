@@ -386,14 +386,14 @@ export function texteCreneauxCalib(cs: Pick<Creneau, 'debut_calib'>[], i: InfosR
     // 16/12/2026 : pas de vrais boutons possibles dans un texte WhatsApp copié → choix numérotés, réponse d'un seul chiffre
     ...cs.map((c, n) => `${n + 1}️⃣ ${hParis(c.debut_calib!)}`),
     cs.length > 1 ? `👉 Répondez juste ${cs.map((_, n) => n + 1).join(', ').replace(/, (\d+)$/, ' ou $1')}. Sinon, donnez-moi votre horaire.` : '👉 Répondez juste OK. Sinon, donnez-moi votre horaire.',
-    'Merci, Éco CEE'].filter(Boolean).join('\n')
+    'Merci, Eco Habitat'].filter(Boolean).join('\n')
 }
 export function texteConfirmationCalib(c: Pick<Creneau, 'debut_calib'>, i: InfosRdv): string {
   const v = i.vehicule, veh = vehiculeTxt(i)
   return [`Bonjour${i.calibreur?.prenom ? ` ${i.calibreur.prenom}` : ''},`,
     `C’est confirmé : calibrage ${c.debut_calib ? hParis(c.debut_calib) : ''}${veh ? `, ${veh}` : ''}.`,
     adresseComplete(v) ? `Adresse : ${adresseComplete(v)}` : '',
-    'Merci, Éco CEE'].filter(Boolean).join('\n')
+    'Merci, Eco Habitat'].filter(Boolean).join('\n')
 }
 /** Lien WhatsApp (numéro français → 33…) ; sans numéro, WhatsApp demande à qui envoyer */
 export function lienWhatsapp(tel: string | null | undefined, texte: string): string {

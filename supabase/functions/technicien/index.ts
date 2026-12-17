@@ -89,7 +89,7 @@ Deno.serve(async (req) => {
     const bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), bureau = (env('RELANCE_NOTIFY_EMAIL') || env('LEAD_NOTIFY_EMAIL')).trim()
     if (!bkey || !sender || !c?.email) return false
     return await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ sender: { name: env('BREVO_SENDER_NAME') || 'Éco CEE', email: sender }, to: [{ email: c.email, name: nomContact(c) }], ...(bureau ? { replyTo: { email: bureau } } : {}),
+      body: JSON.stringify({ sender: { name: env('BREVO_SENDER_NAME') || 'Eco Habitat', email: sender }, to: [{ email: c.email, name: nomContact(c) }], ...(bureau ? { replyTo: { email: bureau } } : {}),
         subject: mail.subject, htmlContent: mail.html, textContent: mail.text, tags: [tag] }) }).then((m) => m.ok).catch(() => false)
   }
   /** Ce que voit le technicien ou le calibreur d'une intervention (mails) */
@@ -366,7 +366,7 @@ Deno.serve(async (req) => {
       const ouverte = le ? ouvertureConversation(d.tech_messagerie_at, le) : d.tech_messagerie_at
       if (ouverte && ouverte !== d.tech_messagerie_at) await fetch(`${url}/rest/v1/dossiers?id=eq.${id}`, { method: 'PATCH', headers: H, body: JSON.stringify({ tech_messagerie_at: ouverte }) })
       if (await hit(`tech-msg-notif:${id}`, 1, 120)) {
-        const r = await prevenirTech(d.tech_contact_id, id, t, (lien) => `Éco CEE : nouveau message du bureau. ${lien}`, (lien, i, prenom) => mailMessageTech({ baseUrl: base, prenom, lien, i })).catch(() => null)
+        const r = await prevenirTech(d.tech_contact_id, id, t, (lien) => `Eco Habitat : nouveau message du bureau. ${lien}`, (lien, i, prenom) => mailMessageTech({ baseUrl: base, prenom, lien, i })).catch(() => null)
         push += r?.push ?? 0; email = email || !!r?.email
       }
     }
@@ -403,7 +403,7 @@ Deno.serve(async (req) => {
         await fetch(`${url}/rest/v1/cal_missions?id=eq.${m.id}`, { method: 'PATCH', headers: H, body: JSON.stringify({ rappel_at: new Date().toISOString() }) })
         if (etat.statut === 'Clos') continue
         await prevenirTech(m.contact_id, m.dossier_id, { titre: 'Rapport de calibrage', corps: 'Envoyez le rapport PDF : répondez au mail ou déposez-le dans l’app.' },
-          (lien) => `Éco CEE : merci d'envoyer le rapport de calibrage (PDF). Repondez au mail ou deposez-le ici : ${lien}`,
+          (lien) => `Eco Habitat : merci d'envoyer le rapport de calibrage (PDF). Repondez au mail ou deposez-le ici : ${lien}`,
           (lien, i, prenom) => mailRapportCalibreur({ baseUrl: base, prenom, lien, i: { ...i, quand: m.prevu_at ? quandFr(new Date(m.prevu_at)) : i.quand } })).catch(() => undefined)
       }
       // Rendez-vous fixé (technicien + date + heure) pas encore annoncé au technicien : « Intervention confirmée » (SQL 101)
@@ -800,7 +800,7 @@ Deno.serve(async (req) => {
           if (!p.ok) return json(502, { error: 'Enregistrement impossible. Réessayez.' })
           if (!dem.length || !d.tech_contact_id || !d.tech_envoye_at) return json(200, { ok: true, prevenu: false })
           const liste = dem.map((x) => NOM_PHASE[x].toLowerCase()).join(', ')
-          const r = await prevenirTech(d.tech_contact_id, id, { titre: 'Photos demandées par le bureau', corps: `${resumeDe(d).client ?? 'Votre client'}\nÀ prendre avec l’app : ${liste}.` }, (lien) => `Éco CEE : photos à prendre pour ${resumeDe(d).client ?? 'votre client'} (${liste}). Ouvrez votre app : ${lien}`,
+          const r = await prevenirTech(d.tech_contact_id, id, { titre: 'Photos demandées par le bureau', corps: `${resumeDe(d).client ?? 'Votre client'}\nÀ prendre avec l’app : ${liste}.` }, (lien) => `Eco Habitat : photos à prendre pour ${resumeDe(d).client ?? 'votre client'} (${liste}). Ouvrez votre app : ${lien}`,
             // 30/11/2026 : e-mail aussi (comme tous les autres envois) : un téléphone sans notification (Huawei, notifications refusées) est quand même prévenu
             (lien, i, prenom) => mailPhotosTech({ baseUrl: base, prenom, lien, i, manque: dem.map((x) => NOM_PHASE[x]), relance: false }))
           await evenement(id, 'photo_tech', null, `Photos redemandées au technicien : ${liste}`)
@@ -1041,7 +1041,7 @@ Deno.serve(async (req) => {
           const p = await fetch(`${url}/rest/v1/dossiers?id=eq.${id}`, { method: 'PATCH', headers: H, body: JSON.stringify({ tech_messagerie_at: ouvrir ? (d.tech_messagerie_at ?? new Date().toISOString()) : null }) })
           if (!p.ok) return json(502, { error: 'Impossible. Réessayez.' })
           if (!ouvrir) return json(200, { ok: true })
-          const r = await prevenirTech(d.tech_contact_id, id, { titre: 'Message du bureau', corps: `${resumeDe(d).client ?? 'Un dossier'} : le bureau vous écrit. Répondez dans l’app.` }, (lien) => `Éco CEE : le bureau vous a ecrit sur un dossier. Repondez ici : ${lien}`, (lien, i, prenom) => mailMessageTech({ baseUrl: base, prenom, lien, i }))
+          const r = await prevenirTech(d.tech_contact_id, id, { titre: 'Message du bureau', corps: `${resumeDe(d).client ?? 'Un dossier'} : le bureau vous écrit. Répondez dans l’app.` }, (lien) => `Eco Habitat : le bureau vous a ecrit sur un dossier. Repondez ici : ${lien}`, (lien, i, prenom) => mailMessageTech({ baseUrl: base, prenom, lien, i }))
           return json(200, { ok: true, push: r.push, sms: r.sms, email: r.email })
         }
         if (b.action === 'crm_message_notif') {   // l'équipe a écrit : notification + e-mail au technicien et/ou au calibreur (10/12/2026 : selon « pour », SQL 155)
@@ -1181,7 +1181,7 @@ Deno.serve(async (req) => {
             const r2 = await prevenirTech(m.contact_id, id, { titre: `✅ Calibrage confirmé : ${quandC}`, corps: [d.plaque, 'Toutes les infos du véhicule dans l’app'].filter(Boolean).join(' · ') }, () => '',
               (lien, i, prenom) => mailNouvelleCalibreur({ baseUrl: base, prenom, lien, i: { ...i, quand: quandC }, confirme: true })).catch(() => null)
             const lienC = await lienDe(m.contact_id), cc = await contactDe(m.contact_id), cfgS = smsConfig(env), telC = normalizePhone(cc?.telephone)
-            const sms = !!(lienC && cfgS && telC) && await sendAllMySms(cfgS!, telC!, `Éco CEE : calibrage CONFIRME le ${quandC}${d.plaque ? ` (${d.plaque})` : ''}. Details dans votre boite mail et votre app : ${lienC}?id=${id}`).catch(() => false)
+            const sms = !!(lienC && cfgS && telC) && await sendAllMySms(cfgS!, telC!, `Eco Habitat : calibrage CONFIRME le ${quandC}${d.plaque ? ` (${d.plaque})` : ''}. Details dans votre boite mail et votre app : ${lienC}?id=${id}`).catch(() => false)
             calib = { push: r2?.push ?? 0, email: r2?.email, sms }
           }
           await evenement(id, 'rdv', null, `📅 Rendez-vous CONFIRMÉ par ${parQui === 'Saisie' ? 'la saisie' : 'le bureau'} : ${libelle(c)}`)   // 10/12/2026 : la saisie confirme aussi
@@ -1255,7 +1255,7 @@ Deno.serve(async (req) => {
     if (!(await hit(`tech-ip:${ip}`, 300, 3600))) return json(429, { error: 'Trop de demandes. Réessayez dans quelques minutes.' })
     /** Le technicien du lien ; null si le lien n'existe plus */
     const acces = async (token: string) => (await get<{ contact_id: string; token_hash: string; code_hash: string }>(`tech_acces?token_hash=eq.${await sha256Hex(token)}&select=contact_id,token_hash,code_hash`))[0] ?? null
-    const refus = async () => { if (!(await hit(`tech-bad:${ip}`, 10, 3600))) return json(429, { error: 'Trop de demandes. Réessayez plus tard.' }); return json(404, { error: 'Ce lien n’est plus valable. Demandez un nouveau lien à Éco CEE.' }) }
+    const refus = async () => { if (!(await hit(`tech-bad:${ip}`, 10, 3600))) return json(429, { error: 'Trop de demandes. Réessayez plus tard.' }); return json(404, { error: 'Ce lien n’est plus valable. Demandez un nouveau lien à Eco Habitat.' }) }
 
     // Photo pour l'expert (POST binaire) : jeton et session dans les en-têtes, jamais dans l'adresse
     if (q.get('upload') === 'rapport') {   // calibreur : rapport de calibrage (PDF, ou photo du rapport) → documents du dossier

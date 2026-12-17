@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
     if (bkey && sender) {
       const mails = buildApporteurMails({ apporteur: apporteurNom(a), client: `${c.prenom} ${c.nom}`.trim(), telephone: c.telephone, adresse: c.adresse, numero: dos.numero ?? '', crmUrl: `${base}/crm/dossiers/${dos.id}`, apportsUrl: `${base}/crm/apports`, baseUrl: base })
       const envoyer = (dest: string, toName: string | null, mail: Mail, tag: string) => fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: dest, toName, mail }), tags: [tag] }) })
+        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: dest, toName, mail }), tags: [tag] }) })
         .then((m) => { if (!m.ok) console.log(JSON.stringify({ erreur: 'brevo-' + tag, status: m.status })) }).catch(() => console.log(JSON.stringify({ erreur: 'brevo-' + tag, status: 0 })))
       await Promise.all([false as boolean && to ? envoyer(to, null, mails.interne, 'apporteur') : Promise.resolve(), a.email ? envoyer(a.email, apporteurNom(a), mails.apporteur, 'apporteur-confirmation') : Promise.resolve()])
     }

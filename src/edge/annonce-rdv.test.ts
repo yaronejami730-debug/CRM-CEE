@@ -11,7 +11,7 @@ describe('annonce du rendez-vous au client', () => {
   it('textes', () => {
     expect(smsAnnonce({ prenom: 'Julie', heure: '10:00' })).toContain('demain matin')
     expect(smsAnnonce({ prenom: 'Julie', heure: '17:00' })).toContain("prévue aujourd'hui")
-    expect(mailAnnonce({ baseUrl: 'https://x.fr', prenom: 'Julie', heure: '17:00' }).subject).toBe('Éco CEE : votre intervention est prévue aujourd’hui')
+    expect(mailAnnonce({ baseUrl: 'https://x.fr', prenom: 'Julie', heure: '17:00' }).subject).toBe('Eco Habitat : votre intervention est prévue aujourd’hui')
   })
 })
 

@@ -31,7 +31,7 @@ describe('rappels', () => {
   it('e-mails', () => {
     const q = new Date('2026-11-25T13:30:00Z')
     const m = mailConfirmation({ prenom: 'Léa', quand: q, telephone: '06 12 34 56 78', numero: 'EPB-12', baseUrl: 'https://x.fr' })
-    expect(m.subject).toBe('Éco CEE : nous vous appelons le mercredi 25 novembre à 14 h 30')
+    expect(m.subject).toBe('Eco Habitat : nous vous appelons le mercredi 25 novembre à 14 h 30')
     expect(m.text).toContain('au 06 12 34 56 78')
     expect(mailRappel({ quand: q, baseUrl: 'https://x.fr' }).text).toContain('dans 15 minutes, à 14 h 30')
     expect(CRENEAUX[0]).toBe('09:00'); expect(CRENEAUX[CRENEAUX.length - 1]).toBe('19:00')

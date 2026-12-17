@@ -39,7 +39,7 @@ export default function DisponibiliteCalibrage() {
 
   return (
     <main style={{ maxWidth: 480, margin: '0 auto', padding: '32px 18px', fontFamily: 'system-ui, -apple-system, sans-serif', color: '#1C1917' }}>
-      <h1 style={{ fontSize: 22, margin: '0 0 6px' }}>Éco CEE</h1>
+      <h1 style={{ fontSize: 22, margin: '0 0 6px' }}>Eco Habitat</h1>
       <p style={{ color: '#78716C', margin: '0 0 20px' }}>Calibrage : êtes-vous disponible ?</p>
       {err && <p role="alert" style={{ padding: 14, borderRadius: 12, background: '#FEF2F2', color: '#B91C1C' }}>{err}</p>}
       {!err && !info && <p>Chargement…</p>}
@@ -53,7 +53,7 @@ export default function DisponibiliteCalibrage() {
           : info.reponse != null ? <p role="status" style={{ padding: 14, borderRadius: 12, background: info.reponse ? '#F0FDF4' : '#F4F4F5', color: info.reponse ? '#15803D' : '#1C1917', fontWeight: 700 }}>
             {vient ? (info.reponse ? '✅ Merci, c’est noté : vous êtes disponible.' : 'C’est noté : vous n’êtes pas disponible.')
               : <>Déjà répondu{info.repondu_par === 'app' ? ' dans l’app' : info.repondu_par === 'e-mail' ? ' depuis l’e-mail' : ''}{info.repondu_at ? ` le ${le(info.repondu_at)}` : ''} : {info.reponse ? 'disponible' : 'pas disponible'}. Rien d’autre à faire.</>}
-            <span style={{ display: 'block', fontWeight: 400, marginTop: 8, color: '#57534E' }}>C’est Éco CEE qui confirme ensuite le rendez-vous : vous recevrez « Calibrage confirmé » par e-mail et SMS.</span></p>
+            <span style={{ display: 'block', fontWeight: 400, marginTop: 8, color: '#57534E' }}>C’est Eco Habitat qui confirme ensuite le rendez-vous : vous recevrez « Calibrage confirmé » par e-mail et SMS.</span></p>
           : <div role="group" aria-label="Êtes-vous disponible ?" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
             <button type="button" disabled={busy} style={bouton(true)} onClick={() => { setTouche(true); void repondre(true) }}>{busy && touche ? 'Envoi…' : 'Oui, disponible'}</button>
             <button type="button" disabled={busy} style={bouton(false)} onClick={() => { setTouche(false); void repondre(false) }}>{busy && touche === false ? 'Envoi…' : 'Non, pas disponible'}</button>

@@ -18,7 +18,7 @@ export default function SuiviPage() {
   const [cool, setCool] = useState(0)
   useEffect(() => {
     const add = (name: string, content: string) => { const m = document.createElement('meta'); m.name = name; m.content = content; document.head.appendChild(m); return m }
-    const a = add('robots', 'noindex, nofollow'), b = add('referrer', 'no-referrer'); document.title = 'Suivi de mon sinistre · Éco CEE'
+    const a = add('robots', 'noindex, nofollow'), b = add('referrer', 'no-referrer'); document.title = 'Suivi de mon sinistre · Eco Habitat'
     return () => { a.remove(); b.remove() }
   }, [])
   useEffect(() => {
@@ -52,7 +52,7 @@ export default function SuiviPage() {
 
   return (
     <div className="portal">
-      <img src="/logo-couleur.png" alt="Éco CEE" className="logo" />
+      <img src="/logo-couleur.png" alt="Eco Habitat" className="logo" />
       {err && <div className="card"><h1>Suivi indisponible</h1><p className="muted">{err}</p></div>}
       {!s && !err && !gate && <p className="muted" style={{ textAlign: 'center' }}>Chargement…</p>}
       {!s && !err && gate && (

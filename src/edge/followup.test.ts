@@ -7,7 +7,7 @@ import { brevoEmailPayload, buildLeadAckEmail, buildLeadAlertEmail, portalLink }
 const Z = (s: string) => new Date(s)
 const due = (s: string) => prepMailDueAt(Z(s)).toISOString()
 const MIDI = Z('2026-01-15T11:00:00Z') // 12:00 Paris : un conseiller est présent
-const prep = (o: { prenom?: string | null; assureur?: string | null }, at: Date = MIDI) => buildLeadPrepEmail({ prenom: o.prenom, assureur: o.assureur, at, baseUrl: 'https://app.expressparebrise.io' })
+const prep = (o: { prenom?: string | null; assureur?: string | null }, at: Date = MIDI) => buildLeadPrepEmail({ prenom: o.prenom, assureur: o.assureur, at, baseUrl: 'https://crm-eco-cee.vercel.app' })
 
 describe('liste des assureurs (landing)', () => {
   it('est la liste du portail + « Je ne sais pas », identique côté fonction Edge et côté application', () => {
@@ -46,7 +46,7 @@ describe('prepMailDueAt : toujours +10 min ; advisorsOnDuty : 07:30–21:00 heur
   })
   it('e-mail 2 de nuit : « vous recontactera au plus vite », sans « a pris connaissance »', () => {
     const nuit = prep({ prenom: 'Jean' }, Z('2026-01-15T22:00:00Z'))   // 23:00 Paris
-    expect(nuit.text).toContain('Un conseiller Éco CEE vous recontactera au plus vite.')
+    expect(nuit.text).toContain('Un conseiller Eco Habitat vous recontactera au plus vite.')
     expect(nuit.text).toContain('Veuillez préparer les documents ci-dessous.')
     expect(nuit.text).not.toContain('pris connaissance'); expect(nuit.html).not.toContain('pris connaissance')
     expect(nuit.html).toContain('Un conseiller vous recontactera au plus vite : voici les documents à préparer.')
@@ -57,11 +57,11 @@ describe('prepMailDueAt : toujours +10 min ; advisorsOnDuty : 07:30–21:00 heur
 })
 
 describe('e-mail 2 « préparation de votre dossier »', () => {
-  const INTRO = 'Un conseiller Éco CEE a pris connaissance de votre demande. Vous allez être contacté très rapidement.\n\nVeuillez préparer les documents ci-dessous.'
+  const INTRO = 'Un conseiller Eco Habitat a pris connaissance de votre demande. Vous allez être contacté très rapidement.\n\nVeuillez préparer les documents ci-dessous.'
   const ITEMS = ['Votre avis d’impôt (scannée si possible)', 'Votre taxe foncière ou Mémo Véhicule Assuré (PDF)', 'La date du sinistre']
   it('sujet, bandeau, aperçu, salutation et introduction', () => {
     const m = prep({ prenom: 'Jean', assureur: 'MAIF' })
-    expect(m.subject).toBe('Éco CEE : votre demande est prise en charge')
+    expect(m.subject).toBe('Eco Habitat : votre demande est prise en charge')
     expect(m.html).toContain('>Votre demande est prise en charge</h1>'); expect(m.html).toContain('Un conseiller a pris connaissance de votre demande : voici les documents à préparer.')
     expect(m.html).toContain('logo-couleur.png'); expect(m.html).toContain('dans le cadre de votre demande.')
     expect(m.text.startsWith(`Bonjour Jean,\n\n${INTRO}`)).toBe(true)
@@ -80,7 +80,7 @@ describe('e-mail 2 « préparation de votre dossier »', () => {
       expect(s).not.toMatch(/remplacement|boîte à gants|créer un compte|aucun compte|mot de passe/)
       expect(s).not.toMatch(/appelez|contactez|téléphonez/)
     }
-    expect(portalLink('https://app.expressparebrise.io/', 'tok')).toBe('https://app.expressparebrise.io/c/tok')
+    expect(portalLink('https://crm-eco-cee.vercel.app/', 'tok')).toBe('https://crm-eco-cee.vercel.app/c/tok')
   })
   it('le même texte pour tous les assureurs (aucun nom d’assureur n’apparaît)', () => {
     for (const a of ['MAIF', 'AXA', 'Autre', 'Je ne sais pas', null, undefined, 'Inventée SA']) {
@@ -101,10 +101,10 @@ describe('e-mail 2 « préparation de votre dossier »', () => {
 })
 
 describe('e-mail 1 (confirmation) et alerte interne', () => {
-  const base = 'https://app.expressparebrise.io'
+  const base = 'https://crm-eco-cee.vercel.app'
   it('confirmation : enregistrée, remerciement, rappel par un conseiller, court', () => {
     const m = buildLeadAckEmail({ prenom: 'Jean', baseUrl: base })
-    expect(m.subject).toBe('Éco CEE : votre demande a bien été enregistrée')
+    expect(m.subject).toBe('Eco Habitat : votre demande a bien été enregistrée')
     expect(m.text).toContain('Bonjour Jean,'); expect(m.text).toContain('a bien été enregistrée'); expect(m.text).toContain('remercions'); expect(m.text).toContain('conseiller')
     expect(m.text.length).toBeLessThan(600)
     expect(m.html).toContain('Votre demande a bien été enregistrée'); expect(m.html).not.toContain('<a href')
@@ -117,8 +117,8 @@ describe('e-mail 1 (confirmation) et alerte interne', () => {
     expect(buildLeadAlertEmail({ nom: 'A', telephone: '0611223344', doublon: true, crmUrl: base, baseUrl: base }).text).toContain('Assureur : —')
   })
   it('charge Brevo : sujet, expéditeur, destinataire, HTML et texte', () => {
-    const p = brevoEmailPayload({ senderName: 'Éco CEE', senderEmail: 'ne-pas-repondre@x.fr', to: 'j@x.fr', toName: 'Jean', mail: prep({ prenom: 'Jean', assureur: 'MAIF' }) })
-    expect(p).toMatchObject({ sender: { name: 'Éco CEE', email: 'ne-pas-repondre@x.fr' }, to: [{ email: 'j@x.fr', name: 'Jean' }] })
+    const p = brevoEmailPayload({ senderName: 'Eco Habitat', senderEmail: 'ne-pas-repondre@x.fr', to: 'j@x.fr', toName: 'Jean', mail: prep({ prenom: 'Jean', assureur: 'MAIF' }) })
+    expect(p).toMatchObject({ sender: { name: 'Eco Habitat', email: 'ne-pas-repondre@x.fr' }, to: [{ email: 'j@x.fr', name: 'Jean' }] })
     expect(p.subject).toContain('prise en charge'); expect(p.htmlContent).toContain('<!doctype html>'); expect(p.textContent).toContain('avis d’impôt')
   })
 })

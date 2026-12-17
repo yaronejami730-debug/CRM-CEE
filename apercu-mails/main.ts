@@ -1,4 +1,4 @@
-// Aperçu local des mails et SMS d'Express Pare-Brise. Les textes viennent du vrai code des fonctions : modifier un texte l'affiche ici aussitôt.
+// Aperçu local des mails et SMS d'Eco Habitat. Les textes viennent du vrai code des fonctions : modifier un texte l'affiche ici aussitôt.
 import * as L from '../supabase/functions/send-client-link/lib.ts'
 import { buildWelcomeLinkEmail } from '../supabase/functions/admin-users/lib.ts'
 import { buildResetEmail } from '../supabase/functions/send-password-reset/lib.ts'
@@ -9,7 +9,7 @@ import { smsLieu, messageAlerte } from '../supabase/functions/_shared/meteo.ts'
 import * as E from '../supabase/functions/_shared/mails-equipe.ts'
 import { smsTechnicien } from '../supabase/functions/technicien/lib.ts'
 
-const B = location.origin, link = 'https://www.expressparebrise.io/c/exemple-de-lien', exp = new Date(Date.now() + 7 * 86400_000)
+const B = location.origin, link = 'https://crm-eco-cee.vercel.app/c/exemple-de-lien', exp = new Date(Date.now() + 7 * 86400_000)
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 type Etat = 'ok' | 'new' | 'wait'
 const LBL: Record<Etat, string> = { ok: 'En ligne', new: 'Prêt, pas activé', wait: 'Désactivé' }
@@ -41,7 +41,7 @@ function rendreSim() {
 }
 
 // ---------- Tous les mails ----------
-const lienT = 'https://www.expressparebrise.io/tech/exemple-de-lien/', lienC = 'https://www.expressparebrise.io/calibreur/exemple-de-lien/'
+const lienT = 'https://crm-eco-cee.vercel.app/tech/exemple-de-lien/', lienC = 'https://crm-eco-cee.vercel.app/calibreur/exemple-de-lien/'
 const I = { numero: 'D-26-0025', client: 'Léo Roux', ville: 'Saint-Mandé', adresse: '3 rue Eugénie Ringuet, 94160 Saint-Mandé', vehicule: 'Peugeot 3008', plaque: 'IJ-987-KL', vitrage: 'pare-brise', quand: 'jeudi 26 novembre à 9 h' }
 const mails: { id: string; g: string; nom: string; quand: string; etat: Etat; mail: () => L.Mail }[] = [
   { id: 'mail3', g: 'Client', nom: 'Mail 3 : lien du portail', quand: 'Clic « Envoyer le lien »', etat: 'ok', mail: () => L.buildEmail({ prenom: 'Léo', link, expires: exp, baseUrl: B }) },
@@ -87,7 +87,7 @@ function rendreMail() {
 }
 
 document.getElementById('app')!.innerHTML = `<div class="wrap">
-  <header><h1>Mails et SMS Express Pare-Brise</h1><p class="muted">Aperçu local, rien n’est envoyé. Les textes viennent du code : toute modification s’affiche ici en direct.</p></header>
+  <header><h1>Mails et SMS Eco Habitat</h1><p class="muted">Aperçu local, rien n’est envoyé. Les textes viennent du code : toute modification s’affiche ici en direct.</p></header>
   <section><h2>Relances : selon ce que le client a fait sur son lien sécurisé</h2>
     <p class="muted">Coche ce que le client a envoyé : la relance liste exactement ce qui manque. Rythme : ${DELAIS_H.map((h) => `J+${h / 24}`).join(', ')} après l’envoi du lien, entre 8 h et 21 h, mail + SMS.</p>
     <div class="sim"><div class="card ctrl">

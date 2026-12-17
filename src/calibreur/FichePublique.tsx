@@ -19,7 +19,7 @@ export default function FichePublique() {
   const [err, setErr] = useState('')
   const [envoye, setEnvoye] = useState(false)
   const refs = useRef<(HTMLInputElement | null)[]>([])
-  useEffect(() => { document.title = 'Fiche d’intervention · Éco CEE' }, [])
+  useEffect(() => { document.title = 'Fiche d’intervention · Eco Habitat' }, [])
 
   function saisir(i: number, v: string) {
     const c = v.replace(/\D/g, '').slice(-1)
@@ -34,7 +34,7 @@ export default function FichePublique() {
   return (
     <div className="fc"><div className="fc-wrap">
       <div className="fc-demo"><b>APERÇU</b> : fausses données. Rien n’est envoyé.</div>
-      <img className="fc-logo" src="/logo-couleur.png" alt="Éco CEE" />
+      <img className="fc-logo" src="/logo-couleur.png" alt="Eco Habitat" />
 
       {etape !== 'fiche' && (
         <section><div className="fc-gate">

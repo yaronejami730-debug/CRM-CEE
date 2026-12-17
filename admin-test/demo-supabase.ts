@@ -28,9 +28,9 @@ const profiles: Row[] = [
   { id: 'p-cal', role: 'calibreur', role_key: 'calibreur', nom: 'Atelier Calibrage 95', contact_id: 'c-cal', active: true },
 ]
 const contacts: Row[] = [
-  { id: 'c1', nom: 'Benchimol', prenom: 'Noam', entreprise: 'Vitrage Express 92', telephone: '06 12 34 56 78', email: 'contact@vitrage-express92.fr', type: 'Partenaire technicien' },
+  { id: 'c1', nom: 'Durand', prenom: 'Marc', entreprise: 'Vitrage Express 92', telephone: '06 12 34 56 78', email: 'contact@vitrage-express92.fr', type: 'Partenaire technicien' },
   { id: 'c2', nom: 'Azoulay', prenom: 'David', entreprise: 'DA Auto Vitres', telephone: '06 98 76 54 32', email: 'david@da-auto-vitres.fr', type: 'Partenaire technicien' },
-  { id: 'c-tech1', nom: 'Benali', prenom: 'Karim', entreprise: 'Express Pare-Brise', telephone: '06 11 22 33 44', email: 'noam@expressparebrise.io', type: 'Technicien' },
+  { id: 'c-tech1', nom: 'Benali', prenom: 'Karim', entreprise: 'Eco Habitat', telephone: '06 11 22 33 44', email: 'marc@crm-eco-cee.vercel.app', type: 'Technicien' },
   { id: 'c-astuce', nom: 'Astuce', prenom: 'Mr', entreprise: null, telephone: '06 00 00 00 00', email: 'Mrastuce@gmail.com', type: 'Partenaire technicien' },
   { id: 'c-cal', nom: 'Lefèvre', prenom: 'Marc', entreprise: 'Atelier Calibrage 95', telephone: '06 55 44 33 22', email: 'atelier95@exemple.fr', type: 'Calibreur' },
   { id: 'c-f1', nom: 'Saint-Gobain', prenom: 'Service', entreprise: 'Saint-Gobain Sekurit', telephone: '01 40 00 00 00', email: 'commandes@sekurit.exemple.fr', type: 'Support / Fournisseur' },
@@ -225,7 +225,7 @@ const storageFake = { from: () => ({
   upload: async () => ({ data: { path: 'demo' }, error: null }), download: async () => ({ data: new Blob(['démo']), error: null }), remove: async () => ({ data: [], error: null }),
   getPublicUrl: () => ({ data: { publicUrl: '' } }), list: async () => ({ data: [], error: null }),
 }) }
-const session = { access_token: 'demo', refresh_token: 'demo', expires_in: 3600, token_type: 'bearer', user: { id: ME, email: 'demo@expressparebrise.io', user_metadata: {}, app_metadata: {} } }
+const session = { access_token: 'demo', refresh_token: 'demo', expires_in: 3600, token_type: 'bearer', user: { id: ME, email: 'demo@crm-eco-cee.vercel.app', user_metadata: {}, app_metadata: {} } }
 
 export const supabase: any = {   // eslint-disable-line @typescript-eslint/no-explicit-any
   from: (t: string) => new Q(t),

@@ -64,7 +64,7 @@ export interface PieceRow {
 }
 
 /** Identité imprimée par défaut (demande du propriétaire, 16/12/2026) */
-export const SOCIETE_ATTESTATION = 'EXPRESS PARE BRISE – SASU – 14 rue Delesseux, 75019 Paris – SIREN 131 644 130 – RCS Paris'
+export const SOCIETE_ATTESTATION = 'Eco Habitat – [forme, adresse, SIREN et RCS à compléter]'
 
 /** Réglages (app_settings, clé « cadeaux », administrateur seulement) */
 export interface ReglagesCadeaux {

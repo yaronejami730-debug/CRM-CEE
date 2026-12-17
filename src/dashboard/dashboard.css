@@ -1,5 +1,5 @@
 /* Tableau de bord en graphiques (15/12/2026). Préfixe tb- : rien d'autre dans l'app n'est touché. */
-.tb{--tb-orange:#CF3A12;--tb-bleu:#1D58B5;--tb-vert:#157A53;--tb-violet:#6E3FD1;--tb-teal:#0B7482;--tb-ambre:#B4440B;--tb-ombre:0 1px 2px rgba(23,23,26,.04),0 4px 14px rgba(23,23,26,.04)}
+.tb{--tb-orange:#4E8A2A;--tb-bleu:#1D58B5;--tb-vert:#157A53;--tb-violet:#6E3FD1;--tb-teal:#0B7482;--tb-ambre:#B4440B;--tb-ombre:0 1px 2px rgba(23,23,26,.04),0 4px 14px rgba(23,23,26,.04)}
 
 /* En-tête : titre, période, nouveau client */
 .tb-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}

@@ -26,7 +26,7 @@ export function contactRingover(d: { numero: string | null; client_prenom: strin
   const prenom = propre(d.client_prenom, 80), nom = propre(d.client_nom, 80)
   return {
     firstname: prenom || (nom ? '' : 'Client'), lastname: nom,
-    company: d.numero ? `Éco CEE · ${propre(d.numero, 40)}` : 'Éco CEE',
+    company: d.numero ? `Eco Habitat · ${propre(d.numero, 40)}` : 'Eco Habitat',
     is_shared: true,   // visible par toute l'équipe, pas seulement par le titulaire de la clé
     numbers: [{ number: Number(numero), type: 'mobile' }],
   }
@@ -105,7 +105,7 @@ export function contactLibre(f: { prenom: string | null; nom: string | null; soc
   const prenom = propre(f.prenom, 80), nom = propre(f.nom, 80)
   return {
     firstname: prenom || (nom ? '' : 'Contact'), lastname: nom,
-    company: `Éco CEE · ${propre(f.societe, 60) || 'Contact'}`,
+    company: `Eco Habitat · ${propre(f.societe, 60) || 'Contact'}`,
     is_shared: true,
     numbers: [{ number: Number(numero), type: 'mobile' }],
   }

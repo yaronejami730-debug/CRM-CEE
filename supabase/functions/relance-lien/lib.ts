@@ -61,8 +61,8 @@ export function buildRelanceEmail(o: { etape: number; prenom?: string | null; li
   const intro = INTRO[o.etape] ?? INTRO[1]!
   const todo = manquantsLongs(o.manquants)
   const exp = o.expires.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' })
-  const subject = o.etape === DERNIERE ? 'Éco CEE : dernier rappel pour votre dossier' : 'Éco CEE : votre dossier attend vos informations'
-  const text = `${hello}\n\n${intro}\n\nIl manque encore :\n${todo.map((t) => `- ${t}`).join('\n')}\n\n${RG_APPEL}\n\nAccéder à mon portail : ${o.link}\n\nCe lien remplace le précédent. Il est personnel et valable jusqu’au ${exp}. Vous pouvez vous arrêter et reprendre plus tard avec le même lien.\n\nÉco CEE`
+  const subject = o.etape === DERNIERE ? 'Eco Habitat : dernier rappel pour votre dossier' : 'Eco Habitat : votre dossier attend vos informations'
+  const text = `${hello}\n\n${intro}\n\nIl manque encore :\n${todo.map((t) => `- ${t}`).join('\n')}\n\n${RG_APPEL}\n\nAccéder à mon portail : ${o.link}\n\nCe lien remplace le précédent. Il est personnel et valable jusqu’au ${exp}. Vous pouvez vous arrêter et reprendre plus tard avec le même lien.\n\nEco Habitat`
   const html = emailLayout({
     baseUrl: o.baseUrl, title: o.etape === DERNIERE ? 'Dernier rappel' : 'Votre dossier attend vos informations', preheader: 'Quelques minutes suffisent pour compléter votre dossier.',
     body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 10px">${esc(intro)}</p><p style="margin:0 0 6px"><b>Il manque encore :</b></p><ul style="margin:0 0 14px;padding-left:20px">${todo.map((t) => `<li style="margin:0 0 4px">${esc(t)}</li>`).join('')}</ul>${rgAppelHtml(o.baseUrl)}`,
@@ -74,7 +74,7 @@ export function buildRelanceEmail(o: { etape: number; prenom?: string | null; li
 
 /** SMS de relance : JAMAIS de lien (le lien et les explications sont dans l'e-mail envoyé juste avant) */
 export function buildRelanceSms(o: { etape: number; manquants: readonly string[] }): string {
-  return `Éco CEE : ${o.etape === DERNIERE ? 'dernier rappel, ' : ''}votre dossier attend encore : ${manquantsCourts(o.manquants).join(', ')}. Toutes les infos et le lien de votre espace sont dans votre boîte mail. ${STOP_MENTION}`
+  return `Eco Habitat : ${o.etape === DERNIERE ? 'dernier rappel, ' : ''}votre dossier attend encore : ${manquantsCourts(o.manquants).join(', ')}. Toutes les infos et le lien de votre espace sont dans votre boîte mail. ${STOP_MENTION}`
 }
 
 /** E-mail au bureau à chaque relance : coordonnées du client et pièces manquantes, pour l'appeler */

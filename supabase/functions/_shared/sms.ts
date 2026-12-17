@@ -39,4 +39,4 @@ export const STOP_MENTION = 'STOP au 36180'
 export const smsDocumentsVerifies = () => `Vos documents ont bien été vérifiés. Votre demande est prise en charge. ${STOP_MENTION}`
 
 /** SMS immédiat à la réception d'une demande de la landing (mobile 06/07 uniquement). La nuit (hors 07:30–21:00), pas de « très vite » : même règle que le mail 2. */
-export const smsDemandeEnregistree = (jour = true) => `Éco CEE : votre demande a bien été enregistrée. Un conseiller ${jour ? 'va vous recontacter très vite' : 'vous recontactera au plus vite'}. ${STOP_MENTION}`
+export const smsDemandeEnregistree = (jour = true) => `Eco Habitat : votre demande a bien été enregistrée. Un conseiller ${jour ? 'va vous recontacter très vite' : 'vous recontactera au plus vite'}. ${STOP_MENTION}`

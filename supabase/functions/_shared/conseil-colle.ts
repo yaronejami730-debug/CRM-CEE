@@ -156,5 +156,5 @@ export function messageClient(o: { prenom?: string | null; liberation: Date; adh
   const quand = memeJour(o.liberation, o.aujourdhui ?? new Date()) ? `aujourd’hui à partir de ${heureParis(o.liberation)}` : `demain à partir de ${heureParis(o.liberation)}`
   return `Bonjour${o.prenom ? ` ${o.prenom}` : ''}, votre ${o.quoi ?? 'pare-brise'} est posé${o.feminin ? 'e' : ''}. Vous pouvez reprendre la route ${quand}. `
     + `Pendant 24 h : gardez les adhésifs ${o.adhesifsH ?? 24} h, ne claquez pas les portes vitres fermées (laissez une vitre entrouverte), évitez les dos d’âne, `
-    + `pas de Karcher (lavage haute pression) ni de station de lavage pendant 48 h. Bonne route ! Éco CEE`
+    + `pas de Karcher (lavage haute pression) ni de station de lavage pendant 48 h. Bonne route ! Eco Habitat`
 }

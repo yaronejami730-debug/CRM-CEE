@@ -31,13 +31,13 @@ const resume = (i: Intervention) => [i.client, i.ville].filter(Boolean).join(' �
 /** Création dans Équipe (ou lien renvoyé) : le lien de son app et son code */
 export function mailLienTech(o: { baseUrl: string; prenom?: string | null; lien: string; code: string }): Mail {
   return {
-    subject: 'Votre app technicien Éco CEE',
+    subject: 'Votre app technicien Eco Habitat',
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre app technicien', preheader: `Code d’accès : ${o.code}`,
-      body: bonjour(o.prenom) + P('Voici votre app Éco CEE. Vous y recevez les interventions, vous proposez vos dates, vous prenez les 4 photos pour l’expert et vous échangez avec le bureau.')
+      body: bonjour(o.prenom) + P('Voici votre app Eco Habitat. Vous y recevez les interventions, vous proposez vos dates, vous prenez les 4 photos pour l’expert et vous échangez avec le bureau.')
         + P(`Code d’accès : <b style="font-size:22px;letter-spacing:4px">${esc(o.code)}</b>`),
       cta: { label: 'Ouvrir mon app', url: o.lien },
       note: 'Sur iPhone : ouvrez le lien dans Safari, touchez Partager puis « Sur l’écran d’accueil », puis activez les notifications dans l’app. Sur Android : ouvrez le lien dans Chrome et activez les notifications. Le même lien sert à toute votre équipe.' }),
-    text: `Votre app technicien Éco CEE : ${o.lien}\nCode d'accès : ${o.code}`,
+    text: `Votre app technicien Eco Habitat : ${o.lien}\nCode d'accès : ${o.code}`,
   }
 }
 
@@ -231,9 +231,9 @@ export function mailRdvQuestion(o: { baseUrl: string; prenom?: string | null; li
 export function mailLienCalibreur(o: { baseUrl: string; prenom?: string | null; lien: string; code: string }): Mail {
   // 02/12/2026 : « votre application est prête », lien + code + installation iPhone / Android + notifications
   return {
-    subject: 'Votre application calibreur Éco CEE est prête',
+    subject: 'Votre application calibreur Eco Habitat est prête',
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre application est prête', preheader: `Votre lien et votre code d’accès : ${o.code}`,
-      body: bonjour(o.prenom) + P('Votre application Éco CEE est prête. Vous y recevez chaque nouveau client à calibrer (nom, date, véhicule, avis d’impôt) et vous y déposez vos rapports de calibrage.')
+      body: bonjour(o.prenom) + P('Votre application Eco Habitat est prête. Vous y recevez chaque nouveau client à calibrer (nom, date, véhicule, avis d’impôt) et vous y déposez vos rapports de calibrage.')
         + P(`Votre code d’accès : <b style="font-size:22px;letter-spacing:4px">${esc(o.code)}</b>`)
         + P('<b>Installez-la sur votre téléphone (1 minute) :</b>')
         + P('<b>Sur iPhone</b> : ouvrez le lien ci-dessous <b>avec Safari</b>, touchez <b>⋯</b> ou le bouton <b>Partager</b> (le carré avec la flèche vers le haut), puis <b>« Sur l’écran d’accueil »</b> → <b>Ajouter</b>.')
@@ -242,7 +242,7 @@ export function mailLienCalibreur(o: { baseUrl: string; prenom?: string | null; 
         + P('Chaque client vous est aussi envoyé par e-mail, avec la date du rendez-vous. Après le calibrage, déposez le rapport sur le client dans l’app.'),
       cta: { label: 'Ouvrir mon application', url: o.lien },
       note: 'Gardez cet e-mail : le lien et le code ne changent jamais.' }),
-    text: `Votre application calibreur Éco CEE est prête.\nLien : ${o.lien}\nCode d'accès : ${o.code}\n\nInstallation :\n- iPhone : ouvrez le lien avec Safari, touchez Partager (carré avec la flèche) puis « Sur l'écran d'accueil » → Ajouter.\n- Android : ouvrez le lien avec Chrome, menu ⋮ → « Installer l'application ».\nOuvrez l'app depuis l'icône, entrez le code, puis « Activer les notifications ».`,
+    text: `Votre application calibreur Eco Habitat est prête.\nLien : ${o.lien}\nCode d'accès : ${o.code}\n\nInstallation :\n- iPhone : ouvrez le lien avec Safari, touchez Partager (carré avec la flèche) puis « Sur l'écran d'accueil » → Ajouter.\n- Android : ouvrez le lien avec Chrome, menu ⋮ → « Installer l'application ».\nOuvrez l'app depuis l'icône, entrez le code, puis « Activer les notifications ».`,
   }
 }
 

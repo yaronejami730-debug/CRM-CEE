@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
   /** Le lien du portail (UN seul par dossier, gardé chiffré) envoyé au client par e-mail ET SMS. Réutilise le lien actif (prolongé de 90 jours),
    *  sinon en crée un. Renvoie le canal (« email+sms », « email », « sms » ou « non envoyé »). Un échec d'envoi ne lève jamais d'erreur. */
   async function envoyerLien(dossierId: string, prenom: string, email: string | null, telephone: string | null, demande?: { message: string; sms: string }): Promise<string> {
-    const base = env('PORTAL_BASE_URL').replace(/\/+$/, ''), bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Éco CEE'
+    const base = env('PORTAL_BASE_URL').replace(/\/+$/, ''), bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Eco Habitat'
     const ring = parseKeyRing(env('DOC_ENCRYPTION_KEYS'), env('DOC_ENCRYPTION_KEY'))
     try {
       const expires = new Date(Date.now() + TTL_JOURS * 86400_000)
@@ -513,7 +513,7 @@ Deno.serve(async (req) => {
       const conversations = ids.filter((i) => parId.has(i)).map((i) => {
         const d = parId.get(i)!, c = par.get(i)!
         return { id: i, nom: [d.client_prenom, d.client_nom].filter(Boolean).join(' ') || d.numero || 'Dossier', plaque: d.plaque, numero: d.numero,
-          dernier: { texte: c.dernier.body.slice(0, 160), qui: c.dernier.author_role === 'saisie' ? 'Moi' : c.dernier.author_nom ?? 'Éco CEE', moi: c.dernier.author_role === 'saisie', le: c.dernier.created_at },
+          dernier: { texte: c.dernier.body.slice(0, 160), qui: c.dernier.author_role === 'saisie' ? 'Moi' : c.dernier.author_nom ?? 'Eco Habitat', moi: c.dernier.author_role === 'saisie', le: c.dernier.created_at },
           recus: c.recus }
       })
       return json(req, 200, { conversations })
@@ -566,7 +566,7 @@ Deno.serve(async (req) => {
         if (!bkey || !sender) return json(req, 503, { error: 'Envoi d’e-mails non configuré.' })
         const mail = mailAvis({ baseUrl: env('PORTAL_BASE_URL').replace(/\/+$/, ''), prenom: c.client_prenom, avis: env('GOOGLE_AVIS_URL').trim() || AVIS_GOOGLE })
         const m = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-          body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: c.client_email, toName: c.client_prenom, mail }), tags: ['avis-google'] }) }).catch(() => null)
+          body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: c.client_email, toName: c.client_prenom, mail }), tags: ['avis-google'] }) }).catch(() => null)
         if (!m?.ok) return json(req, 502, { error: 'E-mail non envoyé. Réessayez.' })
         await fetch(`${url}/rest/v1/audit_log`, { method: 'POST', headers: H, body: JSON.stringify({ dossier_id: id, action: 'avis_google_envoye', details: { par: 'saisie' } }) }).catch(() => undefined)
         return json(req, 200, { ok: true, le: new Date().toISOString() })
@@ -597,7 +597,7 @@ Deno.serve(async (req) => {
         // 16/12/2026 : coches comme WhatsApp sur les messages de la saisie : ✓ envoyé, ✓✓ reçu (bureau prévenu), ✓✓ bleu vu (conversation ouverte au CRM après le message)
         const lus = await fetch(`${url}/rest/v1/dossier_messages_lus?dossier_id=eq.${id}&select=lu_at&order=lu_at.desc&limit=1`, { headers: H }).then((r) => (r.ok ? r.json() : [])).catch(() => []) as { lu_at: string }[]
         const vuJusqua = lus[0]?.lu_at ?? null
-        return json(req, 200, { presents, rdv: dz[0]?.date_intervention ?? null, vu_jusqua: vuJusqua, messages: l.map((x) => ({ recu: !!(x as { dest_prevenu_at?: string | null }).dest_prevenu_at, id: x.id, moi: x.author_role === 'saisie', appel: x.author_role === 'appel', qui: x.author_role === 'saisie' ? 'Moi' : x.author_role === 'appel' ? 'Appel' : x.author_nom ?? 'Éco CEE', texte: x.body, le: x.created_at, audio: x.audio ?? vocaux.get(x.id) ?? null, vocal: !!x.vocal, pour: x.pour ?? null,
+        return json(req, 200, { presents, rdv: dz[0]?.date_intervention ?? null, vu_jusqua: vuJusqua, messages: l.map((x) => ({ recu: !!(x as { dest_prevenu_at?: string | null }).dest_prevenu_at, id: x.id, moi: x.author_role === 'saisie', appel: x.author_role === 'appel', qui: x.author_role === 'saisie' ? 'Moi' : x.author_role === 'appel' ? 'Appel' : x.author_nom ?? 'Eco Habitat', texte: x.body, le: x.created_at, audio: x.audio ?? vocaux.get(x.id) ?? null, vocal: !!x.vocal, pour: x.pour ?? null,
           envoyer_at: x.envoyer_at ?? null, envoye_at: x.envoye_at ?? null, annule_at: x.annule_at ?? null, annule_par: x.annule_par ?? null })) })
       }
       // Rappel du client : jour et heure choisis, confirmation par e-mail tout de suite, e-mail 15 minutes avant (SQL 86)
@@ -668,7 +668,7 @@ Deno.serve(async (req) => {
         const phrase = liste.length > 1 ? `${liste.slice(0, -1).join(', ')} et ${liste[liste.length - 1]}` : liste[0]!
         const canal = await envoyerLien(id, c.client_prenom ?? '', c.client_email, c.client_telephone, {
           message: `Merci de nous envoyer ${phrase}.${p.req.note ? ` ${p.req.note}` : ''}`,
-          sms: `Éco CEE : merci de nous envoyer ${phrase} depuis votre espace :`.slice(0, 280) })
+          sms: `Eco Habitat : merci de nous envoyer ${phrase} depuis votre espace :`.slice(0, 280) })
         return canal === 'non envoyé' ? json(req, 502, { error: 'Demande enregistrée, mais ni e-mail ni SMS n’a pu partir : appelez le client.' }) : json(req, 200, { ok: true, canal })
       }
       // 01/12/2026 : lieu du sinistre (obligatoire) corrigé ou ajouté depuis la fiche
@@ -838,7 +838,7 @@ Deno.serve(async (req) => {
       if (!parMail.ok || !parTel.ok) return json(req, 502, { error: 'Vérification impossible. Réessayez.' })
       const memes = new Set<string>(((await parMail.json()) as { id: string }[]).map((x) => x.id))
       for (const x of (await parTel.json()) as { id: string; client_telephone: string | null }[]) if ((x.client_telephone ?? '').replace(/\D/g, '').slice(-9) === neuf) memes.add(x.id)
-      if (memes.size >= MAX_DOSSIERS_CLIENT) return json(req, 409, { error: `Ce client a déjà ${memes.size} dossiers en cours (${MAX_DOSSIERS_CLIENT} au maximum). Contactez Éco CEE.` })
+      if (memes.size >= MAX_DOSSIERS_CLIENT) return json(req, 409, { error: `Ce client a déjà ${memes.size} dossiers en cours (${MAX_DOSSIERS_CLIENT} au maximum). Contactez Eco Habitat.` })
     }
 
     if (!(await quota)) return json(req, 429, { error: 'Trop de dossiers aujourd’hui. Réessayez demain ou appelez-nous.' })
@@ -892,7 +892,7 @@ Deno.serve(async (req) => {
     }
 
     // 2) Le lien du portail (unique, gardé chiffré) envoyé au client par e-mail et SMS. Un échec d'envoi n'annule jamais le dossier.
-    const base = env('PORTAL_BASE_URL').replace(/\/+$/, ''), bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Éco CEE'
+    const base = env('PORTAL_BASE_URL').replace(/\/+$/, ''), bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Eco Habitat'
     const canal = await envoyerLien(dos.id, s.prenom, s.email, s.telephone)
 
     // 3) Le bureau est prévenu

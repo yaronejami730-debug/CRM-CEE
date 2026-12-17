@@ -87,7 +87,7 @@ export function buildApporteurMails(o: { apporteur: string; client: string; tele
     text: `Bonjour ${o.apporteur},\n\nVotre nouveau dossier ${o.numero} (${o.client}) a bien été enregistré. Notre équipe rappelle le client et prend le relais : assurance, rendez-vous, intervention.\n\nAccéder à tous mes dossiers : ${o.apportsUrl}`,
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre nouveau dossier est bien enregistré', preheader: `Dossier ${o.numero} · ${o.client}`,
       body: `<p style="margin:0 0 14px">Bonjour ${esc(o.apporteur)},</p><p style="margin:0 0 14px">Votre nouveau dossier <b>${esc(o.numero)}</b> pour <b>${esc(o.client)}</b> a bien été enregistré. Notre équipe rappelle le client et prend le relais : assurance, rendez-vous, intervention.</p>`,
-      cta: { label: 'Accéder à tous mes dossiers', url: o.apportsUrl }, note: 'Ce bouton ouvre votre espace Éco CEE (connexion avec votre compte) : vous y suivez tous les dossiers que vous avez apportés.' }),
+      cta: { label: 'Accéder à tous mes dossiers', url: o.apportsUrl }, note: 'Ce bouton ouvre votre espace Eco Habitat (connexion avec votre compte) : vous y suivez tous les dossiers que vous avez apportés.' }),
   }
   return { interne, apporteur }
 }

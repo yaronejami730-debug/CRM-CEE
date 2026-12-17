@@ -18,9 +18,9 @@ const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.s
 /** Couleurs d'un document. Par défaut : bleu marine (documents officiels). « rouge » : la DA du CRM (src/theme.css). */
 export interface Theme { accent: RGB; ink: RGB; shade: RGB; grey: RGB; fact: RGB; logo: string }
 export const THEME_MARINE: Theme = { accent: [0.04, 0.16, 0.36], ink: [0.08, 0.13, 0.24], shade: [0.93, 0.95, 0.98], grey: [0.42, 0.47, 0.56], fact: [0.04, 0.16, 0.36], logo: 'logo-navy.png' }
-export const THEME_ROUGE: Theme = { accent: hex('#CF3A12'), ink: hex('#17171A'), shade: hex('#FBEDE7'), grey: hex('#5E5955'), fact: hex('#17171A'), logo: 'logo-couleur.png' }
+export const THEME_ROUGE: Theme = { accent: hex('#4E8A2A'), ink: hex('#17171A'), shade: hex('#EDF5E6'), grey: hex('#5E5955'), fact: hex('#17171A'), logo: 'logo-couleur.png' }
 
-// Logo Éco CEE (public/logo-navy.png ou logo-couleur.png), chargé une seule fois par fichier. Sans logo (hors navigateur, hors ligne) : en-tête texte.
+// Logo Eco Habitat (public/logo-navy.png ou logo-couleur.png), chargé une seule fois par fichier. Sans logo (hors navigateur, hors ligne) : en-tête texte.
 const logoBytes = new Map<string, Promise<Uint8Array | null>>()
 function loadLogo(file: string): Promise<Uint8Array | null> {
   let p = logoBytes.get(file)
@@ -86,7 +86,7 @@ export class Writer {
     if (this.logo) {
       const lw = (this.logo.width / this.logo.height) * lh
       this.page.drawImage(this.logo, { x: M, y: top - lh, width: lw, height: lh })
-    } else this.page.drawText(clean(societe.nom || 'Éco CEE'), { x: M, y: top - 22, size: 16, font: this.bold, color: rgb(...this.theme.accent) })
+    } else this.page.drawText(clean(societe.nom || 'Eco Habitat'), { x: M, y: top - 22, size: 16, font: this.bold, color: rgb(...this.theme.accent) })
     const info = [societe.nom, societe.adresse, [societe.tel, societe.email].filter(Boolean).join(' · ')].filter(Boolean)
     info.forEach((l, i) => {
       const f = i === 0 ? this.bold : this.font, t = clean(l), sz = i === 0 ? 9.5 : 8.5

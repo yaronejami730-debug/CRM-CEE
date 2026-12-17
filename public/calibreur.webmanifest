@@ -1,5 +1,5 @@
 {
-  "name": "Express Pare-Brise · Calibreur",
+  "name": "Eco Habitat · Calibreur",
   "short_name": "EPB Calibreur",
   "lang": "fr",
   "id": "./",
@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FAF7F5",
-  "theme_color": "#CF3A12",
+  "background_color": "#F7F9F5",
+  "theme_color": "#4E8A2A",
   "icons": [
     {
       "src": "/icon-192.png",

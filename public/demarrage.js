@@ -11,7 +11,7 @@
     root.innerHTML = '<div style="font:16px system-ui,-apple-system,sans-serif;max-width:420px;margin:22vh auto 0;padding:0 20px;text-align:center;color:#17171A">'
       + '<p style="font-weight:700;font-size:18px;margin:0 0 8px">L’application ne s’est pas chargée</p>'
       + '<p style="color:#5E5955;margin:0 0 20px">Une ancienne version est probablement restée en mémoire. Appuyez sur « Réparer » : rien de ce que vous avez saisi n’est perdu.</p>'
-      + '<button id="reparer" style="font:inherit;font-weight:700;background:#CF3A12;color:#fff;border:0;border-radius:10px;padding:12px 26px;cursor:pointer">Réparer</button></div>'
+      + '<button id="reparer" style="font:inherit;font-weight:700;background:#4E8A2A;color:#fff;border:0;border-radius:10px;padding:12px 26px;cursor:pointer">Réparer</button></div>'
     document.getElementById('reparer').onclick = function () {
       this.disabled = true; this.textContent = 'Réparation…'
       var etapes = []

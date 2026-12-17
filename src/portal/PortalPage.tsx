@@ -504,7 +504,7 @@ function BandeauSafari() {
     </div>)
 }
 
-// WhatsApp professionnel (06 64 88 46 36) : le client préfère envoyer ses documents par WhatsApp. La conversation s'ouvre avec un message
+// WhatsApp professionnel ([numéro à compléter]) : le client préfère envoyer ses documents par WhatsApp. La conversation s'ouvre avec un message
 // prérempli (n° de dossier) ; il y joint ses photos. Le bureau les reçoit sur le WhatsApp pro et les range dans le dossier.
 // Numéro WhatsApp de l'entreprise CEE (format international sans +), dans .env : VITE_WHATSAPP_PRO. Vide = bouton masqué.
 const WHATSAPP_PRO: string = import.meta.env.VITE_WHATSAPP_PRO ?? ''

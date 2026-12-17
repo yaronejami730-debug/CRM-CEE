@@ -12,7 +12,7 @@ import { smsCalibreur, smsTechnicien, texteConfirmee, texteNouvelle, texteRedema
 
 type Canal = 'push' | 'email' | 'sms'
 interface Notif { quand: string; canaux: Canal[]; titre?: string; texte: string; sms?: string; mail?: string; note?: string; ancien?: boolean }
-const B = location.origin, lien = 'https://www.expressparebrise.io/c/exemple', lienT = 'https://www.expressparebrise.io/tech/exemple/', lienC = 'https://www.expressparebrise.io/calibreur/exemple/'
+const B = location.origin, lien = 'https://crm-eco-cee.vercel.app/c/exemple', lienT = 'https://crm-eco-cee.vercel.app/tech/exemple/', lienC = 'https://crm-eco-cee.vercel.app/calibreur/exemple/'
 const R = { client: 'Julie Dupont', ville: 'Saint-Ouen-l’Aumône', vitrage: 'pare_brise' }
 const debut = new Date('2026-11-27T10:00:00')
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
@@ -32,7 +32,7 @@ const ROLES: { role: string; qui: string; liste: Notif[] }[] = [
     { quand: 'Client clique « Enregistrer ma déclaration »', canaux: ['email'], titre: L.buildDeclaredEmail({ prenom: 'Julie', numero: 'D-26-0057', suiviLink: B, baseUrl: B }).subject, texte: 'Mail de confirmation avec le numéro de dossier.', mail: 'mail4' },
     { quand: 'Bureau programme un rappel téléphonique', canaux: ['email'], titre: mailConfirmation({ prenom: 'Julie', quand: debut, baseUrl: B }).subject, texte: 'Mail : « nous vous appelons le … ».' },
     { quand: '15 min avant le rappel téléphonique', canaux: ['email'], titre: mailRappel({ prenom: 'Julie', quand: debut, baseUrl: B }).subject, texte: 'Mail : « nous vous appelons à … ».' },
-    { quand: 'Toutes les pièces validées par le bureau', canaux: ['email'], titre: 'Express Pare-Brise : vos documents ont bien été vérifiés', texte: 'Bonjour Julie,\nVos documents ont bien été vérifiés. Votre demande est prise en charge.', note: 'Une seule fois par dossier. E-mail seulement (plus de SMS).' },
+    { quand: 'Toutes les pièces validées par le bureau', canaux: ['email'], titre: 'Eco Habitat : vos documents ont bien été vérifiés', texte: 'Bonjour Julie,\nVos documents ont bien été vérifiés. Votre demande est prise en charge.', note: 'Une seule fois par dossier. E-mail seulement (plus de SMS).' },
     { quand: '1 h après que la date est fixée (le bureau valide une des 3 dates du technicien, ou met la date à la main)', canaux: ['sms', 'email'], titre: mailConfirmationRdv({ baseUrl: B, prenom: 'Julie', date: '2026-11-27', heure: '10:00', adresse: '40 avenue Lamartine, 95550 Bessancourt' }).subject, texte: 'Mail : date, adresse, véhicule ; le technicien appellera pour le lieu exact.', sms: smsConfirmation({ prenom: 'Julie', date: '2026-11-27', heure: '10:00', adresse: '40 avenue Lamartine, 95550 Bessancourt' }), note: 'Pas envoyé si l’annonce de la veille / du jour part déjà (pas de doublon).' },
     { quand: 'Rendez-vous le MATIN (avant 12 h) : la veille à 18 h', canaux: ['sms', 'email'], titre: mailAnnonce({ baseUrl: B, prenom: 'Julie', heure: '10:00' }).subject, texte: mailAnnonce({ baseUrl: B, prenom: 'Julie', heure: '10:00' }).text, sms: smsAnnonce({ prenom: 'Julie', heure: '10:00' }) },
     { quand: 'Rendez-vous l’APRÈS-MIDI (12 h et après) : le jour même à 9 h', canaux: ['sms', 'email'], titre: mailAnnonce({ baseUrl: B, prenom: 'Julie', heure: '14:00' }).subject, texte: mailAnnonce({ baseUrl: B, prenom: 'Julie', heure: '14:00' }).text, sms: smsAnnonce({ prenom: 'Julie', heure: '14:00' }) },

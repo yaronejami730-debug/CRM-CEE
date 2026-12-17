@@ -56,12 +56,12 @@ export function buildInviteEmail(o: { nom?: string; email: string; password: str
   const hello = o.nom?.trim() ? `Bonjour ${o.nom.trim()},` : 'Bonjour,'
   const mono = 'font-family:Menlo,Consolas,monospace;font-size:15px;background:#f1f4f9;padding:3px 8px;border-radius:4px'
   const role = o.roleLabel ? ` Votre rôle : ${o.roleLabel}.` : ''
-  const welcome = 'Bienvenue chez Éco CEE.'
+  const welcome = 'Bienvenue chez Eco Habitat.'
   const ask = 'Veuillez vous connecter via le bouton ci-dessous.'
   const first = 'À votre première connexion, vous choisirez directement votre mot de passe personnel (12 caractères minimum).'
-  const text = `${hello}\n\n${welcome}${role}\n${ask}\n\nConnexion : ${o.loginUrl}\nIdentifiant : ${o.email}\nMot de passe provisoire : ${o.password}\n\n${first} Ne transmettez ce message à personne.\n\nÉco CEE`
+  const text = `${hello}\n\n${welcome}${role}\n${ask}\n\nConnexion : ${o.loginUrl}\nIdentifiant : ${o.email}\nMot de passe provisoire : ${o.password}\n\n${first} Ne transmettez ce message à personne.\n\nEco Habitat`
   const html = emailLayout({
-    baseUrl: o.baseUrl, title: 'Bienvenue chez Éco CEE', preheader: 'Votre compte est prêt : connectez-vous avec le bouton ci-dessous.',
+    baseUrl: o.baseUrl, title: 'Bienvenue chez Eco Habitat', preheader: 'Votre compte est prêt : connectez-vous avec le bouton ci-dessous.',
     body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(welcome + role)}<br>${esc(ask)}</p>
 <p style="margin:0 0 8px">Identifiant : <span style="${mono}">${esc(o.email)}</span></p>
 <p style="margin:0 0 14px">Mot de passe provisoire : <span style="${mono}">${esc(o.password)}</span></p>
@@ -69,21 +69,21 @@ export function buildInviteEmail(o: { nom?: string; email: string; password: str
     cta: { label: 'Me connecter', url: o.loginUrl },
     note: 'Ne transmettez ce message à personne. Le mot de passe provisoire ne fonctionne que jusqu’à votre premier changement de mot de passe.',
   })
-  return { subject: 'Éco CEE : bienvenue', html, text }
+  return { subject: 'Eco Habitat : bienvenue', html, text }
 }
 
 /** Mail de bienvenue d'un nouveau compte : la personne crée SON mot de passe avec le bouton (aucun mot de passe n'est envoyé ni connu de l'administrateur). Lien à usage unique. */
 export function buildWelcomeLinkEmail(o: { nom?: string; email: string; link: string; baseUrl: string; roleLabel?: string }): Mail {
   const hello = o.nom?.trim() ? `Bonjour ${o.nom.trim()},` : 'Bonjour,'
   const role = o.roleLabel ? ` Votre rôle : ${o.roleLabel}.` : ''
-  const welcome = 'Bienvenue chez Éco CEE.'
+  const welcome = 'Bienvenue chez Eco Habitat.'
   const ask = 'Votre compte est créé. Choisissez votre mot de passe personnel avec le bouton ci-dessous.'
-  const text = `${hello}\n\n${welcome}${role}\n${ask}\n\nIdentifiant : ${o.email}\nCréer mon mot de passe : ${o.link}\n\nCe lien est personnel et à usage unique. S'il a expiré, utilisez « Mot de passe oublié » sur la page de connexion. Ne transmettez ce message à personne.\n\nÉco CEE`
+  const text = `${hello}\n\n${welcome}${role}\n${ask}\n\nIdentifiant : ${o.email}\nCréer mon mot de passe : ${o.link}\n\nCe lien est personnel et à usage unique. S'il a expiré, utilisez « Mot de passe oublié » sur la page de connexion. Ne transmettez ce message à personne.\n\nEco Habitat`
   const html = emailLayout({
-    baseUrl: o.baseUrl, title: 'Bienvenue chez Éco CEE', preheader: 'Votre compte est prêt : créez votre mot de passe.',
+    baseUrl: o.baseUrl, title: 'Bienvenue chez Eco Habitat', preheader: 'Votre compte est prêt : créez votre mot de passe.',
     body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(welcome + role)}<br>${esc(ask)}</p><p style="margin:0">Votre identifiant : <b>${esc(o.email)}</b></p>`,
     cta: { label: 'Créer mon mot de passe', url: o.link },
     note: `Ce lien est personnel et à usage unique. S’il a expiré, utilisez « Mot de passe oublié » sur la page de connexion. Ne transmettez ce message à personne.<br>Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br>${esc(o.link)}`,
   })
-  return { subject: 'Éco CEE : bienvenue, créez votre mot de passe', html, text }
+  return { subject: 'Eco Habitat : bienvenue, créez votre mot de passe', html, text }
 }

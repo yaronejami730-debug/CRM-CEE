@@ -9,7 +9,7 @@ type RGB = [number, number, number]
 const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]
 // mêmes valeurs que src/theme.css
 export const C = {
-  rouge: hex('#CF3A12'), rougeFonce: hex('#A42D0C'), rougeFond: hex('#FBEDE7'),
+  rouge: hex('#4E8A2A'), rougeFonce: hex('#3A6B1E'), rougeFond: hex('#EDF5E6'),
   vert: hex('#157A53'), vertFond: hex('#E2F4EB'),
   ambre: hex('#B4440B'), ambreFond: hex('#FDEBE3'),
   alerte: hex('#B0213A'), alerteFond: hex('#FCE6E9'),

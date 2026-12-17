@@ -12,7 +12,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const KIND: Record<string, string> = { cession: 'cession de créance', ordre: 'ordre de réparation', devis: 'devis', facture: 'facture', attestation_garantie: 'attestation de garantie', accord: 'accord assurance', rapport_calibrage: 'rapport de calibrage', preuve_notif: 'preuve de notification', echange: 'échange', autre: 'autre document' }
 // Messagerie interne (26/11/2026) : le bureau (CRM) ↔ la saisie (Noam), + les commentaires de Réseau Glace posés par le robot. Le client n'y écrit jamais.
 const QUI: Record<string, string> = { saisie: 'Saisie (Noam)', reseauglace: 'Réseau Glace', admin: 'Bureau (CRM)', staff: 'Bureau (CRM)' }
-/** 09/12/2026 : échanges Réseau Glace réécrits depuis leur site : « Noam Benchimol → Reseauglass » = nous ; « 🏢 X · Reseauglass (rôle) » = eux */
+/** 09/12/2026 : échanges Réseau Glace réécrits depuis leur site : « Marc Durand → Reseauglass » = nous ; « 🏢 X · Reseauglass (rôle) » = eux */
 const quiRG = (nom: string | null) => /→\s*Reseauglass/i.test(nom ?? '') ? 'Nous → Réseau Glace (Noam)' : `Réseau Glace${(nom ?? '').match(/\(([^)]+)\)\s*$/) ? ` (${(nom ?? '').match(/\(([^)]+)\)\s*$/)![1]})` : ''}`
 const ACTION: Record<string, string> = { tech_creneau_valide: 'date validée avec le client', statut_force: 'statut changé à la main', lien_envoye: 'lien envoyé', relance_lien: 'relance envoyée' }
 

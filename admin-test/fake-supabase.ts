@@ -7,10 +7,10 @@ const tables: Record<string, Row[]> = {
   profiles: [
     { id: 'x', role: 'admin', role_key: 'admin', nom: 'Compte test', contact_id: null, active: true },
     { id: 'p2', role: 'operateur', role_key: 'operateur', nom: 'Sarah Cohen', contact_id: null, active: true },
-    { id: 'p3', role: 'technicien', role_key: 'technicien', nom: 'Noam Benchimol', contact_id: 'c1', active: true },
+    { id: 'p3', role: 'technicien', role_key: 'technicien', nom: 'Marc Durand', contact_id: 'c1', active: true },
     { id: 'p4', role: 'telepro', role_key: 'telepro', nom: 'Inscription à valider', contact_id: null, active: false },
   ],
-  contacts: [{ id: 'c1', nom: 'Benchimol', prenom: 'Noam', type: 'Technicien' }, { id: 'c2', nom: 'Azoulay', prenom: 'David', type: 'Calibreur' }],
+  contacts: [{ id: 'c1', nom: 'Durand', prenom: 'Marc', type: 'Technicien' }, { id: 'c2', nom: 'Azoulay', prenom: 'David', type: 'Calibreur' }],
 }
 const listeners = new Set<() => void>()
 

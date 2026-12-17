@@ -43,11 +43,11 @@ export function plateformeDe(source: string | null | undefined): Plateforme {
   return 'autre'
 }
 export const NOM_PLATEFORME: Record<Plateforme, string> = { meta: 'Meta', google: 'Google', site: 'Site', saisie: 'Saisie manuelle', autre: 'Autre' }
-export const COULEUR_PLATEFORME: Record<Plateforme, string> = { meta: '#1D58B5', google: '#CF3A12', site: '#0B7482', saisie: '#6E3FD1', autre: '#A8A29E' }
+export const COULEUR_PLATEFORME: Record<Plateforme, string> = { meta: '#1D58B5', google: '#4E8A2A', site: '#0B7482', saisie: '#6E3FD1', autre: '#A8A29E' }
 
 /** Teinte de chaque étape dans le camembert : la même que les pastilles .etape.e-<clé> du CRM */
 export const COULEUR_ETAPE_HEX: Record<string, string> = {
-  nouveau: '#94A3B8', attente_documents: '#E8590C', attente_verif_rg: '#CF3A12', chez_rg: '#6D28D9', complement: '#F59E0B', acceptation: '#1D4ED8',
+  nouveau: '#94A3B8', attente_documents: '#E8590C', attente_verif_rg: '#4E8A2A', chez_rg: '#6D28D9', complement: '#F59E0B', acceptation: '#1D4ED8',
   signature: '#0F766E', intervention: '#22A55B', intervention_planifiee: '#4F46E5', intervention_en_cours: '#EAB308', intervention_terminee: '#166534', attente_facturation: '#475569', termine_paye: '#047857',
 }
 
@@ -78,7 +78,7 @@ export interface Tableau {
   leadsVersDossier: number
 }
 
-const TEINTES_ASSUREURS = ['#CF3A12', '#1D58B5', '#157A53', '#6E3FD1', '#0B7482', '#E8590C', '#A8A29E']
+const TEINTES_ASSUREURS = ['#4E8A2A', '#1D58B5', '#157A53', '#6E3FD1', '#0B7482', '#E8590C', '#A8A29E']
 
 /** Tout le tableau de bord, pour la période choisie (les N derniers jours, aujourd'hui compris) et la même durée juste avant. */
 export function calculerTableau(rows: Dossier[], leadsBruts: LeadStat[], jours: Periode, now = new Date()): Tableau {

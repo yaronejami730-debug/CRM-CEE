@@ -5,7 +5,7 @@ export const TYPES_ANCIENS = ['Partenaire', 'Support / Fournisseur', 'À contact
 export const STATUTS = ['Actif', 'À contacter', 'En attente', 'Inactif'] as const
 export type ContactType = (typeof TYPES)[number] | (typeof TYPES_ANCIENS)[number]
 /** Libellé court d'un type (le technicien est « interne », le partenaire a sa propre société) */
-export const TYPE_HINT: Record<string, string> = { Technicien: 'Employé Éco CEE', 'Partenaire technicien': 'Société sous-traitante (camion, matériel)', Calibreur: 'Calibrage ADAS', "Apporteur d'affaires": 'Ramène des clients avec son lien (commission)' }
+export const TYPE_HINT: Record<string, string> = { Technicien: 'Employé Eco Habitat', 'Partenaire technicien': 'Société sous-traitante (camion, matériel)', Calibreur: 'Calibrage ADAS', "Apporteur d'affaires": 'Ramène des clients avec son lien (commission)' }
 export type Statut = (typeof STATUTS)[number]
 
 export interface Contact {

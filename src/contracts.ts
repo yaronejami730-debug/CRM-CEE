@@ -6,7 +6,7 @@ export { VITRAGES, VITRAGE_DEFAUT, vitrageLabel, type Vitrage } from './dossiers
 
 // ---------------------------------------------------------------- Portail client : parcours guidé (étape 41)
 /** Nom de l'entreprise affiché au client (portail, e-mails). À régler dans .env : VITE_MARQUE. */
-export const MARQUE: string = import.meta.env.VITE_MARQUE ?? 'Éco CEE'
+export const MARQUE: string = import.meta.env.VITE_MARQUE ?? 'Eco Habitat'
 /** Adresse affichée au client quand son lien n'est plus valable. À régler dans .env : VITE_CONTACT_EMAIL. */
 export const PORTAL_CONTACT_EMAIL: string = import.meta.env.VITE_CONTACT_EMAIL ?? 'contact@exemple.fr'
 /** Les 3 photos du vitrage, dans l'ordre du parcours. Les clés de stockage (cl_bris_1..3) ne changent pas : seul l'ordre d'affichage est fixé ici.

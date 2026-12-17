@@ -52,7 +52,7 @@ export default function TarifsAdmin() {
       setContacts((cs) => cs.map((x) => (x.id === c.id ? { ...x, apporteur_token: t } : x)))
     }
     // Adresse officielle du site, jamais celle de l'écran en cours (aperçu Vercel, domaine sans www…) : la fonction n'accepte que l'origine officielle
-    const url = `${/(^|\.)expressparebrise\.io$/.test(location.hostname) ? location.origin : 'https://www.expressparebrise.io'}/apporteur/${t}`
+    const url = `${/(^|\.)expressparebrise\.io$/.test(location.hostname) ? location.origin : 'https://crm-eco-cee.vercel.app'}/apporteur/${t}`
     let copie = false
     try { await navigator.clipboard.writeText(url); copie = true } catch { /* presse-papiers indisponible : le lien reste affiché */ }
     setLien({ id: c.id, url, copie })
@@ -158,7 +158,7 @@ export default function TarifsAdmin() {
                     {c.type !== 'Calibreur' && <button className="btn" onClick={() => (lien?.id === c.id ? setLien(null) : void lienApporteur(c))} title="Lien à lui envoyer : il y enregistre un nouveau client (identité, avis d’impôt, assurance) qui entre directement dans les dossiers">🤝 Lien d’apporteur d’affaires</button>}
                   </div>
                   {lien?.id === c.id && (() => {
-                    const texte = `Bonjour, voici ton lien d’apporteur d’affaires Éco CEE : ${lien.url}\nÀ ouvrir sur ton téléphone pour enregistrer un nouveau client : prénom, nom, téléphone, e-mail, photo de l’avis d’impôt et de l’assurance. Il entre directement dans nos dossiers, rattaché à toi.`
+                    const texte = `Bonjour, voici ton lien d’apporteur d’affaires Eco Habitat : ${lien.url}\nÀ ouvrir sur ton téléphone pour enregistrer un nouveau client : prénom, nom, téléphone, e-mail, photo de l’avis d’impôt et de l’assurance. Il entre directement dans nos dossiers, rattaché à toi.`
                     return (
                       <div className="lien-box" role="status">
                         <b>Lien d’apporteur d’affaires de {nomContact(c)}</b>
@@ -167,7 +167,7 @@ export default function TarifsAdmin() {
                         <div className="lien-actions">
                           <button className="btn" onClick={async () => { try { await navigator.clipboard.writeText(lien.url); setLien({ ...lien, copie: true }) } catch { setMsg({ ok: false, text: 'Copie impossible : sélectionne le lien et copie-le.' }) } }}>Copier</button>
                           {c.telephone && <a className="btn" href={`sms:${c.telephone.replace(/\s/g, '')}?&body=${encodeURIComponent(texte)}`}>Envoyer par SMS</a>}
-                          {c.email && <a className="btn" href={`mailto:${c.email}?subject=${encodeURIComponent('Ton lien d’apporteur d’affaires Éco CEE')}&body=${encodeURIComponent(texte)}`}>Envoyer par e-mail</a>}
+                          {c.email && <a className="btn" href={`mailto:${c.email}?subject=${encodeURIComponent('Ton lien d’apporteur d’affaires Eco Habitat')}&body=${encodeURIComponent(texte)}`}>Envoyer par e-mail</a>}
                           <a className="btn" href={lien.url} target="_blank" rel="noopener">Ouvrir</a>
                           <button className="btn" onClick={() => setLien(null)}>Fermer</button>
                         </div>

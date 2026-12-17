@@ -22,6 +22,6 @@ describe('mail d’accès utilisateur', () => {
   it('identifiant et mot de passe provisoire présents, HTML échappé', () => {
     const m = buildInviteEmail({ nom: '<b>Noam</b>', email: 'a@b.fr', password: 'Xy&9<z', loginUrl: 'https://x.fr', baseUrl: 'https://x.fr', roleLabel: 'Opérateur' })
     expect(m.text).toContain('Xy&9<z'); expect(m.text).toContain('a@b.fr'); expect(m.html).toContain('Xy&amp;9&lt;z'); expect(m.html).not.toContain('<b>Noam')
-    expect(m.html).toContain('href="https://x.fr"'); expect(m.subject).toBe('Éco CEE : bienvenue'); expect(m.text).toContain('Bienvenue chez Éco CEE.'); expect(m.text).toContain('Veuillez vous connecter via le bouton ci-dessous.'); expect(m.html).toContain('>Me connecter</a>'); expect(m.text).toContain('première connexion')
+    expect(m.html).toContain('href="https://x.fr"'); expect(m.subject).toBe('Eco Habitat : bienvenue'); expect(m.text).toContain('Bienvenue chez Eco Habitat.'); expect(m.text).toContain('Veuillez vous connecter via le bouton ci-dessous.'); expect(m.html).toContain('>Me connecter</a>'); expect(m.text).toContain('première connexion')
   })
 })

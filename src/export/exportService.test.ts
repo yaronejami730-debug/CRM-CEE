@@ -39,7 +39,7 @@ const rows: Record<string, unknown> = {
   ],
   dossier_documents: [{ id: 'doc123456', kind: 'devis', label: 'Devis signé — Éloïse', path: 'D1/doc123456.pdf', sha256: 'f'.repeat(64), mime: 'application/pdf', signed: true, signer_name: 'Éloïse Dupont', signed_at: '2026-10-10T07:00:00Z', numero: null, lat: 48.85, lng: 2.35, created_at: '2026-10-10T07:00:00Z' }],
   profiles: [{ id: 'T1', role: 'technicien', nom: 'karim' }],
-  app_settings: [{ key: 'societe', value: { nom: 'Éco CEE', siren: '123456789', adresse: '1 rue X', tva: 'FR1', forme: 'SAS' } }],
+  app_settings: [{ key: 'societe', value: { nom: 'Eco Habitat', siren: '123456789', adresse: '1 rue X', tva: 'FR1', forme: 'SAS' } }],
 }
 
 vi.mock('../supabase', async () => {

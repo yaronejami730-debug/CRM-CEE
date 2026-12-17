@@ -2,7 +2,7 @@
 export type ArtKind = 'creation' | 'declaration' | 'contact' | 'intervention' | 'calibrage' | 'cloture'
 export type ArtState = 'fait' | 'en_cours' | 'a_venir'
 
-const INK = '#CF3A12', SOFT = '#F6D5C9', OK = '#157A53'
+const INK = '#4E8A2A', SOFT = '#F6D5C9', OK = '#157A53'
 
 export function StepArt({ kind, state }: { kind: ArtKind; state: ArtState }) {
   const c = state === 'a_venir' ? '#9AA7BB' : state === 'fait' ? OK : INK

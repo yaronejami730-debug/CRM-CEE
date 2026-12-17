@@ -1,5 +1,5 @@
 // E-mails de Réseau Glace → messagerie du dossier (26/11/2026, SQL 109).
-// La boîte contact@expressparebrise.io (Hostinger) appelle cette fonction à CHAQUE e-mail reçu (webhook « message.received »,
+// La boîte contact@eco-habitat.fr (Hostinger) appelle cette fonction à CHAQUE e-mail reçu (webhook « message.received »,
 // en-tête Authorization: Bearer <secret du webhook>). Tout e-mail qui ne vient pas de @reseauglass.fr est ignoré : rien n'est lu ni gardé.
 // Corps du webhook Hostinger : { id, event, timestamp, data: { messageId, uid, subject, from, to, date, plainBody, htmlBody, … } }.
 // Le dossier est retrouvé par le n° de dossier Réseau Glace déjà connu, sinon par la plaque (et le nom si plusieurs), sinon par le nom seul.

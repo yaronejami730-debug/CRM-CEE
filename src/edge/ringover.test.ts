@@ -11,7 +11,7 @@ describe('Ringover', () => {
   })
   it('contact : nom, numéro entier, partagé, numéro du dossier en société', () => {
     const c = contactRingover({ numero: 'D-26-0035', client_prenom: ' Sophie ', client_nom: 'Martin' }, '33612345678')
-    expect(c).toEqual({ firstname: 'Sophie', lastname: 'Martin', company: 'Éco CEE · D-26-0035', is_shared: true, numbers: [{ number: 33612345678, type: 'mobile' }] })
+    expect(c).toEqual({ firstname: 'Sophie', lastname: 'Martin', company: 'Eco Habitat · D-26-0035', is_shared: true, numbers: [{ number: 33612345678, type: 'mobile' }] })
     expect(contactRingover({ numero: null, client_prenom: null, client_nom: null }, '33612345678').firstname).toBe('Client')
   })
   it('reconnaît un contact qui porte déjà le numéro', () => {

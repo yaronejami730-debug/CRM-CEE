@@ -49,14 +49,14 @@ export function buildEmail(o: { prenom?: string | null; link: string; expires: D
   const todo = o.motif ? [] : ['Votre avis d’impôt, scannée si possible', 'Votre taxe foncière (très important)', 'La date du sinistre', ligneMailPhoto(o.zone ?? zoneDossier({}))]
   const precision = complement && o.message ? o.message : null
   if (!o.motif) return buildPortalEmail({ hello, link: o.link, exp, baseUrl: o.baseUrl ?? new URL(o.link).origin, todo })
-  const text = `${hello}\n\n${intro}\n${precision ? `« ${precision} »\n` : ''}${todo.map((t, n) => `${n + 1}. ${t}`).join('\n')}\n\nAccéder à mon portail : ${o.link}\n\nCe lien d’accès est personnel et valable jusqu’au ${exp}. Ne le partagez pas. Vous pouvez vous arrêter et reprendre plus tard avec le même lien.\n\nÉco CEE`
+  const text = `${hello}\n\n${intro}\n${precision ? `« ${precision} »\n` : ''}${todo.map((t, n) => `${n + 1}. ${t}`).join('\n')}\n\nAccéder à mon portail : ${o.link}\n\nCe lien d’accès est personnel et valable jusqu’au ${exp}. Ne le partagez pas. Vous pouvez vous arrêter et reprendre plus tard avec le même lien.\n\nEco Habitat`
   const html = emailLayout({
     baseUrl: o.baseUrl ?? new URL(o.link).origin, title: o.motif === 'email_modifie' ? 'Votre e-mail a été modifié' : complement ? 'Une pièce vous est demandée' : 'Votre portail sécurisé', preheader: o.motif === 'email_modifie' ? 'Voici le lien de votre portail sécurisé.' : 'Accédez à votre portail sécurisé pour déposer vos documents et vos photos.',
-    body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 10px">${esc(intro)}</p>${precision ? `<p style="margin:0 0 10px;padding:10px 14px;background:#FAF7F5;border:1px solid #ECE3DE;border-radius:14px"><b>${esc(precision)}</b></p>` : ''}${todo.length ? `<ol style="margin:0;padding-left:20px">${todo.map((t) => `<li style="margin-bottom:6px">${esc(t)}</li>`).join('')}</ol>` : ''}`,
+    body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 10px">${esc(intro)}</p>${precision ? `<p style="margin:0 0 10px;padding:10px 14px;background:#F7F9F5;border:1px solid #ECE3DE;border-radius:14px"><b>${esc(precision)}</b></p>` : ''}${todo.length ? `<ol style="margin:0;padding-left:20px">${todo.map((t) => `<li style="margin-bottom:6px">${esc(t)}</li>`).join('')}</ol>` : ''}`,
     cta: { label: 'Accéder à mon portail', url: o.link },
     note: `Ce lien d’accès est personnel et valable jusqu’au ${esc(exp)}. Ne le partagez pas. Vous pouvez vous arrêter et reprendre plus tard avec le même lien.<br>Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br>${esc(o.link)}`,
   })
-  return { subject: o.motif === 'email_modifie' ? 'Éco CEE : votre e-mail a bien été modifié' : complement ? 'Éco CEE : une pièce vous est demandée' : 'Éco CEE : votre portail sécurisé pour téléverser vos documents', html, text }
+  return { subject: o.motif === 'email_modifie' ? 'Eco Habitat : votre e-mail a bien été modifié' : complement ? 'Eco Habitat : une pièce vous est demandée' : 'Eco Habitat : votre portail sécurisé pour téléverser vos documents', html, text }
 }
 
 /** Envoi normal du lien (sans motif) : la liste des documents à fournir et le bouton, et (09/12/2026) l'annonce de l'appel de Réseau Glace. */
@@ -77,18 +77,18 @@ export const rgAppelHtml = (baseUrl: string) => {
 function buildPortalEmail(o: { hello: string; link: string; exp: string; baseUrl: string; todo: string[] }): Mail {
   const accroche = 'Pour démarrer votre dossier, merci de préparer :'
   const validite = `Ce lien d’accès est personnel et valable jusqu’au ${o.exp}. Ne le partagez pas. Vous pouvez vous arrêter et reprendre plus tard avec le même lien.`
-  const text = `${o.hello}\n\n${accroche}\n${o.todo.map((t, n) => `${n + 1}. ${t}`).join('\n')}\n\n${RG_APPEL}\n\nJ’accède à mon portail : ${o.link}\n\n${validite}\n\nÉco CEE`
+  const text = `${o.hello}\n\n${accroche}\n${o.todo.map((t, n) => `${n + 1}. ${t}`).join('\n')}\n\n${RG_APPEL}\n\nJ’accède à mon portail : ${o.link}\n\n${validite}\n\nEco Habitat`
   const html = emailLayout({
     baseUrl: o.baseUrl, title: 'Vos documents à fournir', preheader: 'Accédez à votre portail pour déposer vos documents.',
     body: `<p style="margin:0 0 14px">${esc(o.hello)}</p><p style="margin:0 0 10px"><b>${esc(accroche)}</b></p><ol style="margin:0;padding-left:20px">${o.todo.map((t) => `<li style="margin-bottom:6px">${esc(t)}</li>`).join('')}</ol>${rgAppelHtml(o.baseUrl)}`,
     cta: { label: 'J’accède à mon portail', url: o.link },
     note: `${esc(validite)}<br>Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br>${esc(o.link)}`,
   })
-  return { subject: 'Éco CEE : vos documents à fournir', html, text }
+  return { subject: 'Eco Habitat : vos documents à fournir', html, text }
 }
 /** SMS qui accompagne le lien : jamais de lien dans le SMS, il renvoie vers la boîte mail (où se trouve le lien). */
 /** SMS du lien portail : SEUL SMS qui contient un lien (décision du 21/11/2026). Tous les autres SMS renvoient vers la boîte mail, sans lien. */
-export const buildSms = (o: { link: string }) => `Éco CEE : votre espace sécurisé pour envoyer vos documents et vos photos : ${o.link} Lien personnel, ne le partagez pas. ${STOP_MENTION}`
+export const buildSms = (o: { link: string }) => `Eco Habitat : votre espace sécurisé pour envoyer vos documents et vos photos : ${o.link} Lien personnel, ne le partagez pas. ${STOP_MENTION}`
 
 /** Corps des appels Brevo (https://developers.brevo.com) */
 export function brevoEmailPayload(o: { senderName: string; senderEmail: string; to: string; toName?: string | null; mail: Mail }) {
@@ -108,14 +108,14 @@ export function buildDeclaredEmail(o: { prenom?: string | null; numero: string; 
   const p2 = 'Un conseiller Réseauglass va vous recontacter afin de prendre en charge votre déclaration : il vérifiera vos garanties et le prix de votre franchise, puis organisera votre intervention.'
   const p3 = 'Cet appel se fera à trois : vous, votre conseiller Réseauglass et votre assurance, tous en même temps sur la même ligne.'
   const p4 = 'Vous pouvez suivre l’avancement de votre dossier à tout moment :'
-  const text = `${hello}\n\n${p1}\n\n${p2}\n${p3}\n\n${p4}\n\nSuivre mon sinistre : ${o.suiviLink}\n\nCe lien de suivi est personnel. Il vous montre l’avancement de votre dossier, étape par étape.\n\nÉco CEE`
+  const text = `${hello}\n\n${p1}\n\n${p2}\n${p3}\n\n${p4}\n\nSuivre mon sinistre : ${o.suiviLink}\n\nCe lien de suivi est personnel. Il vous montre l’avancement de votre dossier, étape par étape.\n\nEco Habitat`
   const html = emailLayout({
     baseUrl: o.baseUrl, title: 'Votre dossier est bien enregistré', preheader: `Dossier ${o.numero} : un conseiller Réseauglass va vous recontacter dans les plus brefs délais.`,
     body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">Votre dossier <b>${esc(o.numero)}</b> est bien enregistré.</p><p style="margin:0 0 14px">${esc(p2)}<br>${esc(p3)}</p><p style="margin:0">${esc(p4)}</p>`,
     cta: { label: 'Suivre mon sinistre', url: o.suiviLink },
     note: `Ce lien de suivi est personnel : il montre l’avancement de votre dossier, étape par étape, sans donner accès à vos documents.<br>Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br>${esc(o.suiviLink)}`,
   })
-  return { subject: `Éco CEE : sinistre déclaré, dossier ${o.numero}`, html, text }
+  return { subject: `Eco Habitat : sinistre déclaré, dossier ${o.numero}`, html, text }
 }
 
 /** Alerte interne : nouvelle demande de rappel depuis la landing page (destinataire : LEAD_NOTIFY_EMAIL). */
@@ -136,13 +136,13 @@ export function buildLeadAlertEmail(o: { nom: string; telephone: string; email?:
 export function buildLeadAckEmail(o: { prenom?: string; baseUrl: string }): Mail {
   const hello = o.prenom?.trim() ? `Bonjour ${o.prenom.trim()},` : 'Bonjour,'
   const p1 = 'Nous vous remercions de votre demande, elle a bien été enregistrée.'
-  const p2 = 'Un conseiller Éco CEE va prendre contact avec vous très prochainement pour faire le point sur votre situation et répondre à toutes vos questions. Nous restons à votre écoute.'
-  const text = `${hello}\n\n${p1}\n\n${p2}\n\nÀ très bientôt,\nÉco CEE`
+  const p2 = 'Un conseiller Eco Habitat va prendre contact avec vous très prochainement pour faire le point sur votre situation et répondre à toutes vos questions. Nous restons à votre écoute.'
+  const text = `${hello}\n\n${p1}\n\n${p2}\n\nÀ très bientôt,\nEco Habitat`
   const html = emailLayout({
     baseUrl: o.baseUrl, cadre: 'demande', title: 'Votre demande a bien été enregistrée', preheader: 'Merci de votre confiance : un conseiller va vous rappeler.',
-    body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(p1)}</p><p style="margin:0 0 14px">${esc(p2)}</p><p style="margin:0">À très bientôt,<br>Éco CEE</p>`,
+    body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(p1)}</p><p style="margin:0 0 14px">${esc(p2)}</p><p style="margin:0">À très bientôt,<br>Eco Habitat</p>`,
   })
-  return { subject: 'Éco CEE : votre demande a bien été enregistrée', html, text }
+  return { subject: 'Eco Habitat : votre demande a bien été enregistrée', html, text }
 }
 
 /** E-mail du code de vérification du suivi (6 chiffres, 10 minutes). */
@@ -150,10 +150,10 @@ export function buildOtpEmail(o: { prenom?: string | null; code: string; baseUrl
   const hello = o.prenom?.trim() ? `Bonjour ${o.prenom.trim()},` : 'Bonjour,'
   const intro = 'Voici votre code pour accéder au suivi de votre dossier :'
   const valid = 'Il est valable 10 minutes. Si vous n’êtes pas à l’origine de cette demande, ignorez simplement ce message.'
-  const text = `${hello}\n\n${intro}\n\n${o.code}\n\n${valid}\n\nÉco CEE`
+  const text = `${hello}\n\n${intro}\n\n${o.code}\n\n${valid}\n\nEco Habitat`
   const html = emailLayout({
     baseUrl: o.baseUrl, title: 'Votre code de vérification', preheader: 'Code pour accéder au suivi de votre dossier.',
-    body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(intro)}</p><p style="margin:0 0 14px;font-size:30px;font-weight:bold;letter-spacing:8px;color:#CF3A12">${esc(o.code)}</p><p style="margin:0">${esc(valid)}</p>`,
+    body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px">${esc(intro)}</p><p style="margin:0 0 14px;font-size:30px;font-weight:bold;letter-spacing:8px;color:#4E8A2A">${esc(o.code)}</p><p style="margin:0">${esc(valid)}</p>`,
   })
-  return { subject: 'Éco CEE : votre code de vérification', html, text }
+  return { subject: 'Eco Habitat : votre code de vérification', html, text }
 }

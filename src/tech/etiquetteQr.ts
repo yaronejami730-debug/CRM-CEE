@@ -1,6 +1,6 @@
 // 15/12/2026 (demande du propriétaire) : étiquette QR code à coller sur le pare-brise commandé, pour ne pas mélanger les vitrages
 // quand le technicien en a plusieurs en stock. PDF A4 de 8 étiquettes identiques (à découper), dans l'app du technicien et au CRM.
-// Contenu : plaque, véhicule, client, téléphone, n° de dossier Éco CEE, et n° Réseau Glace s'il existe (sinon absent).
+// Contenu : plaque, véhicule, client, téléphone, n° de dossier Eco Habitat, et n° Réseau Glace s'il existe (sinon absent).
 import { PDFDocument, StandardFonts, rgb } from 'pdf-lib'
 import QRCode from 'qrcode'
 import { telFr } from '../lib/telFr'
@@ -19,14 +19,14 @@ export function lignesEtiquette(d: InfosEtiquette): { k: string; v: string }[] {
     { k: 'Véhicule', v: [t(d.marque), t(d.modele)].filter(Boolean).join(' ') },
     { k: 'Client', v: client },
     { k: 'Téléphone', v: t(d.client_telephone) ? telFr(t(d.client_telephone)) ?? t(d.client_telephone) : '' },
-    { k: 'Dossier Éco CEE', v: t(d.numero) },
+    { k: 'Dossier Eco Habitat', v: t(d.numero) },
     { k: 'Dossier Réseau Glace', v: t(d.rg_dossier) },
   ].filter((l) => l.v)
 }
 
 /** Texte encodé dans le QR code */
 export function texteQr(d: InfosEtiquette): string {
-  return ['EXPRESS PARE-BRISE', ...lignesEtiquette(d).map((l) => `${l.k} : ${l.v}`)].join('\n')
+  return ['ECO HABITAT', ...lignesEtiquette(d).map((l) => `${l.k} : ${l.v}`)].join('\n')
 }
 
 // Helvetica (WinAnsi) : on remplace ce qu'elle ne sait pas écrire
@@ -50,7 +50,7 @@ export async function etiquettePdf(d: InfosEtiquette, logo?: Uint8Array): Promis
     // 15/12/2026 : logo centré en haut, filet orange, puis QR code à gauche et texte à droite
     let haut = y + h - 14
     if (img) { const lw = 128, lh = lw * img.height / img.width; page.drawImage(img, { x: x + (w - lw) / 2, y: haut - lh, width: lw, height: lh }); haut -= lh + 6 }
-    else { const t = 'EXPRESS PARE-BRISE'; page.drawText(t, { x: x + (w - gras.widthOfTextAtSize(t, 12)) / 2, y: haut - 12, size: 12, font: gras, color: rgb(0.1, 0.12, 0.2) }); haut -= 18 }
+    else { const t = 'ECO HABITAT'; page.drawText(t, { x: x + (w - gras.widthOfTextAtSize(t, 12)) / 2, y: haut - 12, size: 12, font: gras, color: rgb(0.1, 0.12, 0.2) }); haut -= 18 }
     page.drawLine({ start: { x: x + 14, y: haut }, end: { x: x + w - 14, y: haut }, thickness: 1, color: rgb(0.93, 0.33, 0.13) })
     haut -= 8
     const q = Math.min(112, haut - (y + 12))
@@ -66,7 +66,7 @@ export async function etiquettePdf(d: InfosEtiquette, logo?: Uint8Array): Promis
     const pl = lignes.find((l) => l.k === 'Plaque')
     if (pl) { ecrire(pl.v, 22, gras); ty -= 4 }
     for (const l of lignes.filter((x) => x.k !== 'Plaque')) {
-      ecrire(l.k === 'Dossier Éco CEE' ? `Dossier ${l.v}` : l.k === 'Dossier Réseau Glace' ? `Réseau Glace ${l.v}` : l.v, l.k === 'Client' ? 11 : 10, l.k === 'Client' ? gras : normal)
+      ecrire(l.k === 'Dossier Eco Habitat' ? `Dossier ${l.v}` : l.k === 'Dossier Réseau Glace' ? `Réseau Glace ${l.v}` : l.v, l.k === 'Client' ? 11 : 10, l.k === 'Client' ? gras : normal)
     }
   }
   const octets = await pdf.save()

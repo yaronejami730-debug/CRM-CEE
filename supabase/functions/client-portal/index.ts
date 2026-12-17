@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
           if (bkey && sender && target.email) {
             const mail = buildOtpEmail({ prenom: target.prenom, code, baseUrl: base })
             const m = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-              body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: target.email, toName: target.prenom, mail }), tags: ['code-suivi'] }) }).catch(() => null)
+              body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: target.email, toName: target.prenom, mail }), tags: ['code-suivi'] }) }).catch(() => null)
             sent = !!m?.ok
             if (!sent) console.log(JSON.stringify({ erreur: 'brevo-otp', status: m?.status ?? 0 }))
           }
@@ -256,7 +256,7 @@ Deno.serve(async (req) => {
         if (dos?.client_email && bkey && sender) {
           const mail = buildDeclaredEmail({ prenom: dos.client_prenom, numero: dos.numero, suiviLink, baseUrl: base })
           const m = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-            body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: dos.client_email, toName: dos.client_prenom, mail }), tags: ['declaration-confirmee'] }) }).catch(() => null)
+            body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: dos.client_email, toName: dos.client_prenom, mail }), tags: ['declaration-confirmee'] }) }).catch(() => null)
           if (!m?.ok) console.log(JSON.stringify({ erreur: 'brevo-declare', status: m?.status ?? 0 }))
         }
       }

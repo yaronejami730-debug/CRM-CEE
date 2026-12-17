@@ -28,7 +28,7 @@ describe('relances du lien sécurisé', () => {
   })
   it('SMS : jamais de lien, liste courte, renvoie à la boîte mail, STOP', () => {
     const s = buildRelanceSms({ etape: 2, manquants: ['carte_grise', 'photo_plan_large'] })
-    expect(s).toBe('Éco CEE : votre dossier attend encore : avis d’impôt, photo plan large. Toutes les infos et le lien de votre espace sont dans votre boîte mail. STOP au 36180')
+    expect(s).toBe('Eco Habitat : votre dossier attend encore : avis d’impôt, photo plan large. Toutes les infos et le lien de votre espace sont dans votre boîte mail. STOP au 36180')
     expect(s).not.toMatch(/https?:|\/c\//)
     expect(buildRelanceSms({ etape: 4, manquants: TOUT })).toContain('dernier rappel')
     expect(buildRelanceSms({ etape: 4, manquants: TOUT })).not.toMatch(/https?:/)

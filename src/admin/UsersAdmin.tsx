@@ -136,7 +136,7 @@ function InviteModal({ roles, onClose, onDone }: { roles: RoleDef[]; onClose: ()
           <form onSubmit={submit}>
             <h2>Inviter un utilisateur</h2>
             <p className="lead">Un mot de passe provisoire est envoyé par e-mail ; la personne choisit le sien à sa première connexion.</p>
-            <label>Nom complet<input autoComplete="off" value={nom} onChange={(e) => setNom(e.target.value)} placeholder="ex. Noam Benchimol" /></label>
+            <label>Nom complet<input autoComplete="off" value={nom} onChange={(e) => setNom(e.target.value)} placeholder="ex. Marie Dupont" /></label>
             <label>Adresse e-mail<input type="email" required autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="prenom@exemple.fr" /></label>
             <label>Rôle</label>
             <RoleOptions roles={roles.filter((r) => r.key !== 'technicien' && r.key !== 'calibreur')} value={role} onChange={setRole} />

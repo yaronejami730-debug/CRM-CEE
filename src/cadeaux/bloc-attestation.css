@@ -32,9 +32,9 @@
 .av-iban-vu{margin:0;padding:8px 12px;border-radius:10px;background:#F4F1EF;border:1px solid var(--line);font:600 14px var(--sans);word-break:break-all}
 .av-libelle{display:flex;flex-direction:column;gap:6px}
 .av-libelle-l{display:flex;gap:8px;align-items:stretch}
-.av-libelle-l input{flex:1;min-width:0;margin:0;font:600 13.5px var(--sans);background:#FAF7F5}
+.av-libelle-l input{flex:1;min-width:0;margin:0;font:600 13.5px var(--sans);background:#F7F9F5}
 /* 17/12/2026 : libellé en zone de texte de 2 lignes (lisible en entier) */
-.av-libelle-l textarea{flex:1;min-width:0;margin:0;font:600 13.5px/1.45 var(--sans);background:#FAF7F5;resize:none;white-space:normal;overflow-wrap:anywhere}
+.av-libelle-l textarea{flex:1;min-width:0;margin:0;font:600 13.5px/1.45 var(--sans);background:#F7F9F5;resize:none;white-space:normal;overflow-wrap:anywhere}
 .av-actions{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .av-generer{min-height:48px;border-radius:12px;font-weight:800}
 .av-info{font-size:13.5px}
@@ -53,7 +53,7 @@
 .av-confirm-bloc.av-remplacer{border-color:#B9CCEB;background:#F3F7FD;color:#1D3F7A}
 .av-confirm-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .av-iban-reste{color:#8A2416}
-.av-preuve{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:#FAF7F5;border:1px solid var(--line)}
+.av-preuve{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:#F7F9F5;border:1px solid var(--line)}
 .av-preuve-tete{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;font:500 13.5px/1.4 var(--sans)}
 .av-preuve-tete>span{min-width:0;flex:1 1 260px}
 /* signature du client à l'écran (src/ui/SignatureEcran.tsx) : zone blanche, pas de défilement pendant la signature */

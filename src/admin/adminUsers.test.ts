@@ -77,8 +77,8 @@ describe('admin-users : garde-fous de la fonction', () => {
 
 describe('admin-users : mail de bienvenue avec lien', () => {
   it('la personne crée son mot de passe : bouton + lien, aucun mot de passe dans le mail', () => {
-    const m = buildWelcomeLinkEmail({ nom: 'Yarone', email: 'y@exemple.fr', link: 'https://www.expressparebrise.io/reset-password?token_hash=abc&type=recovery', baseUrl: 'https://www.expressparebrise.io', roleLabel: 'Technicien' })
-    expect(m.subject).toContain('créez votre mot de passe'); expect(m.text).toContain('Créer mon mot de passe : https://www.expressparebrise.io/reset-password?token_hash=abc')
+    const m = buildWelcomeLinkEmail({ nom: 'Yarone', email: 'y@exemple.fr', link: 'https://crm-eco-cee.vercel.app/reset-password?token_hash=abc&type=recovery', baseUrl: 'https://crm-eco-cee.vercel.app', roleLabel: 'Technicien' })
+    expect(m.subject).toContain('créez votre mot de passe'); expect(m.text).toContain('Créer mon mot de passe : https://crm-eco-cee.vercel.app/reset-password?token_hash=abc')
     expect(m.text).not.toMatch(/provisoire/i); expect(m.html).toContain('Créer mon mot de passe'); expect(m.html).toContain('Votre rôle : Technicien.'.replace('Votre rôle : ', ''))
   })
 })

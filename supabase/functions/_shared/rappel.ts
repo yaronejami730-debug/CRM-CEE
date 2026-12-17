@@ -15,7 +15,7 @@ async function envoyerMail(env: Env, to: string, nom: string | null, mail: Mail,
   if (!key || !sender) return false
   try {
     const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': key, 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ sender: { name: env('BREVO_SENDER_NAME') || 'Éco CEE', email: sender }, to: [nom ? { email: to, name: nom } : { email: to }],
+      body: JSON.stringify({ sender: { name: env('BREVO_SENDER_NAME') || 'Eco Habitat', email: sender }, to: [nom ? { email: to, name: nom } : { email: to }],
         subject: mail.subject, htmlContent: mail.html, textContent: mail.text, tags: [tag] }) })
     if (!r.ok) console.log(JSON.stringify({ erreur: 'rappel-brevo', status: r.status }))
     return r.ok

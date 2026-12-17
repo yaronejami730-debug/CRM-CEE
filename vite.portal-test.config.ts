@@ -66,14 +66,14 @@ const mock = (): Plugin => ({
       if (req.url === '/mock/reset') { db = fresh(); res.end('ok'); return }
       if (req.url === '/mock/presque') {   // tout est prêt, reste « Enregistrer ma déclaration »
         db = fresh()
-        const img = readFileSync('/Users/yarone/Express parebrise/public/exemples/pare-brise-plan_large.jpg')
+        const img = readFileSync('/Users/yarone/Eco Habitat/public/exemples/pare-brise-plan_large.jpg')
         db.form.date_sinistre = today(); db.form.assureur = 'AXA'; db.adresse = '12 rue de la Paix 75002 Paris'
         for (const sl of SLOTS) db.docs[sl] = { buf: img, mime: 'image/jpeg' }
         res.end('ok'); return
       }
       if (req.url === '/mock/fini') {   // tout est fait et déclaré : écran de confirmation
         db = fresh()
-        const img = readFileSync('/Users/yarone/Express parebrise/public/exemples/pare-brise-plan_large.jpg')
+        const img = readFileSync('/Users/yarone/Eco Habitat/public/exemples/pare-brise-plan_large.jpg')
         db.form.date_sinistre = today(); db.form.assureur = 'AXA'; db.adresse = '12 rue de la Paix 75002 Paris'
         for (const sl of SLOTS) db.docs[sl] = { buf: img, mime: 'image/jpeg' }
         db.declared_at = new Date().toISOString()
@@ -81,7 +81,7 @@ const mock = (): Plugin => ({
       }
       if (req.url === '/mock/avance') {   // date + assureur + carte grise + attestation déjà faites : on arrive aux photos
         db = fresh()
-        const img = readFileSync('/Users/yarone/Express parebrise/public/exemples/pare-brise-plan_large.jpg')
+        const img = readFileSync('/Users/yarone/Eco Habitat/public/exemples/pare-brise-plan_large.jpg')
         db.form.date_sinistre = today(); db.form.assureur = 'AXA'
         db.docs.cl_carte_grise = { buf: img, mime: 'image/jpeg' }; db.docs.cl_memo_assurance = { buf: img, mime: 'image/jpeg' }
         res.end('ok'); return

@@ -122,7 +122,7 @@ describe('envoi du lien : requête et messages', () => {
   })
   it('e-mail en français, avec le lien et l\'échéance, sans mention des plateformes internes', () => {
     const m = buildEmail({ prenom: 'Léa', link: 'https://x.fr/c/TOKEN', expires: new Date('2026-11-03T12:00:00Z') })
-    expect(m.subject).toMatch(/Éco CEE/)
+    expect(m.subject).toMatch(/Eco Habitat/)
     expect(m.text).toContain('Bonjour Léa,'); expect(m.text).toContain('https://x.fr/c/TOKEN'); expect(m.text).toMatch(/3 novembre 2026/)
     expect(m.html).toContain('href="https://x.fr/c/TOKEN"')
     for (const s of [m.subject, m.text, m.html, buildSms({ link: 'https://x.fr/c/T' })]) expect(s).not.toMatch(/glass ?connect|remplacement/i)
@@ -147,7 +147,7 @@ describe('envoi du lien : requête et messages', () => {
     const mail = buildEmail({ link: 'https://x.fr/c/T', expires: new Date() })
     expect(brevoEmailPayload({ senderName: 'EPB', senderEmail: 'no-reply@x.fr', to: 'a@b.fr', toName: 'A', mail })).toMatchObject({ sender: { name: 'EPB', email: 'no-reply@x.fr' }, to: [{ email: 'a@b.fr', name: 'A' }], subject: mail.subject })
     expect(brevoSmsPayload({ sender: 'EXPRESSPB', recipient: '33612345678', content: 'c' })).toMatchObject({ type: 'transactional', recipient: '33612345678' })
-    expect(validSmsSender('EXPRESSPB')).toBe(true); expect(validSmsSender('Éco CEE')).toBe(false); expect(validSmsSender('ab')).toBe(false)
+    expect(validSmsSender('EXPRESSPB')).toBe(true); expect(validSmsSender('Eco Habitat')).toBe(false); expect(validSmsSender('ab')).toBe(false)
   })
 })
 

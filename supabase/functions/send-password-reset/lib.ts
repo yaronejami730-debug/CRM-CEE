@@ -15,12 +15,12 @@ export const TOKEN_HASH_RE = /^[A-Za-z0-9_-]{20,200}$/
 export const resetLink = (base: string, tokenHash: string) => `${base.replace(/\/+$/, '')}/reset-password?token_hash=${encodeURIComponent(tokenHash)}&type=recovery`
 
 export function buildResetEmail(o: { link: string; baseUrl: string }): Mail {
-  const text = `Bonjour,\n\nVous avez demandé à réinitialiser votre mot de passe Éco CEE. Choisissez-en un nouveau ici :\n${o.link}\n\nCe lien est personnel et à usage unique, valable 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.\n\nÉco CEE`
+  const text = `Bonjour,\n\nVous avez demandé à réinitialiser votre mot de passe Eco Habitat. Choisissez-en un nouveau ici :\n${o.link}\n\nCe lien est personnel et à usage unique, valable 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.\n\nEco Habitat`
   const html = emailLayout({
-    baseUrl: o.baseUrl, title: 'Réinitialisez votre mot de passe', preheader: 'Choisissez un nouveau mot de passe pour accéder à Éco CEE.',
+    baseUrl: o.baseUrl, title: 'Réinitialisez votre mot de passe', preheader: 'Choisissez un nouveau mot de passe pour accéder à Eco Habitat.',
     body: `<p style="margin:0 0 14px">Bonjour,</p><p style="margin:0">Vous avez demandé à réinitialiser votre mot de passe. Cliquez sur le bouton ci-dessous pour en choisir un nouveau.</p>`,
     cta: { label: 'Choisir un nouveau mot de passe', url: o.link },
     note: `Ce lien est personnel et à usage unique, valable 1 heure. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message : votre mot de passe reste inchangé.<br>Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br>${esc(o.link)}`,
   })
-  return { subject: 'Éco CEE : réinitialisation du mot de passe', html, text }
+  return { subject: 'Eco Habitat : réinitialisation du mot de passe', html, text }
 }

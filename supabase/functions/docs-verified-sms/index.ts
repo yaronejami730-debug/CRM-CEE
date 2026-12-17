@@ -42,12 +42,12 @@ Deno.serve(async (req) => {
   if (!rows.length) return json(200, { sent: false, reason: 'deja_envoye' })
   const to = (rows[0]!.client_email ?? '').trim(), prenom = rows[0]!.client_prenom?.trim()
   const P = (t: string) => `<p style="margin:0 0 12px;font-size:16px;line-height:1.5">${t}</p>`
-  const mail = { subject: 'Éco CEE : vos documents ont bien été vérifiés',
+  const mail = { subject: 'Eco Habitat : vos documents ont bien été vérifiés',
     html: emailLayout({ baseUrl: base, title: 'Vos documents sont vérifiés', preheader: 'Votre demande est prise en charge.',
-      body: P(`${prenom ? `Bonjour ${esc(prenom)}` : 'Bonjour'},`) + P('Vos documents ont bien été vérifiés. Votre demande est prise en charge.') + P('À très bientôt,<br>L’équipe Éco CEE') }),
-    text: `${prenom ? `Bonjour ${prenom}` : 'Bonjour'},\nVos documents ont bien été vérifiés. Votre demande est prise en charge.\nL’équipe Éco CEE` }
+      body: P(`${prenom ? `Bonjour ${esc(prenom)}` : 'Bonjour'},`) + P('Vos documents ont bien été vérifiés. Votre demande est prise en charge.') + P('À très bientôt,<br>L’équipe Eco Habitat') }),
+    text: `${prenom ? `Bonjour ${prenom}` : 'Bonjour'},\nVos documents ont bien été vérifiés. Votre demande est prise en charge.\nL’équipe Eco Habitat` }
   const ok = !!to && await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to, toName: prenom ?? undefined, mail }), tags: ['documents-verifies'] }) }).then((r) => r.ok).catch(() => false)
+    body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to, toName: prenom ?? undefined, mail }), tags: ['documents-verifies'] }) }).then((r) => r.ok).catch(() => false)
   if (!ok) {
     await fetch(`${url}/rest/v1/dossiers?id=eq.${id}`, { method: 'PATCH', headers: admin, body: JSON.stringify({ docs_verified_sms_at: null }) }).catch(() => undefined)
     console.log(JSON.stringify({ erreur: 'docs-verified-sms', dossier: id, raison: to ? 'envoi' : 'email' }))

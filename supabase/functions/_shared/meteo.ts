@@ -123,7 +123,7 @@ export function smsLieu(o: { prenom?: string | null; date: string; debut?: strin
   const h1 = heureCourte(o.debut), h2 = heureCourte(o.fin)
   const quand = `${dateLongue(o.date)}${h1 ? ` à partir de ${h1}${h2 ? ` (jusqu'à ${h2})` : ''}` : ''}`
   const ou = o.parking ? `Pour être à l'abri de la pluie, rendez-vous dans le parking couvert : ${o.lieu}.` : `Lieu : ${o.lieu}.`
-  return `Éco CEE : ${o.prenom ? `${o.prenom}, ` : ''}votre intervention est prévue ${quand}. ${ou}`.slice(0, 300)
+  return `Eco Habitat : ${o.prenom ? `${o.prenom}, ` : ''}votre intervention est prévue ${quand}. ${ou}`.slice(0, 300)
 }
 
 /** Message d'alerte à l'équipe quand le verdict change. */

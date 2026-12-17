@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
     try {
       const mail = buildLeadPrepEmail({ prenom: l.prenom, assureur: l.assureur, baseUrl: base, at: new Date() })
       const m = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: l.email, toName: l.prenom, mail }), tags: ['lead-preparation'] }) })
+        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: l.email, toName: l.prenom, mail }), tags: ['lead-preparation'] }) })
       ok = m.ok; if (!ok) err = `brevo ${m.status}`
     } catch (e) { err = `${(e as Error).message}`.slice(0, 200) }
     // TODO SMS : sendSms({ to, text }) de _shared/lead-followup.ts n'est pas branché (aucun fournisseur) ; ne pas l'appeler avec de vraies données.

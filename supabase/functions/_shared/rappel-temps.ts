@@ -70,9 +70,9 @@ export function mailConfirmation(o: { prenom?: string | null; quand: Date; telep
   const q = quandFr(o.quand), hello = bonjour(o.prenom), tel = telFr(o.telephone)
   const ligne = `Nous vous appellerons le ${q}${tel ? ` au ${tel}` : ''}.`
   const suite = o.sansRappelAvant ? 'Si ce moment ne vous convient plus, répondez simplement à cet e-mail.' : `Vous recevrez un e-mail de rappel ${AVANT_MIN} minutes avant. Si ce moment ne vous convient plus, répondez simplement à cet e-mail.`
-  const text = `${hello}\n\n${ligne}\n\n${suite}\n\n${o.numero ? `Dossier ${o.numero}\n\n` : ''}Éco CEE`
+  const text = `${hello}\n\n${ligne}\n\n${suite}\n\n${o.numero ? `Dossier ${o.numero}\n\n` : ''}Eco Habitat`
   return {
-    subject: `Éco CEE : nous vous appelons le ${q}`,
+    subject: `Eco Habitat : nous vous appelons le ${q}`,
     text,
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre rendez-vous téléphonique', preheader: ligne,
       body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px;font-size:17px"><b>${esc(ligne)}</b></p><p style="margin:0">${esc(suite)}</p>`,
@@ -85,9 +85,9 @@ export function mailRappel(o: { prenom?: string | null; quand: Date; telephone?:
   const heure = quandFr(o.quand).split(' à ').pop()!, hello = bonjour(o.prenom), tel = telFr(o.telephone)
   const ligne = `Nous vous appelons dans ${AVANT_MIN} minutes, à ${heure}${tel ? `, au ${tel}` : ''}.`
   const suite = 'Gardez votre téléphone à portée de main : l’appel ne prendra que quelques minutes.'
-  const text = `${hello}\n\n${ligne}\n\n${suite}\n\n${o.numero ? `Dossier ${o.numero}\n\n` : ''}Éco CEE`
+  const text = `${hello}\n\n${ligne}\n\n${suite}\n\n${o.numero ? `Dossier ${o.numero}\n\n` : ''}Eco Habitat`
   return {
-    subject: `Éco CEE : nous vous appelons à ${heure}`,
+    subject: `Eco Habitat : nous vous appelons à ${heure}`,
     text,
     html: emailLayout({ baseUrl: o.baseUrl, title: `Notre appel à ${heure}`, preheader: ligne,
       body: `<p style="margin:0 0 14px">${esc(hello)}</p><p style="margin:0 0 14px;font-size:17px"><b>${esc(ligne)}</b></p><p style="margin:0">${esc(suite)}</p>`,

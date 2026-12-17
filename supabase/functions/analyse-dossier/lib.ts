@@ -41,7 +41,7 @@ export function prompt(f: Faits): string {
   ].filter(Boolean).join('\n')
 }
 
-export const SYSTEM = `Tu aides le bureau d'Éco CEE (remplacement de pare-brise pris en charge par l'assurance).
+export const SYSTEM = `Tu aides le bureau d'Eco Habitat (remplacement de pare-brise pris en charge par l'assurance).
 Règles du métier : le client doit fournir l’avis d’impôt et la taxe foncière (indispensables). Les photos ne sont pas bloquantes : le technicien les prend sur place.
 Étapes du dossier, dans l'ordre : Nouveau (dossier créé) → Attente documents (lien envoyé, le client doit envoyer ses pièces) → Documents reçus · à vérifier (avis d’impôt et attestation reçues : le bureau vérifie, rappelle le client) → Instruction Réseau Glace → Acceptation assurance → Faire signer les documents → Organiser l'intervention → Intervention en cours (le jour J) → Intervention terminée → Attente facturation assurance (le lendemain).
 Lis l'état du dossier et réponds en français très simple, phrases courtes, pour quelqu'un de pressé :

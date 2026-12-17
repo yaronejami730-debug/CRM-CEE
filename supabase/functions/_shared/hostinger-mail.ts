@@ -3,7 +3,7 @@
 // via le serveur MCP de Hostinger Mail (JSON-RPC sur HTTP). Lecture seule : rien n'est modifié dans la boîte.
 // Secrets : HOSTINGER_MAIL_TOKEN (jeton d'accès de la boîte, créé par le propriétaire), HOSTINGER_MAILBOX_ID (facultatif).
 const MCP = 'https://mcp.mail.hostinger.com/mcp'
-export const BOITE_DEFAUT = 'AC4873b778f8cfd5c3a4b9b845f09b'   // contact@expressparebrise.io (identifiant de boîte, pas un secret)
+export const BOITE_DEFAUT = ''   // boîte Hostinger d'Eco Habitat : identifiant à renseigner
 
 /** Cherche récursivement des champs dans la réponse (forme exacte de l'outil inconnue d'avance) */
 function trouve(o: unknown, k: string, prof = 0): unknown {

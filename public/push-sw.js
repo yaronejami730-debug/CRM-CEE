@@ -5,7 +5,7 @@ self.addEventListener('push', (event) => {
   // badge : silhouette blanche sur fond transparent (Android n'en garde que la transparence) ;
   // les pages ouvertes sont prévenues tout de suite (la cloche se relit sans attendre son cycle de 10 s)
   event.waitUntil(Promise.all([
-    self.registration.showNotification(d.title || 'Express Pare-Brise', {
+    self.registration.showNotification(d.title || 'Eco Habitat', {
       body: typeof d.body === 'string' ? d.body : 'Nouveau message',   // 09/12/2026 : corps vide permis (« 🟠 Nouveau lead »)
       icon: typeof d.icon === 'string' && /^\/notif\/[a-z-]+\.png$/.test(d.icon) ? d.icon : '/icon-192.png',   // 09/12/2026 : logo de couleur selon le type (saisie)
       badge: '/badge-96.png', tag: d.tag || 'saisie', renotify: true, data: { url: d.url || '/' },

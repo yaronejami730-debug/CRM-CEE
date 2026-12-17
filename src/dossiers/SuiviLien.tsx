@@ -45,7 +45,7 @@ export default function SuiviLien({ dossierId, onClose }: { dossierId: string; o
         } else if (x.kind === 'passe') out.push({ at: x.created_at, icone: '⏭', texte: `A passé « ${ETAPE[d] ?? d} » (plus tard)`, ton: 'alerte' })
         else if (x.kind === 'photo') out.push({ at: x.created_at, icone: '📎', texte: `A envoyé : ${CLIENT_SLOT_LABEL[d as keyof typeof CLIENT_SLOT_LABEL] ?? d}`, ton: 'ok' })
         else if (x.kind === 'saisie') out.push({ at: x.created_at, icone: '✏️', texte: `A rempli : ${d.split(',').filter(Boolean).map((k) => CHAMP[k] ?? k).join(', ')}`, ton: 'ok' })
-        else if (x.kind === 'whatsapp') out.push({ at: x.created_at, icone: '💬', texte: `A choisi d’envoyer « ${ETAPE[d] ?? d} » par WhatsApp (06 64 88 46 36) : à vérifier sur le WhatsApp pro`, ton: 'alerte' })
+        else if (x.kind === 'whatsapp') out.push({ at: x.created_at, icone: '💬', texte: `A choisi d’envoyer « ${ETAPE[d] ?? d} » par WhatsApp ([numéro à compléter]) : à vérifier sur le WhatsApp pro`, ton: 'alerte' })
         else if (x.kind === 'declaration') out.push({ at: x.created_at, icone: '✅', texte: 'A validé sa déclaration', ton: 'ok' })
       }
       out.sort((a, b) => b.at.localeCompare(a.at))

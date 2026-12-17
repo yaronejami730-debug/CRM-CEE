@@ -137,7 +137,7 @@ export function enTete(w: Writer, titreDoc: string) {
     let h = lh, lw = (w.logo.width / w.logo.height) * h
     if (lw > 260) { lw = 260; h = (w.logo.height / w.logo.width) * lw }
     w.page.drawImage(w.logo, { x: M, y: top - h, width: lw, height: h })
-  } else w.page.drawText('EXPRESS PARE-BRISE', { x: M, y: top - 24, size: 16, font: w.bold, color: rgb(...w.theme.accent) })
+  } else w.page.drawText('ECO HABITAT', { x: M, y: top - 24, size: 16, font: w.bold, color: rgb(...w.theme.accent) })
   w.y = top - lh - 10
   w.page.drawRectangle({ x: M, y: w.y, width: LARG, height: 2.5, color: rgb(...w.theme.accent) })
   w.y -= 18

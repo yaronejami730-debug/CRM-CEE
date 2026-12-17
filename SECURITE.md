@@ -1,4 +1,4 @@
-# Sécurité — Express Pare-Brise
+# Sécurité — Eco Habitat
 
 État vérifié : base locale et projet réel `EPPBRISE` (migrations 01 → 14). 96 tests automatiques (`npm test`), dont 63 attaques sur un vrai Postgres, et 107 attaques de l'API réelle (Auth, REST, Storage) avec de vrais jetons.
 

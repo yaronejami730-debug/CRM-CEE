@@ -211,16 +211,16 @@ export function texteRedemande(r: Resume, note: string): { titre: string; corps:
   return { titre: 'Autres dates demandées', corps: `${morceaux(r) || 'Votre client'}\n${note}` }
 }
 export function smsCalibreur(quoi: 'lien' | 'nouvelle', o: { lien: string; code?: string; quand?: string | null; plaque?: string | null; client?: string | null }): string {
-  if (quoi === 'lien') return `Éco CEE : votre application calibreur est prete. ${o.lien} - code ${o.code}. iPhone : ouvrez avec Safari, Partager > Sur l'ecran d'accueil. Android : menu > Installer l'application. Puis Activer les notifications. Details par e-mail.`
+  if (quoi === 'lien') return `Eco Habitat : votre application calibreur est prete. ${o.lien} - code ${o.code}. iPhone : ouvrez avec Safari, Partager > Sur l'ecran d'accueil. Android : menu > Installer l'application. Puis Activer les notifications. Details par e-mail.`
   // 09/12/2026 (demande du propriétaire) : alerte claire, la confirmation se fait depuis l'e-mail (bouton) ou l'app
-  return `Éco CEE : ATTENTION, nouvelle intervention, calibrage a faire${o.quand ? ` le ${o.quand}` : ''}${o.plaque ? ` (${o.plaque})` : ''}. ${o.quand ? 'Details' : 'Indiquez vos disponibilites'} dans votre boite mail ou votre app : ${o.lien}`
+  return `Eco Habitat : ATTENTION, nouvelle intervention, calibrage a faire${o.quand ? ` le ${o.quand}` : ''}${o.plaque ? ` (${o.plaque})` : ''}. ${o.quand ? 'Details' : 'Indiquez vos disponibilites'} dans votre boite mail ou votre app : ${o.lien}`
 }
 export function smsTechnicien(quoi: 'nouvelle' | 'confirmee' | 'lien' | 'redemande', o: { lien: string; code?: string; resume?: Resume; debut?: Date }): string {
-  if (quoi === 'lien') return `Éco CEE : votre app technicien ${o.lien} - code ${o.code}. Ajoutez-la sur l'ecran d'accueil pour recevoir les interventions.`
+  if (quoi === 'lien') return `Eco Habitat : votre app technicien ${o.lien} - code ${o.code}. Ajoutez-la sur l'ecran d'accueil pour recevoir les interventions.`
   const r = o.resume ? morceaux(o.resume) : ''
-  if (quoi === 'nouvelle') return `Éco CEE : nouvelle intervention${r ? ` (${r})` : ''}. Proposez vos dates : ${o.lien}`
-  if (quoi === 'redemande') return `Éco CEE : le client n'est pas disponible${r ? ` (${r})` : ''}. Proposez d'autres dates : ${o.lien}`
-  return `Éco CEE : intervention confirmee le ${o.debut ? quandFr(o.debut) : ''}${r ? ` (${r})` : ''}. ${o.lien}`
+  if (quoi === 'nouvelle') return `Eco Habitat : nouvelle intervention${r ? ` (${r})` : ''}. Proposez vos dates : ${o.lien}`
+  if (quoi === 'redemande') return `Eco Habitat : le client n'est pas disponible${r ? ` (${r})` : ''}. Proposez d'autres dates : ${o.lien}`
+  return `Eco Habitat : intervention confirmee le ${o.debut ? quandFr(o.debut) : ''}${r ? ` (${r})` : ''}. ${o.lien}`
 }
 
 /** Jeton d'horodatage donné par le serveur juste avant la photo (phase 2) : heure du serveur + signature */

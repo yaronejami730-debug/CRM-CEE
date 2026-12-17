@@ -26,7 +26,7 @@ export async function fichePdf(i: InfosSinistre): Promise<Uint8Array> {
   try {
     const png = await (await fetch('/logo-couleur.png')).arrayBuffer(), img = await pdf.embedPng(png), h = 34, l = (img.width / img.height) * h
     p.drawImage(img, { x: 48, y: 842 - 48 - h, width: l, height: h })
-  } catch { p.drawText('EXPRESS PARE-BRISE', { x: 48, y: 780, size: 16, font: fb, color: rouge }) }
+  } catch { p.drawText('ECO HABITAT', { x: 48, y: 780, size: 16, font: fb, color: rouge }) }
   let y = 730
   p.drawText(w('Fiche sinistre'), { x: 48, y, size: 22, font: fb, color: encre }); y -= 20
   p.drawText(w([i.numero, i.plaque, i.rg ? `Réseau Glace ${i.rg}` : ''].filter(Boolean).join('  ·  ')), { x: 48, y, size: 11, font: f, color: gris }); y -= 22
@@ -52,7 +52,7 @@ export async function fichePdf(i: InfosSinistre): Promise<Uint8Array> {
   section('Le véhicule', [['Immatriculation', i.plaque], ['Véhicule', i.vehicule], ['VIN', i.vin]])
   section('L’assurance', [['Assureur', i.assureur], ['N° de contrat', i.contrat], ['N° de sinistre', i.sinistre]])
   section('Le client', [['Nom', i.client], ['Téléphone', i.telephone], ['E-mail', i.email], ['Adresse', i.adresse], ['Adresse d’intervention', i.adresseIntervention]])
-  p.drawText(w(`Généré le ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} · Éco CEE`), { x: 48, y: 40, size: 8.5, font: f, color: gris })
+  p.drawText(w(`Généré le ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })} · Eco Habitat`), { x: 48, y: 40, size: 8.5, font: f, color: gris })
   return pdf.save()
 }
 

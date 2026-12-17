@@ -33,7 +33,7 @@ export default function HistoriqueRelances({ dossierId, complet, onRelancer, onC
         <p className="muted small">Relances automatiques du client tant qu’il manque son avis d’impôt ou son attestation : e-mail et SMS à J+1, J+2, J+4 et J+7, entre 8 h et 21 h. S’il ne manque que le reste (photos, date…), le client n’est pas relancé : vous êtes prévenus par notification.</p>
         {err && <p className="alert-o">{err}</p>}
         {complet ? <p className="okmsg">Le client a tout envoyé : plus de relance.</p>
-          : prochaine ? <p className="alert-o" style={{ background: '#FAF7F5', color: 'var(--ink)', borderLeftColor: 'var(--marine-2)' }}>Prochaine relance automatique : <b>{prochaine.etape}/4 (J+{prochaine.j})</b>, à partir du {dateTimeFR(prochaine.at.toISOString())}{' · e-mail + SMS'}.</p>
+          : prochaine ? <p className="alert-o" style={{ background: '#F7F9F5', color: 'var(--ink)', borderLeftColor: 'var(--marine-2)' }}>Prochaine relance automatique : <b>{prochaine.etape}/4 (J+{prochaine.j})</b>, à partir du {dateTimeFR(prochaine.at.toISOString())}{' · e-mail + SMS'}.</p>
           : dernierEnvoi ? <p className="muted small">Plus de relance automatique prévue : relance le client toi-même.</p> : null}
         <button type="button" className="btn primary" onClick={() => { onRelancer(); onClose() }}>Relancer maintenant (SMS + e-mail, même lien)</button>
         {lignes === null ? <p className="muted">Chargement…</p> : lignes.length === 0 ? <p className="muted">Aucun envoi pour l’instant.</p> : (

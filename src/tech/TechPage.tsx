@@ -127,11 +127,11 @@ function preparerWebApp(): void {
   for (const [n, v] of [['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', CAL ? 'EPB Calibreur' : 'EPB Technicien'], ['robots', 'noindex, nofollow']]) {
     const m = document.createElement('meta'); m.name = n; m.content = v; document.head.appendChild(m)
   }
-  document.title = `${CAL ? 'Calibreur' : 'Technicien'} · Éco CEE`
+  document.title = `${CAL ? 'Calibreur' : 'Technicien'} · Eco Habitat`
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="portal apporteur tech-app"><img src="/logo-couleur.png" alt="Éco CEE" className="logo" />{children}<DocViewerHost /></div>
+  return <div className="portal apporteur tech-app"><img src="/logo-couleur.png" alt="Eco Habitat" className="logo" />{children}<DocViewerHost /></div>
 }
 
 export default function TechPage() {
@@ -143,7 +143,7 @@ export default function TechPage() {
   useEffect(() => {
     preparerWebApp()
     appel<{ nom: string }>({ action: 'info' }).then((r) => setNom(r.nom))
-      .catch((e: Error & { status?: number }) => setFatal(e.status === 404 ? 'Ce lien n’est plus valable. Demandez un nouveau lien à Éco CEE.' : e.message))
+      .catch((e: Error & { status?: number }) => setFatal(e.status === 404 ? 'Ce lien n’est plus valable. Demandez un nouveau lien à Eco Habitat.' : e.message))
     const retour = () => setId(new URLSearchParams(location.search).get('id') ?? '')
     const sortie = () => setSession('')
     window.addEventListener('popstate', retour); window.addEventListener('tech-session', sortie)
@@ -867,7 +867,7 @@ function CalAccueil({ nom }: { nom: string }) {
               {/* 09/12/2026 (SQL 148) : créneaux de calibrage proposés (heure de SON calibrage), Oui / Non, ou une autre date */}
               {!m.rapport_at && !m.prevu_at && <CalRdv m={m} busy={busy} setBusy={setBusy} setMsg={setMsg} charger={charger} />}
               {/* 09/12/2026 (SQL 149) : une seule façon de confirmer = le bureau. Ici : la date est fixée, c'est une information */}
-              {!m.rapport_at && m.prevu_at && <p className="okmsg small" style={{ margin: '6px 0' }}>📅 Rendez-vous confirmé par Éco CEE : {date(m.prevu_at)}</p>}
+              {!m.rapport_at && m.prevu_at && <p className="okmsg small" style={{ margin: '6px 0' }}>📅 Rendez-vous confirmé par Eco Habitat : {date(m.prevu_at)}</p>}
               {ouvert === m.id && <dl className="cal-dossier">
                 <dt>Calibrage</dt><dd><b>{date(m.prevu_at)}</b></dd>
                 {m.numero && <><dt>Dossier</dt><dd>{m.numero}</dd></>}

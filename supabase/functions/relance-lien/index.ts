@@ -73,7 +73,7 @@ Deno.serve(async (req) => {
     try {
       const mail = buildRelanceEmail({ etape: d.etape, prenom: d.prenom, manquants: piecesClient(d.manquants), link, expires: expiresAt, baseUrl: base })
       const m = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: d.email, toName: d.prenom, mail }), tags: ['relance-lien'] }) })
+        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: d.email, toName: d.prenom, mail }), tags: ['relance-lien'] }) })
       ok = m.ok; if (!ok) console.log(JSON.stringify({ erreur: 'relance-brevo', dossier: d.dossier_id, status: m.status }))
     } catch { console.log(JSON.stringify({ erreur: 'relance-reseau', dossier: d.dossier_id })) }
     // e-mail à chaque relance ; UN SMS sans lien à la 1re relance (24/11/2026), si l'e-mail est parti, AllMySMS configuré, mobile valide
@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
     if (false as boolean && ok && bureau) {   // e-mail au bureau coupé le 26/11/2026 : notification seulement
       const mail = buildRelanceBureauEmail({ etape: d.etape, numero: d.numero, plaque: d.plaque, prenom: d.prenom, nom: d.nom, email: d.email, telephone: d.telephone, manquants: d.manquants, canaux, crmUrl: `${base.replace(/\/+$/, '')}/crm/dossiers/${d.dossier_id}`, baseUrl: base })
       await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: bureau, mail }), tags: ['relance-lien-bureau'] }) })
+        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: bureau, mail }), tags: ['relance-lien-bureau'] }) })
         .then((m) => { if (!m.ok) console.log(JSON.stringify({ erreur: 'relance-bureau', dossier: d.dossier_id, status: m.status })) }).catch(() => undefined)
     }
   }

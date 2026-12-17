@@ -161,7 +161,7 @@ function fauxAppel(body: Record<string, unknown>): unknown {
     { id: 'f4', numero: 'D-26-0046', client_prenom: 'Lucas', client_nom: 'Martin', client_telephone: '0655443322', statut: 'Planifié', created_at: new Date(Date.now() - 6 * 86400_000).toISOString(), etape_bureau: 'intervention_planifiee', date_intervention: new Date(Date.now() + 86400_000).toISOString().slice(0, 10), heure_intervention: '10:00:00' },
     { id: 'f5', numero: 'D-26-0050', client_prenom: 'Inès', client_nom: 'Roche', client_telephone: '0644332211', statut: 'Nouveau', created_at: new Date(Date.now() - 2 * 86400_000).toISOString(), etape_bureau: 'attente_documents' },
   ] }
-  if (body.action === 'fiche') return { dossier: { id: 'f1', numero: 'D-26-0059', client_prenom: 'Adrien', client_nom: 'Feliz Boto', client_telephone: '0613945896', statut: 'Nouveau', created_at: new Date().toISOString(), client_email: 'adrienfelizboto@gmail.com', client_adresse: '8 rue Capdebat, 64800 Pardies-Piétat', elements_endommages: null, contexte_sinistre: null, date_sinistre: null, date_declaration: null, date_intervention: null, heure_intervention: null, plaque: 'CG-351-XF', marque: 'Toyota', modele: 'Corolla', assureur: 'Direct Assurance' }, lien: 'https://www.expressparebrise.io/c/abcdefghijklmnopqrstuvwxyz0123456789', envoye: null, canal: null, ouvert: null, pieces: [{ ref: 'doc:00000000-0000-0000-0000-000000000001', quoi: 'carte_grise', mime: 'application/pdf' }, { ref: 'doc:00000000-0000-0000-0000-000000000002', quoi: 'attestation', mime: 'application/pdf' }], etape: 'pieces_recues', rappels: [] }
+  if (body.action === 'fiche') return { dossier: { id: 'f1', numero: 'D-26-0059', client_prenom: 'Adrien', client_nom: 'Feliz Boto', client_telephone: '0613945896', statut: 'Nouveau', created_at: new Date().toISOString(), client_email: 'adrienfelizboto@gmail.com', client_adresse: '8 rue Capdebat, 64800 Pardies-Piétat', elements_endommages: null, contexte_sinistre: null, date_sinistre: null, date_declaration: null, date_intervention: null, heure_intervention: null, plaque: 'CG-351-XF', marque: 'Toyota', modele: 'Corolla', assureur: 'Direct Assurance' }, lien: 'https://crm-eco-cee.vercel.app/c/abcdefghijklmnopqrstuvwxyz0123456789', envoye: null, canal: null, ouvert: null, pieces: [{ ref: 'doc:00000000-0000-0000-0000-000000000001', quoi: 'carte_grise', mime: 'application/pdf' }, { ref: 'doc:00000000-0000-0000-0000-000000000002', quoi: 'attestation', mime: 'application/pdf' }], etape: 'pieces_recues', rappels: [] }
   if (body.action === 'conversations') return { conversations: [
     { id: 'f1', nom: 'Adrien Feliz Boto', plaque: 'GH-123-AB', numero: 'D-26-0059', dernier: { texte: "Nouveau message sur le dossier, j'ai contacté le client", qui: '🤖 Réseau Glace', moi: false, le: new Date(Date.now() - 600_000).toISOString() }, recus: [new Date(Date.now() - 600_000).toISOString(), new Date(Date.now() - 900_000).toISOString()] },
     { id: 'f4', nom: 'Lucas Martin', plaque: 'FR-456-CD', numero: 'D-26-0046', dernier: { texte: 'Je serai là à 14 h', qui: 'Moi', moi: true, le: new Date(Date.now() - 86400_000).toISOString() }, recus: [] },
@@ -291,7 +291,7 @@ function Shell({ children, large, cloche, nav }: { children: React.ReactNode; la
   useBarreClavier()
   const haut = (
     <div className="saisie-haut">
-      <button type="button" className="logo-btn" onClick={() => window.dispatchEvent(new Event('saisie-accueil'))} aria-label="Retour aux dossiers"><img src="/logo-couleur.png" alt="Éco CEE" className="logo" /></button>
+      <button type="button" className="logo-btn" onClick={() => window.dispatchEvent(new Event('saisie-accueil'))} aria-label="Retour aux dossiers"><img src="/logo-couleur.png" alt="Eco Habitat" className="logo" /></button>
       {nav ? <div className="sx-actions">
         <button type="button" className="sx-btn" aria-label="Rechercher un dossier" onClick={() => { nav.aller('dossiers'); window.setTimeout(() => window.dispatchEvent(new Event('saisie-chercher')), 60) }}><Search aria-hidden="true" /><span className="sx-btn-txt">Rechercher</span></button>
         {nav.principe
@@ -383,7 +383,7 @@ export default function SaisiePage() {
     const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex, nofollow'; document.head.appendChild(m)
     const defaireWebApp = preparerWebApp()
     memoriserJeton(token)
-    document.title = 'Dossiers · Éco CEE'
+    document.title = 'Dossiers · Eco Habitat'
     // 27/11/2026 : sans réseau au démarrage, on réessaie toutes les 5 s au lieu de rester bloqué sur l'erreur
     // 11/12/2026 : une coupure réseau, un serveur lent ou une 429 n'affichent plus « Lien indisponible » à la place de toute l'app :
     // avec un code encore valable l'app reste utilisable (pret0 est déjà vrai) ; sans code, l'écran d'attente montre le message.
@@ -392,7 +392,7 @@ export default function SaisiePage() {
     const demarrer = () => appel<{ ok: boolean; n?: number; nom?: string | null; vues?: Vue[] | null }>({ action: 'info', token }).then((r) => { fini = true; VUES_LIEN = r.vues ?? null; ecrireProfil(token, r.nom ?? null, VUES_LIEN); setProfilV((n) => n + 1); setFatal(''); setReseau(''); memoriserLongueur(r.n); setNCode(longueurCode()); setPret0(true) })
       .catch((e: Error & { status?: number }) => {
         if (fini) return
-        if (e.status === 404) { fini = true; setFatal('Ce lien n’est plus valable. Demandez un nouveau lien à Éco CEE.'); return }
+        if (e.status === 404) { fini = true; setFatal('Ce lien n’est plus valable. Demandez un nouveau lien à Eco Habitat.'); return }
         if (++essai >= 2) setReseau(`${e.message} Nouvelle tentative automatique…`)
         minuteur = window.setTimeout(demarrer, e.status === 429 ? 60_000 : Math.min(60_000, 5000 * 2 ** Math.min(essai - 1, 4)))
       })
@@ -605,9 +605,9 @@ export default function SaisiePage() {
         {fait.numero && <p className="done-date">Dossier {fait.numero}</p>}
         <p className="done-text">{fait.envoi === 'en cours' ? <>Le lien de son espace part au client <b>par SMS et par e-mail</b> : il y envoie son avis d’impôt, son attestation et ses photos.</>
           : fait.envoi === 'email+sms' ? <>Le client a reçu le lien de son espace <b>par SMS et par e-mail</b> pour envoyer son avis d’impôt, son attestation et ses photos.</>
-          : fait.envoi === 'non envoyé' ? <>Le dossier est enregistré, mais le lien n’a pas pu être envoyé au client : l’équipe Éco CEE s’en occupe.</>
+          : fait.envoi === 'non envoyé' ? <>Le dossier est enregistré, mais le lien n’a pas pu être envoyé au client : l’équipe Eco Habitat s’en occupe.</>
           : <>Le client a reçu le lien de son espace par {fait.envoi === 'email' ? 'e-mail' : 'SMS'}.</>}</p>
-        <p className="done-text muted small">L’équipe Éco CEE prend le relais.</p>
+        <p className="done-text muted small">L’équipe Eco Habitat prend le relais.</p>
         <button type="button" className="btn primary" onClick={vider}>Nouveau dossier</button>
         {lead ? <button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => { vider(); aller('leads') }}>Retour aux leads</button>
           : <button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => aller('dossiers')}>Voir les dossiers</button>}
@@ -1389,7 +1389,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
   )
 }
 
-/** Messagerie du dossier avec Éco CEE (comme WhatsApp) : le bureau lit et répond dans le CRM, onglet Messages. Temps réel. */
+/** Messagerie du dossier avec Eco Habitat (comme WhatsApp) : le bureau lit et répond dans le CRM, onglet Messages. Temps réel. */
 /** 16/12/2026 : coches WhatsApp : 🕓 en cours, ✓ envoyé, ✓✓ reçu par le bureau, ✓✓ bleu vu */
 /** 16/12/2026 (propriétaire) : le client est-il sur son lien en ce moment, et à quelle étape ? (le lien se relit toutes les 15 s) */
 const NOM_ETAPE_LIEN: Record<string, string> = { date: 'Date du sinistre', carte_grise: 'Avis d’impôt', assurance: 'Taxe foncière', photo_gros_plan: 'Photo gros plan de l’impact',
@@ -1470,7 +1470,7 @@ function Messagerie({ token, session, id, plein }: { token: string; session: str
   return (
     <div className={plein ? 'wa-conv' : 'card step-card saisie-chat wa2'}>
       {/* 16/12/2026 (propriétaire : « catastrophique ») : en-tête façon WhatsApp (avatar, nom, « écrit… »), fil haut, barre d'écriture compacte */}
-      {!plein && <div className="wa2-tete"><span className="wa2-av">EP</span><div><b>Bureau Éco CEE</b><small>{ilEcrit ? 'écrit…' : 'Vos messages vont au bureau (CRM) seulement'}</small></div></div>}
+      {!plein && <div className="wa2-tete"><span className="wa2-av">EP</span><div><b>Bureau Eco Habitat</b><small>{ilEcrit ? 'écrit…' : 'Vos messages vont au bureau (CRM) seulement'}</small></div></div>}
       <div className="saisie-chat-fil" ref={fil}>
         {msgs === null ? <p className="muted small">Chargement…</p> : msgs.length === 0 ? <p className="muted small">Aucun message. Écrivez ici : l’équipe le lit dans le dossier et vous répond. Le client ne le voit pas.</p>
           : msgs.map((m) => <div key={m.id} className={`msg${m.moi ? ' moi' : ''}${m.appel ? ' appel-msg' : ''}${etatMessage(m) === 'programme' ? ' programme' : etatMessage(m) === 'annule' ? ' annule' : ''}`}>{!m.moi && <div className="msg-qui">{m.qui}</div>}<div className="msg-txt">{m.texte}<span className="wa-heure">{heureFr(m.le).slice(-5)}{m.moi && <Coches m={m} vu={vuJusqua} />}</span></div>{etiquettePour(m.pour) && <span className="msg-pour">{etiquettePour(m.pour)}</span>}<EtatProgramme m={m} onAnnuler={m.id > 0 ? () => void annuler(m.id) : undefined} />{m.audio && <Lecteur src={m.audio} label={m.vocal ? 'Message vocal' : 'Enregistrement de l’appel'} />}</div>)}
@@ -1708,7 +1708,7 @@ function nouvellesAlertes(l: Alerte[]) {
     }
   }
   alertesVues = cles
-  document.title = l.length ? `(${l.length}) Dossiers · Éco CEE` : 'Dossiers · Éco CEE'
+  document.title = l.length ? `(${l.length}) Dossiers · Eco Habitat` : 'Dossiers · Eco Habitat'
 }
 // 11/12/2026 : chaque Cloche / « À faire » montée ajoutait ses propres écouteurs (focus, retour dans l'app, message, service worker) :
 // au retour dans l'app, plusieurs lectures identiques partaient en même temps. Une seule lecture à la fois, et pas deux en moins de 2 s.
@@ -1908,7 +1908,7 @@ const COUL_ETAPE: Record<string, string> = { nouveau: '#94A3B8', attente_documen
   attente_facturation: '#A16207', termine_paye: '#047857' }
 // étape → filtre de la liste des dossiers (celles sans filtre ne sont pas cliquables)
 const FILTRE_ETAPE: Record<string, string> = { nouveau: 'nouveaux', attente_documents: 'lien', attente_verif_rg: 'rg_a_envoyer', chez_rg: 'rg', complement: 'complement', acceptation: 'a_appeler', intervention_planifiee: 'planifies', attente_facturation: 'facturer', termine_paye: 'paye' }
-const PALETTE = ['#CF3A12', '#1D58B5', '#157A53', '#6E3FD1', '#0B7482', '#B4440B', '#64748B']
+const PALETTE = ['#4E8A2A', '#1D58B5', '#157A53', '#6E3FD1', '#0B7482', '#B4440B', '#64748B']
 function Camembert({ parts, total, titre }: { parts: { nom: string; n: number; c: string; go?: () => void }[]; total: number; titre: string }) {
   let acc = 0
   const R = 52, C = 2 * Math.PI * R

@@ -28,28 +28,28 @@ export interface Mail { subject: string; html: string; text: string }
 
 export function smsAdresse(o: { prenom?: string | null; quand: string; lien: string; n: number }): string {
   const debut = o.n >= 3 ? `${bonjour(o.prenom)}, votre intervention a lieu aujourd'hui (${o.quand}) et il nous manque toujours l'adresse.` : `${bonjour(o.prenom)}, votre intervention est prévue ${o.quand}. Il nous manque l'adresse où intervenir.`
-  return `${debut}\nIndiquez-la ici en 30 secondes : ${o.lien}\nMerci ! L'équipe Éco CEE\n${STOP_MENTION}`
+  return `${debut}\nIndiquez-la ici en 30 secondes : ${o.lien}\nMerci ! L'équipe Eco Habitat\n${STOP_MENTION}`
 }
 export function mailAdresse(o: { baseUrl: string; prenom?: string | null; quand: string; lien: string; n: number }): Mail {
   const titre = o.n >= 3 ? 'Il nous manque toujours votre adresse' : 'Il nous manque l’adresse de l’intervention'
   return {
-    subject: `Éco CEE : ${o.n >= 3 ? 'votre intervention est aujourd’hui, il nous manque l’adresse' : 'il nous manque l’adresse de votre intervention'}`,
+    subject: `Eco Habitat : ${o.n >= 3 ? 'votre intervention est aujourd’hui, il nous manque l’adresse' : 'il nous manque l’adresse de votre intervention'}`,
     html: emailLayout({ baseUrl: o.baseUrl, title: titre, preheader: `Intervention prévue ${o.quand} : indiquez l’adresse en 30 secondes.`,
       body: P(`${esc(bonjour(o.prenom))},`) + P(`Votre intervention est prévue <b>${esc(o.quand)}</b>.`)
         + P('Pour que notre technicien vienne au bon endroit, il nous manque <b>l’adresse où intervenir</b> (domicile, travail, parking…).') + P('Cela prend 30 secondes :'),
       cta: { label: 'Indiquer l’adresse', url: o.lien }, note: 'Un empêchement ? Répondez simplement à cet e-mail.' }),
-    text: `${bonjour(o.prenom)},\nVotre intervention est prévue ${o.quand}.\nIl nous manque l'adresse où intervenir. Indiquez-la ici : ${o.lien}\nMerci ! L'équipe Éco CEE`,
+    text: `${bonjour(o.prenom)},\nVotre intervention est prévue ${o.quand}.\nIl nous manque l'adresse où intervenir. Indiquez-la ici : ${o.lien}\nMerci ! L'équipe Eco Habitat`,
   }
 }
 export function smsAdresseOk(o: { prenom?: string | null; adresse: string; quand: string }): string {
-  return `${bonjour(o.prenom)}, merci ! Votre adresse d'intervention est bien enregistrée : ${o.adresse}.\nRendez-vous ${o.quand}. Notre technicien vous appellera avant d'arriver.\nL'équipe Éco CEE\n${STOP_MENTION}`
+  return `${bonjour(o.prenom)}, merci ! Votre adresse d'intervention est bien enregistrée : ${o.adresse}.\nRendez-vous ${o.quand}. Notre technicien vous appellera avant d'arriver.\nL'équipe Eco Habitat\n${STOP_MENTION}`
 }
 export function mailAdresseOk(o: { baseUrl: string; prenom?: string | null; adresse: string; quand: string }): Mail {
   return {
-    subject: 'Éco CEE : votre adresse d’intervention est bien enregistrée',
+    subject: 'Eco Habitat : votre adresse d’intervention est bien enregistrée',
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Adresse bien enregistrée', preheader: `Rendez-vous ${o.quand}.`,
       body: P(`${esc(bonjour(o.prenom))},`) + P('Merci ! Votre adresse d’intervention est bien enregistrée :') + P(`<b>${esc(o.adresse)}</b>`)
         + P(`Rendez-vous <b>${esc(o.quand)}</b>. Notre technicien vous appellera avant d’arriver.`) }),
-    text: `${bonjour(o.prenom)},\nMerci ! Votre adresse d'intervention est bien enregistrée : ${o.adresse}.\nRendez-vous ${o.quand}. Notre technicien vous appellera avant d'arriver.\nL'équipe Éco CEE`,
+    text: `${bonjour(o.prenom)},\nMerci ! Votre adresse d'intervention est bien enregistrée : ${o.adresse}.\nRendez-vous ${o.quand}. Notre technicien vous appellera avant d'arriver.\nL'équipe Eco Habitat`,
   }
 }

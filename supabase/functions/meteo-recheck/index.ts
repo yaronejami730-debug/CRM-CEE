@@ -65,7 +65,7 @@ Deno.serve(async (req) => {
     if (bkey && sender && mailEquipe) {
       const lien = `${base.replace(/\/+$/, '')}/crm/dossiers/${d.id}`
       const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' }, body: JSON.stringify({
-        sender: { name: env('BREVO_SENDER_NAME') || 'Éco CEE', email: sender }, to: [{ email: mailEquipe }], subject: `Météo du rendez-vous : ${d.numero ?? d.plaque ?? ''}`,
+        sender: { name: env('BREVO_SENDER_NAME') || 'Eco Habitat', email: sender }, to: [{ email: mailEquipe }], subject: `Météo du rendez-vous : ${d.numero ?? d.plaque ?? ''}`,
         htmlContent: `<p>${esc(message)}</p>${base ? `<p><a href="${esc(lien)}">Ouvrir le dossier</a></p>` : ''}`, textContent: `${message}${base ? `\n${lien}` : ''}`, tags: ['meteo-alerte'] }) }).catch(() => null)
       if (r?.ok) n++; else console.log(JSON.stringify({ erreur: 'brevo-meteo-alerte', dossier: d.id }))
     }

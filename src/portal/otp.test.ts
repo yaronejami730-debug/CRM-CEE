@@ -40,7 +40,7 @@ describe('code de vérification', () => {
   })
   it('e-mail du code : code en évidence, 10 minutes, HTML échappé', () => {
     const m = buildOtpEmail({ prenom: '<i>Léa</i>', code: '123456', baseUrl: 'https://x.fr' })
-    expect(m.subject).toBe('Éco CEE : votre code de vérification')
+    expect(m.subject).toBe('Eco Habitat : votre code de vérification')
     expect(m.text).toContain('123456'); expect(m.html).toContain('>123456<'); expect(m.text).toContain('10 minutes'); expect(m.html).not.toContain('<i>'); expect(m.html).toContain('&lt;i&gt;')
     expect(m.html).not.toContain('<a href')
   })

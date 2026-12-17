@@ -3,7 +3,7 @@
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // Même identité que le site remplacement-parebrise-paris.fr : fond crème rosé, encre quasi noire, orange-rouge, coins arrondis, Manrope.
-const INK = '#17171A', ACCENT = '#CF3A12', MUTED = '#5E5955', BG = '#FAF7F5', LINE = '#ECE3DE', FONT = "Manrope,'Segoe UI',Arial,Helvetica,sans-serif"
+const INK = '#17171A', ACCENT = '#4E8A2A', MUTED = '#5E5955', BG = '#F7F9F5', LINE = '#ECE3DE', FONT = "Manrope,'Segoe UI',Arial,Helvetica,sans-serif"
 
 export interface LayoutOptions {
   /** URL de base publique de l'app (logo : <base>/logo-couleur.png) */
@@ -33,10 +33,10 @@ export function emailLayout(o: LayoutOptions): string {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(o.preheader ?? o.title)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="c-bg" bgcolor="${BG}" style="background:${BG};padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" class="c-white" bgcolor="#ffffff" style="max-width:600px;width:100%;background:#ffffff;border:1px solid ${LINE};border-radius:20px;overflow:hidden;font-family:${FONT};color:${INK}">
-<tr><td align="center" class="c-bg" bgcolor="${BG}" style="background:${BG};padding:26px 32px 18px;border-bottom:1px solid ${LINE}"><img src="${esc(logo)}" alt="Éco CEE" width="190" style="display:block;border:0;height:auto;max-width:190px"></td></tr>
+<tr><td align="center" class="c-bg" bgcolor="${BG}" style="background:${BG};padding:26px 32px 18px;border-bottom:1px solid ${LINE}"><img src="${esc(logo)}" alt="Eco Habitat" width="190" style="display:block;border:0;height:auto;max-width:190px"></td></tr>
 <tr><td style="padding:26px 32px 12px"><h1 class="t-ink" style="margin:0;font-family:${FONT};font-weight:800;font-size:26px;line-height:1.2;color:${INK}">${esc(o.title)}</h1></td></tr>
 <tr><td class="t-ink" style="padding:0 32px 20px;font-size:15px;line-height:1.6">${o.body}</td></tr>
 ${cta}${note}
-<tr><td align="center" class="c-ink" bgcolor="${INK}" style="background:${INK};padding:20px 32px;font-size:12px;line-height:1.6;color:#D9D2C6"><b style="color:#ffffff;font-size:13px">Éco CEE</b><br>Cet e-mail vous est adressé dans le cadre de votre ${o.cadre ?? 'dossier'}.</td></tr>
+<tr><td align="center" class="c-ink" bgcolor="${INK}" style="background:${INK};padding:20px 32px;font-size:12px;line-height:1.6;color:#D9D2C6"><b style="color:#ffffff;font-size:13px">Eco Habitat</b><br>Cet e-mail vous est adressé dans le cadre de votre ${o.cadre ?? 'dossier'}.</td></tr>
 </table></td></tr></table></body></html>`
 }

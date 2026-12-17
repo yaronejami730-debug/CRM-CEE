@@ -2,20 +2,20 @@ import { useEffect } from 'react'
 import './legal.css'
 
 // Identité de l'éditeur : à compléter avec les informations officielles de la société (elles n'apparaissent que si renseignées).
-const EDITEUR = { nom: 'Éco CEE', forme: 'SASU', capital: '1 000', siren: '131 644 130', rcs: 'Paris 131 644 130', adresse: '14 rue Delesseux, 75019 Paris', tva: 'FR06 131 644 130', directeur: 'Noam Moïse Benchimol, président', email: 'contact@expressparebrise.io', tel: '' }
+const EDITEUR = { nom: 'Eco Habitat', forme: '', capital: '', siren: '[à compléter]', rcs: '', adresse: '[adresse à compléter]', tva: '', directeur: '[à compléter]', email: 'contact@eco-habitat.fr', tel: '' }
 const MAJ = '23 octobre 2026'
 
 export default function PrivacyPage() {
   useEffect(() => {
-    document.title = 'Politique de confidentialité · Éco CEE'
-    const m = document.createElement('meta'); m.name = 'description'; m.content = 'Comment Éco CEE utilise et protège vos données personnelles, et comment exercer vos droits.'
+    document.title = 'Politique de confidentialité · Eco Habitat'
+    const m = document.createElement('meta'); m.name = 'description'; m.content = 'Comment Eco Habitat utilise et protège vos données personnelles, et comment exercer vos droits.'
     document.head.appendChild(m); return () => { m.remove() }
   }, [])
   const e = EDITEUR
   const id = [e.forme && `${e.forme}${e.capital ? ` au capital de ${e.capital} €` : ''}`, e.siren && `SIREN ${e.siren}`, e.rcs && `RCS ${e.rcs}`, e.tva && `TVA ${e.tva}`].filter(Boolean).join(' · ')
   return (
     <div className="legal">
-      <header><img src="/logo-couleur.png" alt="Éco CEE" /></header>
+      <header><img src="/logo-couleur.png" alt="Eco Habitat" /></header>
       <main>
         <h1>Politique de confidentialité et mentions légales</h1>
         <p className="maj">Dernière mise à jour : {MAJ}</p>

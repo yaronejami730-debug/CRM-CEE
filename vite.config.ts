@@ -64,15 +64,15 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['logo-navy.png', 'logo-white.png'],
       manifest: {
-        name: 'Express Pare-Brise',
-        short_name: 'Express PB',
+        name: 'Eco Habitat',
+        short_name: 'Eco Habitat',
         lang: 'fr',
         start_url: '/crm',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#FAF7F5',
+        background_color: '#F7F9F5',
         // 11/12/2026 : même couleur que <meta name="theme-color"> d'app.html (avant : orange ici, beige dans la page → barre et écran de lancement différents)
-        theme_color: '#FAF7F5',
+        theme_color: '#F7F9F5',
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
           { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },

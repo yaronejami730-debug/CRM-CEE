@@ -43,4 +43,4 @@ export function availableChannels(o: { telephone: string | null; email: string |
   return out
 }
 
-export const smsText = (code: string) => `Éco CEE : votre code de vérification est ${code}. Il est valable 10 minutes. Ne le communiquez à personne. ${STOP_MENTION}`
+export const smsText = (code: string) => `Eco Habitat : votre code de vérification est ${code}. Il est valable 10 minutes. Ne le communiquez à personne. ${STOP_MENTION}`

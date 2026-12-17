@@ -86,7 +86,7 @@ Deno.serve(async (req) => {
       const lien = await lienCreationMotDePasse(url, sh, target.email, base)
       const mail = lien ? buildWelcomeLinkEmail({ nom, email: target.email, link: lien, baseUrl: base }) : buildInviteEmail({ nom, email: target.email, password, loginUrl: base, baseUrl: base })
       const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: target.email, toName: nom || null, mail }), tags: ['acces-utilisateur'] }) }).catch(() => null)
+        body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: target.email, toName: nom || null, mail }), tags: ['acces-utilisateur'] }) }).catch(() => null)
       emailed = !!r?.ok
       if (!emailed) console.log(JSON.stringify({ erreur: 'brevo-reset', status: r?.status ?? 0 }))
     }
@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
     const lien = await lienCreationMotDePasse(url, svcHeaders, email, base)
     const mail = lien ? buildWelcomeLinkEmail({ nom: nom || undefined, email, link: lien, baseUrl: base, roleLabel }) : buildInviteEmail({ nom: nom || undefined, email, password, loginUrl: base, baseUrl: base, roleLabel })
     const r = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Éco CEE', senderEmail: sender, to: email, toName: nom || null, mail }), tags: ['acces-utilisateur'] }) }).catch(() => null)
+      body: JSON.stringify({ ...brevoEmailPayload({ senderName: env('BREVO_SENDER_NAME') || 'Eco Habitat', senderEmail: sender, to: email, toName: nom || null, mail }), tags: ['acces-utilisateur'] }) }).catch(() => null)
     emailed = !!r?.ok
     if (!emailed) console.log(JSON.stringify({ erreur: 'brevo-invite', status: r?.status ?? 0 }))
   }

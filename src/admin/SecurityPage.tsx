@@ -24,7 +24,7 @@ export default function SecurityPage() {
     setMsg(''); setBusy(true)
     // nettoie un enrôlement abandonné
     for (const f of factors.filter((x) => x.status !== 'verified')) await supabase.auth.mfa.unenroll({ factorId: f.id })
-    const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Express PB ${new Date().toLocaleDateString('fr-FR')}` })
+    const { data, error } = await supabase.auth.mfa.enroll({ factorType: 'totp', friendlyName: `Eco Habitat ${new Date().toLocaleDateString('fr-FR')}` })
     setBusy(false)
     if (error || !data) return setMsg("Activation impossible pour le moment (la double authentification doit être autorisée sur le projet).")
     setEnroll({ id: data.id, qr: data.totp.qr_code, secret: data.totp.secret })

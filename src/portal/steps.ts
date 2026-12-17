@@ -4,7 +4,7 @@ import { type ClientPhotoKey } from '../contracts'
 import type { PortalState, SlotState } from './api'
 import { aidePlanLarge, titreGrosPlan, titrePlanLarge, zoneDossier, type Zone } from '../../supabase/functions/_shared/photos-vitrage'
 
-// CRM Éco CEE (17/12/2026, SQL 170) : 1 avis d'impôt → 2 taxe foncière → 3 carte d'identité → 4 adresse des travaux puis récapitulatif.
+// CRM Eco Habitat (17/12/2026, SQL 170) : 1 avis d'impôt → 2 taxe foncière → 3 carte d'identité → 4 adresse des travaux puis récapitulatif.
 // Clés de stockage conservées : cl_carte_grise = avis d'impôt, cl_memo_assurance = taxe foncière ; nouvelle : cl_identite.
 export type StepId = 'avis_impot' | 'taxe_fonciere' | 'identite' | 'adresse' | 'recap' | 'done'
 /** Ordre des écrans. */

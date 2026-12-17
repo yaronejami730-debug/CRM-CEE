@@ -6,7 +6,7 @@
 import { emailLayout, esc } from './email-layout.ts'
 import { STOP_MENTION } from './sms.ts'
 
-/** Lien « Laisser un avis Google » de la fiche Éco CEE (fourni par le propriétaire le 01/12/2026) ; remplaçable par le secret GOOGLE_AVIS_URL */
+/** Lien « Laisser un avis Google » de la fiche Eco Habitat (fourni par le propriétaire le 01/12/2026) ; remplaçable par le secret GOOGLE_AVIS_URL */
 export const AVIS_GOOGLE = 'https://search.google.com/local/writereview?placeid=ChIJgSrrLrtQiiARThjdPNob5xo'
 
 export type TypeCadeau = 'cheque' | 'objet'
@@ -67,19 +67,19 @@ export interface Mail { subject: string; html: string; text: string }
 export function smsCadeau(o: { prenom?: string | null; cadeau: CadeauChoix; quand?: string | null; fait: boolean }): string {
   return [`${bonjour(o.prenom)},`, 'Merci pour votre confiance !',
     `Comme convenu, vous allez recevoir un cadeau : ${o.cadeau.nom}.`, reception(o.cadeau, o.fait), rdvTexte(o.quand, o.fait),
-    "L'équipe Éco CEE", STOP_MENTION].join('\n')
+    "L'équipe Eco Habitat", STOP_MENTION].join('\n')
 }
 export function mailCadeau(o: { baseUrl: string; prenom?: string | null; cadeau: CadeauChoix; quand?: string | null; fait: boolean }): Mail {
   const intro = o.fait ? 'Merci pour votre confiance !' : 'Merci pour votre confiance ! Nous avons bien reçu vos documents signés et votre pièce est commandée.'
   const encadre = `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:4px 0 16px;border:1px solid #ECE3DE;border-radius:12px;border-collapse:separate"><tr><td style="padding:14px 16px;font-size:13px;color:#5E5955">Votre cadeau</td></tr><tr><td style="padding:0 16px 14px;font-size:20px;font-weight:800">🎁 ${esc(o.cadeau.nom)}</td></tr></table>`
   return {
-    subject: `Éco CEE : votre cadeau est confirmé 🎁`,
+    subject: `Eco Habitat : votre cadeau est confirmé 🎁`,
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre cadeau est confirmé', preheader: `Comme convenu : ${o.cadeau.nom}`,
       body: P(`${esc(bonjour(o.prenom))},`) + P(esc(intro)) + P('Comme convenu avec vous au téléphone, vous allez recevoir un cadeau :') + encadre
         + P(esc(reception(o.cadeau, o.fait))) + P(esc(rdvTexte(o.quand, o.fait)).replace(/ : (.+)\.$/, ' : <b>$1</b>.'))
         + P('Ce message confirme notre engagement. Pour toute question, répondez simplement à cet e-mail.') }),
     text: [`${bonjour(o.prenom)},`, intro, 'Comme convenu avec vous au téléphone, vous allez recevoir un cadeau :', `🎁 ${o.cadeau.nom}`,
-      reception(o.cadeau, o.fait), rdvTexte(o.quand, o.fait), 'Ce message confirme notre engagement.', "L'équipe Éco CEE"].join('\n'),
+      reception(o.cadeau, o.fait), rdvTexte(o.quand, o.fait), 'Ce message confirme notre engagement.', "L'équipe Eco Habitat"].join('\n'),
   }
 }
 
@@ -87,28 +87,28 @@ export function mailCadeau(o: { baseUrl: string; prenom?: string | null; cadeau:
 export function smsMerci(o: { prenom?: string | null; cadeau?: CadeauChoix | null; avis?: string | null }): string {
   return [`${bonjour(o.prenom)},`, 'Votre intervention est terminée. Merci pour votre confiance !',
     o.cadeau ? envoiApres(o.cadeau) : '',
-    o.avis ? `Votre avis nous aide beaucoup : ${o.avis}` : '', "L'équipe Éco CEE", STOP_MENTION].filter(Boolean).join('\n')
+    o.avis ? `Votre avis nous aide beaucoup : ${o.avis}` : '', "L'équipe Eco Habitat", STOP_MENTION].filter(Boolean).join('\n')
 }
 export function mailMerci(o: { baseUrl: string; prenom?: string | null; cadeau?: CadeauChoix | null; avis?: string | null }): Mail {
   return {
-    subject: 'Éco CEE : votre intervention est terminée, merci !',
+    subject: 'Eco Habitat : votre intervention est terminée, merci !',
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Intervention terminée', preheader: 'Merci pour votre confiance.',
       body: P(`${esc(bonjour(o.prenom))},`) + P('Votre intervention est terminée. Merci pour votre confiance !')
         + (o.cadeau ? P(esc(envoiApres(o.cadeau)).replace(esc(o.cadeau.nom.charAt(0).toLowerCase() + o.cadeau.nom.slice(1)), (m) => `<b>${m}</b>`).replace(esc(o.cadeau.nom), (m) => `<b>${m}</b>`)) : '')
         + (o.avis ? P('Votre avis nous aide beaucoup : il ne prend qu’une minute.') : ''),
       ...(o.avis ? { cta: { label: 'Laisser un avis Google', url: o.avis } } : {}) }),
     text: [`${bonjour(o.prenom)},`, 'Votre intervention est terminée. Merci pour votre confiance !', o.cadeau ? envoiApres(o.cadeau) : '',
-      o.avis ? `Laisser un avis Google : ${o.avis}` : '', "L'équipe Éco CEE"].filter(Boolean).join('\n'),
+      o.avis ? `Laisser un avis Google : ${o.avis}` : '', "L'équipe Eco Habitat"].filter(Boolean).join('\n'),
   }
 }
 
 /** 02/12/2026 : demande d'avis Google, envoyée par la saisie au téléphone avec le client (dossier en attente de facturation). E-mail seulement. */
 export function mailAvis(o: { baseUrl: string; prenom?: string | null; avis: string }): Mail {
   return {
-    subject: 'Éco CEE : votre avis compte pour nous',
+    subject: 'Eco Habitat : votre avis compte pour nous',
     html: emailLayout({ baseUrl: o.baseUrl, title: 'Votre avis compte pour nous', preheader: 'Une minute pour nous laisser un avis Google.',
       body: P(`${esc(bonjour(o.prenom))},`) + P('Merci encore pour votre confiance !') + P('Comme convenu au téléphone, voici le lien pour laisser votre avis sur Google. Cela ne prend qu’une minute et nous aide énormément.'),
       cta: { label: 'Laisser un avis Google', url: o.avis } }),
-    text: `${bonjour(o.prenom)},\nMerci encore pour votre confiance !\nComme convenu au téléphone, voici le lien pour laisser votre avis sur Google (une minute) : ${o.avis}\nL'équipe Éco CEE`,
+    text: `${bonjour(o.prenom)},\nMerci encore pour votre confiance !\nComme convenu au téléphone, voici le lien pour laisser votre avis sur Google (une minute) : ${o.avis}\nL'équipe Eco Habitat`,
   }
 }

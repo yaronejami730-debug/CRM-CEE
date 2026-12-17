@@ -186,7 +186,7 @@ export async function alerteTest(env: (k: string) => string, url: string, H: Rec
   if (cles && abos.length) {
     try {
       const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${sender || 'contact@express-parebrise.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
-      const contenu = JSON.stringify({ title: 'Éco CEE', body: 'Notification test : tout fonctionne ✓', url: `/saisie/${jeton}/`, tag: 'test' })
+      const contenu = JSON.stringify({ title: 'Eco Habitat', body: 'Notification test : tout fonctionne ✓', url: `/saisie/${jeton}/`, tag: 'test' })
       await Promise.all(abos.map(async (x) => {
         try { await serveur.subscribe({ endpoint: x.endpoint, keys: { p256dh: x.p256dh, auth: x.auth } }).pushTextMessage(contenu, { ttl: 600, urgency: webpush.Urgency.High }); push++ }
         catch (e) { const st = (e as { response?: Response }).response?.status; detail = `refus du service de notification (${st ?? 'réseau'})`
@@ -198,7 +198,7 @@ export async function alerteTest(env: (k: string) => string, url: string, H: Rec
   let email = false
   if (dest && bkey && sender) {
     const m = await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ sender: { name: env('BREVO_SENDER_NAME') || 'Éco CEE', email: sender }, to: [{ email: dest }], subject: 'Alerte test · Éco CEE',
+      body: JSON.stringify({ sender: { name: env('BREVO_SENDER_NAME') || 'Eco Habitat', email: sender }, to: [{ email: dest }], subject: 'Alerte test · Eco Habitat',
         htmlContent: emailLayout({ baseUrl: base, title: 'Alerte test', preheader: 'Les alertes par e-mail fonctionnent', body: '<p style="margin:0;font-size:16px">Les alertes par e-mail fonctionnent ✓</p>' }),
         textContent: 'Les alertes par e-mail fonctionnent.', tags: ['alerte-saisie-test'] }) }).catch(() => null)
     email = !!m?.ok
