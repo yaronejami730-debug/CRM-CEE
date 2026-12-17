@@ -1,0 +1,7046 @@
+[
+{
+"nom": "Roosevelt",
+"commune": "Suresnes",
+"dep": "92",
+"lat": 48.8719,
+"lon": 2.2222,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Jules Ferry",
+"commune": "Suresnes",
+"dep": "92",
+"lat": 48.8696,
+"lon": 2.225,
+"type": "Souterrain",
+"h": null,
+"cap": 181,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking des Aubépines",
+"commune": "Bois-Colombes",
+"dep": "92",
+"lat": 48.9146,
+"lon": 2.2706,
+"type": "Souterrain",
+"h": null,
+"cap": 330,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Saint-Rémy - République",
+"commune": "Vanves",
+"dep": "92",
+"lat": 48.8216,
+"lon": 2.2878,
+"type": "Couvert",
+"h": 190,
+"cap": 90,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Hotel de Ville",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8566,
+"lon": 2.3496,
+"type": "Souterrain",
+"h": 180,
+"cap": 505,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Saint Michel",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8529,
+"lon": 2.3433,
+"type": "Souterrain",
+"h": 190,
+"cap": 426,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Quai Branly - Tour Eiffel",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8619,
+"lon": 2.2987,
+"type": "Couvert",
+"h": 190,
+"cap": 543,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Sevres Babylone",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8516,
+"lon": 2.325,
+"type": "Souterrain",
+"h": 190,
+"cap": 891,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Bastille",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8495,
+"lon": 2.3682,
+"type": "Souterrain",
+"h": 190,
+"cap": 459,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Gaité-Montparnasse",
+"commune": "Paris 14e",
+"dep": "75",
+"lat": 48.8377,
+"lon": 2.3202,
+"type": "Souterrain",
+"h": 190,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Rennes Montparnasse",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.845,
+"lon": 2.3253,
+"type": "Souterrain",
+"h": 185,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Lyon Diderot",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8437,
+"lon": 2.3713,
+"type": "Souterrain",
+"h": 190,
+"cap": 1183,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parc Beaubourg",
+"commune": "Paris 3e",
+"dep": "75",
+"lat": 48.8617,
+"lon": 2.3535,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Saint Germain des Pres",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8542,
+"lon": 2.3311,
+"type": "Souterrain",
+"h": 190,
+"cap": 342,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Marché Notre-Dame",
+"commune": "Versailles",
+"dep": "78",
+"lat": 48.8066,
+"lon": 2.1319,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Hôtel de Ville",
+"commune": "Enghien-les-Bains",
+"dep": "95",
+"lat": 48.9696,
+"lon": 2.3077,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Centre Commercial",
+"commune": "Paris 20e",
+"dep": "75",
+"lat": 48.8553,
+"lon": 2.4159,
+"type": "Souterrain",
+"h": null,
+"cap": 1350,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Interparking",
+"commune": "Fontainebleau",
+"dep": "77",
+"lat": 48.4037,
+"lon": 2.6997,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Terrasse",
+"commune": "Bagnolet",
+"dep": "93",
+"lat": 48.8655,
+"lon": 2.4144,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Hôtel de ville",
+"commune": "Saint-Maur-des-Fossés",
+"dep": "94",
+"lat": 48.8028,
+"lon": 2.4857,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Monoprix",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.8239,
+"lon": 2.2742,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking François Ory",
+"commune": "Montrouge",
+"dep": "92",
+"lat": 48.8179,
+"lon": 2.3299,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Léo Ferré",
+"commune": "Bagneux",
+"dep": "92",
+"lat": 48.797,
+"lon": 2.3201,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Madeleine Tronchet",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8709,
+"lon": 2.3244,
+"type": "Souterrain",
+"h": 190,
+"cap": 975,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Garage Mansart",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.882,
+"lon": 2.333,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Mediterranee Gare de Lyon",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.845,
+"lon": 2.3758,
+"type": "Souterrain",
+"h": 190,
+"cap": 1622,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Bords de Seine Freyssinet",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8352,
+"lon": 2.373,
+"type": "Souterrain",
+"h": 190,
+"cap": 392,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Bourse",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8696,
+"lon": 2.3408,
+"type": "Souterrain",
+"h": 190,
+"cap": 904,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Citroen Cevennes",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.8387,
+"lon": 2.2763,
+"type": "Souterrain",
+"h": 190,
+"cap": 572,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Charlety Coubertin",
+"commune": "Gentilly",
+"dep": "94",
+"lat": 48.8173,
+"lon": 2.3443,
+"type": "Souterrain",
+"h": 185,
+"cap": 445,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Orly P2",
+"commune": "Paray-Vieille-Poste",
+"dep": "91",
+"lat": 48.7299,
+"lon": 2.3616,
+"type": "Souterrain",
+"h": 190,
+"cap": 2083,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Saint-Exupéry",
+"commune": "Franconville",
+"dep": "95",
+"lat": 48.9864,
+"lon": 2.2313,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Marché – Franconville",
+"commune": "Franconville",
+"dep": "95",
+"lat": 48.9845,
+"lon": 2.2286,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du marché",
+"commune": "Buc",
+"dep": "78",
+"lat": 48.7759,
+"lon": 2.1296,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Jacques Cartier",
+"commune": "La Garenne-Colombes",
+"dep": "92",
+"lat": 48.897,
+"lon": 2.2388,
+"type": "Souterrain",
+"h": 195,
+"cap": 300,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Adamville",
+"commune": "Saint-Maur-des-Fossés",
+"dep": "94",
+"lat": 48.7975,
+"lon": 2.4869,
+"type": "Souterrain",
+"h": 185,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Marcel Cerdan",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8964,
+"lon": 2.278,
+"type": "Souterrain",
+"h": null,
+"cap": 356,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Mail",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8984,
+"lon": 2.2832,
+"type": "Souterrain",
+"h": null,
+"cap": 489,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Théâtre",
+"commune": "Brunoy",
+"dep": "91",
+"lat": 48.6974,
+"lon": 2.5063,
+"type": "Souterrain",
+"h": null,
+"cap": 650,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Cathédrale",
+"commune": "Versailles",
+"dep": "78",
+"lat": 48.7994,
+"lon": 2.125,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Hector Malot",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.8469,
+"lon": 2.3763,
+"type": "Souterrain",
+"h": null,
+"cap": 484,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Q-Park Cinéma",
+"commune": "Lagny-sur-Marne",
+"dep": "77",
+"lat": 48.8794,
+"lon": 2.7069,
+"type": "À étages",
+"h": null,
+"cap": 380,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Tanneurs",
+"commune": "Lagny-sur-Marne",
+"dep": "77",
+"lat": 48.8796,
+"lon": 2.7039,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Simply Market",
+"commune": "Rueil-Malmaison",
+"dep": "92",
+"lat": 48.8759,
+"lon": 2.1694,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Fonderie",
+"commune": "Conflans-Sainte-Honorine",
+"dep": "78",
+"lat": 48.9983,
+"lon": 2.0996,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Charras",
+"commune": "Courbevoie",
+"dep": "92",
+"lat": 48.8951,
+"lon": 2.2541,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Marché – Victor Hugo",
+"commune": "Arpajon",
+"dep": "91",
+"lat": 48.5889,
+"lon": 2.2515,
+"type": "Souterrain",
+"h": 180,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centre Commercial Val Fontenay",
+"commune": "Fontenay-sous-Bois",
+"dep": "94",
+"lat": 48.8537,
+"lon": 2.4849,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Opéra Bastille",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8493,
+"lon": 2.3715,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Nogent-sur-Marne",
+"commune": "Nogent-sur-Marne",
+"dep": "94",
+"lat": 48.8384,
+"lon": 2.4864,
+"type": "Souterrain",
+"h": null,
+"cap": 265,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Charles Digeon",
+"commune": "Saint-Mandé",
+"dep": "94",
+"lat": 48.8433,
+"lon": 2.418,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc de Stationnement des 2 Avenues",
+"commune": "Le Perreux-sur-Marne",
+"dep": "94",
+"lat": 48.8412,
+"lon": 2.5059,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Reuilly Diderot",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.8466,
+"lon": 2.3873,
+"type": "Souterrain",
+"h": 185,
+"cap": 147,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Indigo Forum",
+"commune": "Saint-Gratien",
+"dep": "95",
+"lat": 48.968,
+"lon": 2.285,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Croix des Petits Champs",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8631,
+"lon": 2.3396,
+"type": "Souterrain",
+"h": 190,
+"cap": 430,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Réaumur Saint-Denis",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.867,
+"lon": 2.3496,
+"type": "Souterrain",
+"h": null,
+"cap": 338,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Les Lumières",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8923,
+"lon": 2.1955,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Lobau",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8565,
+"lon": 2.3554,
+"type": "Souterrain",
+"h": 190,
+"cap": 814,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Brossolette",
+"commune": "Créteil",
+"dep": "94",
+"lat": 48.792,
+"lon": 2.4621,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Central Parc",
+"commune": "Évry-Courcouronnes",
+"dep": "91",
+"lat": 48.6278,
+"lon": 2.432,
+"type": "À étages",
+"h": 185,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Saint Placide",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8486,
+"lon": 2.3257,
+"type": "Souterrain",
+"h": 190,
+"cap": 207,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Q-Park Daumesnil - Gare de Lyon",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.8444,
+"lon": 2.382,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Belle Feuille",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8374,
+"lon": 2.2431,
+"type": "Couvert",
+"h": 190,
+"cap": 287,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Concorde",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8662,
+"lon": 2.32,
+"type": "Souterrain",
+"h": 190,
+"cap": 836,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Malesherbes Anjou",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8725,
+"lon": 2.3217,
+"type": "Souterrain",
+"h": 190,
+"cap": 925,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Franz Liszt",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.8776,
+"lon": 2.3527,
+"type": "Souterrain",
+"h": 190,
+"cap": 287,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Haussmann Berri",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8749,
+"lon": 2.3086,
+"type": "Souterrain",
+"h": 185,
+"cap": 2182,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "George V",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8689,
+"lon": 2.3013,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Alma Georges V",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8667,
+"lon": 2.3011,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Marceau Etoile",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8715,
+"lon": 2.2969,
+"type": "Souterrain",
+"h": 190,
+"cap": 503,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Etoile Friedland",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8745,
+"lon": 2.3012,
+"type": "Souterrain",
+"h": 190,
+"cap": 576,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Hoche",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8768,
+"lon": 2.3022,
+"type": "Souterrain",
+"h": 190,
+"cap": 951,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Ternes",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8782,
+"lon": 2.2969,
+"type": "Souterrain",
+"h": 185,
+"cap": 1068,
+"src": [
+"OpenStreetMap",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Cité des Sciences de la Villette",
+"commune": "Paris 19e",
+"dep": "75",
+"lat": 48.8973,
+"lon": 2.3883,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Darty",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8309,
+"lon": 2.2321,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Heyrault",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.831,
+"lon": 2.2401,
+"type": "Couvert",
+"h": 190,
+"cap": 211,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Interparking – Levallois-Perret",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8837,
+"lon": 2.2879,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte de Saint Cloud",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8388,
+"lon": 2.2537,
+"type": "Souterrain",
+"h": 190,
+"cap": 1224,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Semna",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8886,
+"lon": 2.2199,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Antonin Raynaud",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8943,
+"lon": 2.2846,
+"type": "Souterrain",
+"h": null,
+"cap": 727,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Hôtel de Ville",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8919,
+"lon": 2.2081,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Wilson Planchette",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8944,
+"lon": 2.2883,
+"type": "Souterrain",
+"h": null,
+"cap": 392,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Brossolette",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8952,
+"lon": 2.2917,
+"type": "Souterrain",
+"h": null,
+"cap": 450,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Montgolfier",
+"commune": "Joinville-le-Pont",
+"dep": "94",
+"lat": 48.8149,
+"lon": 2.4592,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "La Tour Maubourg Orsay",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8624,
+"lon": 2.3098,
+"type": "Souterrain",
+"h": 190,
+"cap": 434,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Invalides",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8593,
+"lon": 2.3147,
+"type": "Souterrain",
+"h": 190,
+"cap": 1006,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Meyerbeer (Opera)",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8713,
+"lon": 2.3341,
+"type": "Souterrain",
+"h": 190,
+"cap": 554,
+"src": [
+"OpenStreetMap",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Public du Marché",
+"commune": "Aulnay-sous-Bois",
+"dep": "93",
+"lat": 48.9312,
+"lon": 2.4941,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Salvador-Allende",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8947,
+"lon": 2.2241,
+"type": "Souterrain",
+"h": null,
+"cap": 321,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Du Mail",
+"commune": "Les Lilas",
+"dep": "93",
+"lat": 48.8793,
+"lon": 2.4139,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Gare du Nord",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.8801,
+"lon": 2.3537,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de l'Hôtel de Ville",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.884,
+"lon": 2.2392,
+"type": "Souterrain",
+"h": null,
+"cap": 343,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Faubourg Saint Antoine",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.8508,
+"lon": 2.3756,
+"type": "Souterrain",
+"h": 190,
+"cap": 373,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Médiathèque",
+"commune": "Rueil-Malmaison",
+"dep": "92",
+"lat": 48.8777,
+"lon": 2.1801,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Massena",
+"commune": "Rueil-Malmaison",
+"dep": "92",
+"lat": 48.8736,
+"lon": 2.1808,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Bois Préau",
+"commune": "Rueil-Malmaison",
+"dep": "92",
+"lat": 48.8747,
+"lon": 2.178,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Leroy Merlin",
+"commune": "Ivry-sur-Seine",
+"dep": "94",
+"lat": 48.8241,
+"lon": 2.3871,
+"type": "À étages",
+"h": null,
+"cap": 843,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Picpus Nation",
+"commune": "Saint-Mandé",
+"dep": "94",
+"lat": 48.8471,
+"lon": 2.3991,
+"type": "Souterrain",
+"h": 190,
+"cap": 909,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Gaultier",
+"commune": "Courbevoie",
+"dep": "92",
+"lat": 48.8991,
+"lon": 2.2446,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Coupole-Regnault",
+"commune": "Courbevoie",
+"dep": "92",
+"lat": 48.8938,
+"lon": 2.2418,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte de Paris",
+"commune": "Melun",
+"dep": "77",
+"lat": 48.5392,
+"lon": 2.6575,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Pont Marie",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8543,
+"lon": 2.3562,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte d'Orleans",
+"commune": "Montrouge",
+"dep": "92",
+"lat": 48.8205,
+"lon": 2.3258,
+"type": "Souterrain",
+"h": 185,
+"cap": 674,
+"src": [
+"OpenStreetMap",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Orsay Centre",
+"commune": "Orsay",
+"dep": "91",
+"lat": 48.6979,
+"lon": 2.1841,
+"type": "Souterrain",
+"h": null,
+"cap": 472,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "La Varenne",
+"commune": "Saint-Maur-des-Fossés",
+"dep": "94",
+"lat": 48.7957,
+"lon": 2.5147,
+"type": "À étages",
+"h": 180,
+"cap": 346,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Turbigo - Saint-Denis",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8648,
+"lon": 2.3502,
+"type": "Souterrain",
+"h": 195,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Saint-Ouen-sur-Seine",
+"commune": "Saint-Ouen-sur-Seine",
+"dep": "93",
+"lat": 48.912,
+"lon": 2.3359,
+"type": "Souterrain",
+"h": null,
+"cap": 770,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Marché",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.8818,
+"lon": 2.2381,
+"type": "Souterrain",
+"h": null,
+"cap": 132,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Vinci",
+"commune": "Le Pecq",
+"dep": "78",
+"lat": 48.8978,
+"lon": 2.0881,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Forum des Halles",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8632,
+"lon": 2.3478,
+"type": "Souterrain",
+"h": null,
+"cap": 950,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Cyrano",
+"commune": "Sannois",
+"dep": "95",
+"lat": 48.9716,
+"lon": 2.2564,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Super U",
+"commune": "Fontenay-sous-Bois",
+"dep": "94",
+"lat": 48.8605,
+"lon": 2.4655,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Alhambra",
+"commune": "Paris 3e",
+"dep": "75",
+"lat": 48.8672,
+"lon": 2.3668,
+"type": "Souterrain",
+"h": 180,
+"cap": 235,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Tour Montparnasse",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8429,
+"lon": 2.3236,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Leclerc",
+"commune": "Croissy-sur-Seine",
+"dep": "78",
+"lat": 48.8777,
+"lon": 2.1454,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Fontaine du Roy",
+"commune": "Ville-d'Avray",
+"dep": "92",
+"lat": 48.8276,
+"lon": 2.1888,
+"type": "Couvert",
+"h": 190,
+"cap": 69,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking du Centre",
+"commune": "Villiers-sur-Marne",
+"dep": "94",
+"lat": 48.8257,
+"lon": 2.5415,
+"type": "Souterrain",
+"h": 200,
+"cap": 149,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Le Kremlin-Bicêtre",
+"commune": "Le Kremlin-Bicêtre",
+"dep": "94",
+"lat": 48.811,
+"lon": 2.3532,
+"type": "Souterrain",
+"h": null,
+"cap": 800,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking J.P. Timbaud",
+"commune": "Courbevoie",
+"dep": "92",
+"lat": 48.8989,
+"lon": 2.253,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Cœur de Ville",
+"commune": "Vincennes",
+"dep": "94",
+"lat": 48.8486,
+"lon": 2.4398,
+"type": "Souterrain",
+"h": 230,
+"cap": 275,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Soufflot",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8471,
+"lon": 2.3424,
+"type": "Souterrain",
+"h": 190,
+"cap": 669,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Général Leclerc",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.892,
+"lon": 2.2848,
+"type": "Souterrain",
+"h": null,
+"cap": 250,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Marché",
+"commune": "Sèvres",
+"dep": "92",
+"lat": 48.8236,
+"lon": 2.2096,
+"type": "Couvert",
+"h": 190,
+"cap": 369,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking des Cent Gardes",
+"commune": "Sèvres",
+"dep": "92",
+"lat": 48.826,
+"lon": 2.2186,
+"type": "Couvert",
+"h": 190,
+"cap": 118,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Wagram Courcelles",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8819,
+"lon": 2.3013,
+"type": "Souterrain",
+"h": 190,
+"cap": 563,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking de l'Atrium",
+"commune": "Chaville",
+"dep": "92",
+"lat": 48.8126,
+"lon": 2.1921,
+"type": "Couvert",
+"h": 190,
+"cap": 131,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Hénouille",
+"commune": "Cachan",
+"dep": "94",
+"lat": 48.795,
+"lon": 2.3369,
+"type": "À étages",
+"h": 190,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte de Champerret",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8863,
+"lon": 2.2879,
+"type": "Souterrain",
+"h": 190,
+"cap": 1467,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Marigny Chateau",
+"commune": "Vincennes",
+"dep": "94",
+"lat": 48.8454,
+"lon": 2.4395,
+"type": "Souterrain",
+"h": 190,
+"cap": 598,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Georges-Pompidou",
+"commune": "Vincennes",
+"dep": "94",
+"lat": 48.8485,
+"lon": 2.435,
+"type": "Souterrain",
+"h": null,
+"cap": 180,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Les Terrasses",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8963,
+"lon": 2.2232,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Ville de Thiais",
+"commune": "Thiais",
+"dep": "94",
+"lat": 48.7647,
+"lon": 2.3905,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc Libération",
+"commune": "Enghien-les-Bains",
+"dep": "95",
+"lat": 48.9723,
+"lon": 2.3056,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Mairie",
+"commune": "Choisy-le-Roi",
+"dep": "94",
+"lat": 48.764,
+"lon": 2.41,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Chatou Gare",
+"commune": "Chatou",
+"dep": "78",
+"lat": 48.886,
+"lon": 2.1549,
+"type": "Couvert",
+"h": 190,
+"cap": 405,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking couvert – Bonneuil-sur-Marne",
+"commune": "Bonneuil-sur-Marne",
+"dep": "94",
+"lat": 48.7651,
+"lon": 2.491,
+"type": "À étages",
+"h": null,
+"cap": 180,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centre Commercial Naturale",
+"commune": "Garches",
+"dep": "92",
+"lat": 48.8474,
+"lon": 2.1966,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Bercy Relais Mercure",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8382,
+"lon": 2.3815,
+"type": "Souterrain",
+"h": 190,
+"cap": 157,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking du Marché",
+"commune": "Verrières-le-Buisson",
+"dep": "91",
+"lat": 48.7462,
+"lon": 2.2672,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo Haussmann C&A",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8732,
+"lon": 2.3291,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking des Chenevreux",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8858,
+"lon": 2.2092,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Marat",
+"commune": "Ivry-sur-Seine",
+"dep": "94",
+"lat": 48.8106,
+"lon": 2.3851,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Kinetik",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8262,
+"lon": 2.2386,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Zenpark Alexandre Dumas",
+"commune": "Paris 20e",
+"dep": "75",
+"lat": 48.855,
+"lon": 2.4013,
+"type": "Souterrain",
+"h": null,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Didot",
+"commune": "Paris 14e",
+"dep": "75",
+"lat": 48.834,
+"lon": 2.3216,
+"type": "Souterrain",
+"h": 190,
+"cap": 287,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Zenpark Grands Boulevards",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8704,
+"lon": 2.3464,
+"type": "Souterrain",
+"h": null,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Zenpark Daumesnil",
+"commune": "Saint-Mandé",
+"dep": "94",
+"lat": 48.8383,
+"lon": 2.3968,
+"type": "Souterrain",
+"h": null,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Harlay (Pont Neuf)",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8557,
+"lon": 2.3428,
+"type": "Souterrain",
+"h": 190,
+"cap": 773,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Point du Jour",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.8338,
+"lon": 2.2575,
+"type": "Couvert",
+"h": 190,
+"cap": 525,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Bibliotheque F. Mitterrand",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8323,
+"lon": 2.3773,
+"type": "Souterrain",
+"h": 190,
+"cap": 1018,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Zenpark Aéroport Roissy CDG",
+"commune": "Roissy-en-France",
+"dep": "95",
+"lat": 48.998,
+"lon": 2.5164,
+"type": "Souterrain",
+"h": null,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Rond Point des Champs Elysees",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8693,
+"lon": 2.311,
+"type": "Souterrain",
+"h": 190,
+"cap": 579,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Marché Gaillardon",
+"commune": "Melun",
+"dep": "77",
+"lat": 48.5389,
+"lon": 2.6649,
+"type": "À étages",
+"h": null,
+"cap": 380,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Central Park I Évry",
+"commune": "Évry-Courcouronnes",
+"dep": "91",
+"lat": 48.6299,
+"lon": 2.4312,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Effia",
+"commune": "Sceaux",
+"dep": "92",
+"lat": 48.7794,
+"lon": 2.2819,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Meaux - Cité Administrative",
+"commune": "Meaux",
+"dep": "77",
+"lat": 48.9562,
+"lon": 2.8869,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Temple",
+"commune": "Paris 3e",
+"dep": "75",
+"lat": 48.8635,
+"lon": 2.3585,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Odeon",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.851,
+"lon": 2.3411,
+"type": "Souterrain",
+"h": 190,
+"cap": 303,
+"src": [
+"OpenStreetMap",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Mairie du 17 Eme",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8847,
+"lon": 2.3215,
+"type": "Souterrain",
+"h": 185,
+"cap": 387,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Hôpital Sainte Anne",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.8734,
+"lon": 2.37,
+"type": "Couvert",
+"h": 175,
+"cap": 430,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking du Théâtre",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.8802,
+"lon": 2.2398,
+"type": "Souterrain",
+"h": null,
+"cap": 117,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Valmy-Liberté",
+"commune": "Charenton-le-Pont",
+"dep": "94",
+"lat": 48.826,
+"lon": 2.4065,
+"type": "Souterrain",
+"h": null,
+"cap": 360,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Recollets",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.8742,
+"lon": 2.3591,
+"type": "Souterrain",
+"h": null,
+"cap": 98,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Firmin Gemier",
+"commune": "Paris 18e",
+"dep": "75",
+"lat": 48.8948,
+"lon": 2.3301,
+"type": "Souterrain",
+"h": 195,
+"cap": 129,
+"src": [
+"OpenStreetMap",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking couvert – Guernes",
+"commune": "Guernes",
+"dep": "78",
+"lat": 48.9999,
+"lon": 1.6382,
+"type": "Souterrain",
+"h": null,
+"cap": 70,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Maine Montparnasse",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8404,
+"lon": 2.3211,
+"type": "Souterrain",
+"h": 210,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du port",
+"commune": "Nogent-sur-Marne",
+"dep": "94",
+"lat": 48.8334,
+"lon": 2.4905,
+"type": "Souterrain",
+"h": null,
+"cap": 150,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Belvédère",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.8773,
+"lon": 2.2287,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Indigo Gambetta",
+"commune": "Melun",
+"dep": "77",
+"lat": 48.5378,
+"lon": 2.661,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Bastille Saint Antoine",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.8524,
+"lon": 2.3724,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Centre-ville - Cathédrale",
+"commune": "Meaux",
+"dep": "77",
+"lat": 48.9581,
+"lon": 2.881,
+"type": "À étages",
+"h": null,
+"cap": 294,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Jouffroy",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8857,
+"lon": 2.3084,
+"type": "Souterrain",
+"h": null,
+"cap": 209,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking M.E.A.",
+"commune": "Paris 20e",
+"dep": "75",
+"lat": 48.8716,
+"lon": 2.4017,
+"type": "Souterrain",
+"h": 190,
+"cap": 350,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Edouard VII - Haussmann",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8715,
+"lon": 2.3283,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Lamartine",
+"commune": "Sartrouville",
+"dep": "78",
+"lat": 48.9382,
+"lon": 2.1577,
+"type": "Souterrain",
+"h": 190,
+"cap": 430,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc de la gare",
+"commune": "Le Perreux-sur-Marne",
+"dep": "94",
+"lat": 48.8389,
+"lon": 2.4937,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Dumotel",
+"commune": "Cachan",
+"dep": "94",
+"lat": 48.7927,
+"lon": 2.3351,
+"type": "Souterrain",
+"h": null,
+"cap": 185,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Marceau",
+"commune": "La Garenne-Colombes",
+"dep": "92",
+"lat": 48.9011,
+"lon": 2.244,
+"type": "Souterrain",
+"h": null,
+"cap": 148,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Hôpital Saint-Joseph",
+"commune": "Paris 14e",
+"dep": "75",
+"lat": 48.8302,
+"lon": 2.3112,
+"type": "À étages",
+"h": 190,
+"cap": 308,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de l’Opéra",
+"commune": "Massy",
+"dep": "91",
+"lat": 48.7328,
+"lon": 2.2895,
+"type": "Souterrain",
+"h": null,
+"cap": 360,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking souterrain",
+"commune": "Bures-sur-Yvette",
+"dep": "91",
+"lat": 48.6915,
+"lon": 2.1721,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking des Bas Longchamps",
+"commune": "Bagneux",
+"dep": "92",
+"lat": 48.7898,
+"lon": 2.3125,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Corentin Celton",
+"commune": "Vanves",
+"dep": "92",
+"lat": 48.8266,
+"lon": 2.2774,
+"type": "Couvert",
+"h": 190,
+"cap": 187,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Centre-Ville",
+"commune": "Chaville",
+"dep": "92",
+"lat": 48.8092,
+"lon": 2.1888,
+"type": "Couvert",
+"h": 190,
+"cap": 82,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Interparking",
+"commune": "Fontainebleau",
+"dep": "77",
+"lat": 48.4061,
+"lon": 2.7016,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Indigo Anne Frank",
+"commune": "Bondy",
+"dep": "93",
+"lat": 48.9037,
+"lon": 2.4799,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Massy Palais des Congrès",
+"commune": "Massy",
+"dep": "91",
+"lat": 48.7244,
+"lon": 2.2625,
+"type": "Souterrain",
+"h": null,
+"cap": 500,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Opéra - Galeries Lafayette",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8713,
+"lon": 2.3383,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Centre-Ville",
+"commune": "Malakoff",
+"dep": "92",
+"lat": 48.822,
+"lon": 2.3012,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Jean Bouin",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8443,
+"lon": 2.2521,
+"type": "Souterrain",
+"h": 190,
+"cap": 483,
+"src": [
+"OpenStreetMap",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Indigo Rennes-Montparnasse",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8454,
+"lon": 2.3279,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de l'Hôtel de Ville",
+"commune": "Élancourt",
+"dep": "78",
+"lat": 48.768,
+"lon": 1.9484,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Étoile Wagram",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8762,
+"lon": 2.2971,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "8 mai 1945",
+"commune": "Saint-Denis",
+"dep": "93",
+"lat": 48.9397,
+"lon": 2.3559,
+"type": "Souterrain",
+"h": null,
+"cap": 300,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Godefroy",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.8809,
+"lon": 2.2437,
+"type": "Souterrain",
+"h": null,
+"cap": 390,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc Relais",
+"commune": "Limeil-Brévannes",
+"dep": "94",
+"lat": 48.7523,
+"lon": 2.5053,
+"type": "À étages",
+"h": 190,
+"cap": 501,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Docteur Pierre",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8978,
+"lon": 2.1991,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Les Provinces Françaises",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.9018,
+"lon": 2.2169,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking La Croix",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.887,
+"lon": 2.1949,
+"type": "Souterrain",
+"h": null,
+"cap": 138,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Hôtel de Ville",
+"commune": "Nanterre",
+"dep": "92",
+"lat": 48.8922,
+"lon": 2.206,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Paris Porte de Versailles",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.834,
+"lon": 2.2875,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Place Louis Bayeurte",
+"commune": "Fontenay-sous-Bois",
+"dep": "94",
+"lat": 48.8495,
+"lon": 2.4749,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo Parking les Coches",
+"commune": "Le Pecq",
+"dep": "78",
+"lat": 48.8962,
+"lon": 2.0937,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Boieldieu",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.8891,
+"lon": 2.2411,
+"type": "À étages",
+"h": 190,
+"cap": 2526,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Saint-Exupéry",
+"commune": "Vélizy-Villacoublay",
+"dep": "78",
+"lat": 48.7829,
+"lon": 2.178,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte d'Auteuil",
+"commune": "Paris 16e",
+"dep": "75",
+"lat": 48.8466,
+"lon": 2.2562,
+"type": "Souterrain",
+"h": 185,
+"cap": 1128,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Vendome",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8678,
+"lon": 2.33,
+"type": "Souterrain",
+"h": 190,
+"cap": 1113,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking 1 – Éragny-sur-Oise",
+"commune": "Éragny-sur-Oise",
+"dep": "95",
+"lat": 49.0197,
+"lon": 2.1066,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du centre",
+"commune": "Montgeron",
+"dep": "91",
+"lat": 48.7048,
+"lon": 2.4587,
+"type": "Souterrain",
+"h": null,
+"cap": 99,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la médiathèque",
+"commune": "Montgeron",
+"dep": "91",
+"lat": 48.7073,
+"lon": 2.4535,
+"type": "Souterrain",
+"h": null,
+"cap": 250,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Cite de la Mode Austerlitz",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8394,
+"lon": 2.3711,
+"type": "Souterrain",
+"h": 190,
+"cap": 345,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Paris gare Saint-Lazare EFFIA",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8774,
+"lon": 2.3279,
+"type": "Souterrain",
+"h": 185,
+"cap": 300,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Marché Liberté",
+"commune": "La Garenne-Colombes",
+"dep": "92",
+"lat": 48.91,
+"lon": 2.2466,
+"type": "Souterrain",
+"h": null,
+"cap": 340,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte d'Italie",
+"commune": "Le Kremlin-Bicêtre",
+"dep": "94",
+"lat": 48.8168,
+"lon": 2.3597,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Bourg-la-Reine",
+"commune": "Bourg-la-Reine",
+"dep": "92",
+"lat": 48.7814,
+"lon": 2.3138,
+"type": "Souterrain",
+"h": null,
+"cap": 500,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking public Danton",
+"commune": "Le Pré-Saint-Gervais",
+"dep": "93",
+"lat": 48.8843,
+"lon": 2.404,
+"type": "Souterrain",
+"h": null,
+"cap": 90,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Fremicourt",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.8473,
+"lon": 2.2974,
+"type": "Souterrain",
+"h": 190,
+"cap": 206,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parc de stationnement régional",
+"commune": "Houilles",
+"dep": "78",
+"lat": 48.9191,
+"lon": 2.1869,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Le Plessis-Trévise",
+"commune": "Le Plessis-Trévise",
+"dep": "94",
+"lat": 48.809,
+"lon": 2.5737,
+"type": "Souterrain",
+"h": null,
+"cap": 250,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Charlety Thomire",
+"commune": "Gentilly",
+"dep": "94",
+"lat": 48.8198,
+"lon": 2.3481,
+"type": "Souterrain",
+"h": 190,
+"cap": 907,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Alsace",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8921,
+"lon": 2.2972,
+"type": "Souterrain",
+"h": null,
+"cap": 510,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Gagarine",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8935,
+"lon": 2.2972,
+"type": "Souterrain",
+"h": null,
+"cap": 188,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Trébois",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8895,
+"lon": 2.2909,
+"type": "Souterrain",
+"h": null,
+"cap": 116,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Louise Michel",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8872,
+"lon": 2.2845,
+"type": "Souterrain",
+"h": null,
+"cap": 337,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Voltaire",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8912,
+"lon": 2.2822,
+"type": "Souterrain",
+"h": null,
+"cap": 238,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Wilson-Barbusse",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8916,
+"lon": 2.2907,
+"type": "Souterrain",
+"h": null,
+"cap": 250,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "André Citroën",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8971,
+"lon": 2.2761,
+"type": "Souterrain",
+"h": null,
+"cap": 447,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Jules Guesde",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8975,
+"lon": 2.2891,
+"type": "Souterrain",
+"h": null,
+"cap": 179,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Cardinet",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8887,
+"lon": 2.3152,
+"type": "Souterrain",
+"h": 190,
+"cap": 199,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Vélizy-Villacoublay",
+"commune": "Vélizy-Villacoublay",
+"dep": "78",
+"lat": 48.7811,
+"lon": 2.2009,
+"type": "Souterrain",
+"h": null,
+"cap": 75,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Mairie de Clamart",
+"commune": "Fontenay-aux-Roses",
+"dep": "92",
+"lat": 48.7926,
+"lon": 2.2722,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centre-ville – Viroflay",
+"commune": "Viroflay",
+"dep": "78",
+"lat": 48.8046,
+"lon": 2.174,
+"type": "Souterrain",
+"h": null,
+"cap": 80,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Bibliothèque",
+"commune": "Viroflay",
+"dep": "78",
+"lat": 48.8045,
+"lon": 2.1765,
+"type": "Souterrain",
+"h": null,
+"cap": 118,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Place Centrale",
+"commune": "Meudon",
+"dep": "92",
+"lat": 48.7874,
+"lon": 2.2287,
+"type": "Couvert",
+"h": 190,
+"cap": 106,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Riquet",
+"commune": "Paris 19e",
+"dep": "75",
+"lat": 48.8879,
+"lon": 2.376,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Théâtre",
+"commune": "Saint-Maur-des-Fossés",
+"dep": "94",
+"lat": 48.7996,
+"lon": 2.4919,
+"type": "Souterrain",
+"h": null,
+"cap": 130,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "La Gare",
+"commune": "Levallois-Perret",
+"dep": "92",
+"lat": 48.8963,
+"lon": 2.2986,
+"type": "Souterrain",
+"h": null,
+"cap": 341,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking public de la Pointe de Trivaux",
+"commune": "Vélizy-Villacoublay",
+"dep": "78",
+"lat": 48.7831,
+"lon": 2.2259,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Mowat",
+"commune": "Vincennes",
+"dep": "94",
+"lat": 48.8488,
+"lon": 2.4466,
+"type": "Souterrain",
+"h": null,
+"cap": 360,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Paris 13",
+"commune": "Paris 5e",
+"dep": "75",
+"lat": 48.8351,
+"lon": 2.3555,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Saint-Jean-Baptiste",
+"commune": "Neuilly-sur-Seine",
+"dep": "92",
+"lat": 48.8839,
+"lon": 2.2645,
+"type": "À étages",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Université",
+"commune": "Neuville-sur-Oise",
+"dep": "95",
+"lat": 49.0171,
+"lon": 2.075,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Mairie du 19Eme",
+"commune": "Paris 19e",
+"dep": "75",
+"lat": 48.8834,
+"lon": 2.3817,
+"type": "Souterrain",
+"h": 190,
+"cap": 250,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Indigo – Serris",
+"commune": "Serris",
+"dep": "77",
+"lat": 48.8562,
+"lon": 2.7735,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Ledru Rollin",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.854,
+"lon": 2.3771,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Enghien-les-Bains",
+"commune": "Enghien-les-Bains",
+"dep": "95",
+"lat": 48.9737,
+"lon": 2.3116,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Hôtel de Ville",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.8248,
+"lon": 2.2741,
+"type": "Couvert",
+"h": 190,
+"cap": 270,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Poliveau",
+"commune": "Paris 5e",
+"dep": "75",
+"lat": 48.8398,
+"lon": 2.3576,
+"type": "Souterrain",
+"h": 190,
+"cap": 57,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Chevrillon",
+"commune": "Saint-Cloud",
+"dep": "92",
+"lat": 48.8464,
+"lon": 2.2197,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking l'Avant Seine",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8199,
+"lon": 2.2386,
+"type": "Couvert",
+"h": 190,
+"cap": 60,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Arsenal",
+"commune": "Suresnes",
+"dep": "92",
+"lat": 48.8732,
+"lon": 2.1995,
+"type": "Souterrain",
+"h": null,
+"cap": 300,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking A - Parly 2",
+"commune": "Le Chesnay-Rocquencourt",
+"dep": "78",
+"lat": 48.8275,
+"lon": 2.1145,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Hallette",
+"commune": "Cergy",
+"dep": "95",
+"lat": 49.0478,
+"lon": 2.033,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Jardin des Facultés",
+"commune": "Saint-Maur-des-Fossés",
+"dep": "94",
+"lat": 48.7998,
+"lon": 2.5152,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Rosny-sous-Bois",
+"commune": "Rosny-sous-Bois",
+"dep": "93",
+"lat": 48.8717,
+"lon": 2.4831,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "André Malraux",
+"commune": "Rueil-Malmaison",
+"dep": "92",
+"lat": 48.8797,
+"lon": 2.1849,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Patriarches",
+"commune": "Paris 5e",
+"dep": "75",
+"lat": 48.8403,
+"lon": 2.3509,
+"type": "Souterrain",
+"h": 190,
+"cap": 334,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking P6 (Paris Expo)",
+"commune": "Vanves",
+"dep": "92",
+"lat": 48.828,
+"lon": 2.2917,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking relais",
+"commune": "Yerres",
+"dep": "91",
+"lat": 48.7066,
+"lon": 2.4819,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Parc des Princes - Porte de Saint-Cloud",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8387,
+"lon": 2.2576,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Dôme",
+"commune": "Champigny-sur-Marne",
+"dep": "94",
+"lat": 48.8118,
+"lon": 2.5088,
+"type": "Souterrain",
+"h": 190,
+"cap": 168,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Montigny-le-Bretonneux",
+"commune": "Montigny-le-Bretonneux",
+"dep": "78",
+"lat": 48.7893,
+"lon": 2.0451,
+"type": "Souterrain",
+"h": null,
+"cap": 200,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Joly",
+"commune": "Créteil",
+"dep": "94",
+"lat": 48.7909,
+"lon": 2.4641,
+"type": "Souterrain",
+"h": 200,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Saint-Denis",
+"commune": "Colombes",
+"dep": "92",
+"lat": 48.9243,
+"lon": 2.249,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Théâtre - Europe",
+"commune": "Sèvres",
+"dep": "92",
+"lat": 48.8235,
+"lon": 2.2124,
+"type": "Couvert",
+"h": 190,
+"cap": 369,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Indigo – Le Raincy",
+"commune": "Le Raincy",
+"dep": "93",
+"lat": 48.8919,
+"lon": 2.5127,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Rambouillet Hôtel de Ville",
+"commune": "Rambouillet",
+"dep": "78",
+"lat": 48.6457,
+"lon": 1.8206,
+"type": "Souterrain",
+"h": 200,
+"cap": 136,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Rambouillet Séquoia",
+"commune": "Rambouillet",
+"dep": "78",
+"lat": 48.6435,
+"lon": 1.8309,
+"type": "Souterrain",
+"h": 190,
+"cap": 385,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Rambouillet Vignes",
+"commune": "Rambouillet",
+"dep": "78",
+"lat": 48.6439,
+"lon": 1.8264,
+"type": "Souterrain",
+"h": 200,
+"cap": 148,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Village",
+"commune": "Colombes",
+"dep": "92",
+"lat": 48.9231,
+"lon": 2.2559,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Grand Frais",
+"commune": "Champigny-sur-Marne",
+"dep": "94",
+"lat": 48.8143,
+"lon": 2.5089,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Gare",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.813,
+"lon": 2.2734,
+"type": "À étages",
+"h": 200,
+"cap": 209,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Avon Fontainebleau",
+"commune": "Avon",
+"dep": "77",
+"lat": 48.4163,
+"lon": 2.727,
+"type": "À étages",
+"h": 190,
+"cap": 550,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Orly P4b",
+"commune": "Paray-Vieille-Poste",
+"dep": "91",
+"lat": 48.73,
+"lon": 2.3689,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Paris Redele",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8853,
+"lon": 2.3288,
+"type": "À étages",
+"h": null,
+"cap": 500,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc relais de Torcy",
+"commune": "Torcy",
+"dep": "77",
+"lat": 48.839,
+"lon": 2.6563,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Gare de Massy-TGV",
+"commune": "Massy",
+"dep": "91",
+"lat": 48.7266,
+"lon": 2.2624,
+"type": "À étages",
+"h": null,
+"cap": 720,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Forum du Pont de Sèvres",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8301,
+"lon": 2.2353,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Pont de Sèvres",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8309,
+"lon": 2.2291,
+"type": "Couvert",
+"h": 190,
+"cap": 600,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Charles de Gaulle",
+"commune": "Neuilly-sur-Seine",
+"dep": "92",
+"lat": 48.883,
+"lon": 2.2664,
+"type": "Souterrain",
+"h": null,
+"cap": 442,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Place Henri Dunant",
+"commune": "Mantes-la-Ville",
+"dep": "78",
+"lat": 48.9883,
+"lon": 1.7116,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Gare de Mantes-la-Jolie",
+"commune": "Mantes-la-Jolie",
+"dep": "78",
+"lat": 48.9907,
+"lon": 1.7027,
+"type": "À étages",
+"h": null,
+"cap": 706,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking hôtel de ville",
+"commune": "Mantes-la-Ville",
+"dep": "78",
+"lat": 48.9902,
+"lon": 1.7146,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Effia – Ermont",
+"commune": "Ermont",
+"dep": "95",
+"lat": 48.9808,
+"lon": 2.2685,
+"type": "À étages",
+"h": null,
+"cap": 500,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Le Pré Clos",
+"commune": "Guyancourt",
+"dep": "78",
+"lat": 48.763,
+"lon": 2.0851,
+"type": "À étages",
+"h": null,
+"cap": 799,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo Disney Village",
+"commune": "Chessy",
+"dep": "77",
+"lat": 48.867,
+"lon": 2.7821,
+"type": "À étages",
+"h": null,
+"cap": 1051,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Orly P5",
+"commune": "Paray-Vieille-Poste",
+"dep": "91",
+"lat": 48.7314,
+"lon": 2.3631,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking République",
+"commune": "Saint-Denis",
+"dep": "93",
+"lat": 48.9373,
+"lon": 2.3531,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Piscine",
+"commune": "Le Chesnay-Rocquencourt",
+"dep": "78",
+"lat": 48.8252,
+"lon": 2.1249,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Pont de l'Europe",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8813,
+"lon": 2.3222,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Trinité",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8785,
+"lon": 2.3331,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Montesquieu",
+"commune": "Argenteuil",
+"dep": "95",
+"lat": 48.9489,
+"lon": 2.232,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Schœlcher",
+"commune": "Massy",
+"dep": "91",
+"lat": 48.7311,
+"lon": 2.2723,
+"type": "À étages",
+"h": null,
+"cap": 140,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc Desprez",
+"commune": "Clamart",
+"dep": "92",
+"lat": 48.8023,
+"lon": 2.2635,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Chaville-Vélizy",
+"commune": "Viroflay",
+"dep": "78",
+"lat": 48.7996,
+"lon": 2.1824,
+"type": "À étages",
+"h": 185,
+"cap": 235,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Brèche",
+"commune": "Créteil",
+"dep": "94",
+"lat": 48.7841,
+"lon": 2.4537,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Indigo",
+"commune": "Bondy",
+"dep": "93",
+"lat": 48.8947,
+"lon": 2.477,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc du Lac",
+"commune": "Triel-sur-Seine",
+"dep": "78",
+"lat": 48.9803,
+"lon": 1.9857,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc de la Gare",
+"commune": "Villiers-sur-Marne",
+"dep": "94",
+"lat": 48.8224,
+"lon": 2.5433,
+"type": "Souterrain",
+"h": null,
+"cap": 520,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "PIR Gare",
+"commune": "Carrières-sous-Poissy",
+"dep": "78",
+"lat": 48.9346,
+"lon": 2.0408,
+"type": "À étages",
+"h": null,
+"cap": 904,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking P5",
+"commune": "Évry-Courcouronnes",
+"dep": "91",
+"lat": 48.6271,
+"lon": 2.4264,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Gare",
+"commune": "Villennes-sur-Seine",
+"dep": "78",
+"lat": 48.9375,
+"lon": 1.9998,
+"type": "À étages",
+"h": null,
+"cap": 233,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Pontoise Canrobert",
+"commune": "Pontoise",
+"dep": "95",
+"lat": 49.0464,
+"lon": 2.0932,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Gare de Brétigny-sur-Orge",
+"commune": "Brétigny-sur-Orge",
+"dep": "91",
+"lat": 48.6078,
+"lon": 2.3031,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Meaux",
+"commune": "Meaux",
+"dep": "77",
+"lat": 48.9571,
+"lon": 2.8749,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Vinci – Melun",
+"commune": "Melun",
+"dep": "77",
+"lat": 48.5264,
+"lon": 2.6557,
+"type": "À étages",
+"h": null,
+"cap": 664,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Relais Gare",
+"commune": "Montigny-le-Bretonneux",
+"dep": "78",
+"lat": 48.7872,
+"lon": 2.0429,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Q-Park Bièvre",
+"commune": "Montigny-le-Bretonneux",
+"dep": "78",
+"lat": 48.7845,
+"lon": 2.0405,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Sud Canal",
+"commune": "Montigny-le-Bretonneux",
+"dep": "78",
+"lat": 48.7813,
+"lon": 2.0429,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Aqueduc",
+"commune": "Montigny-le-Bretonneux",
+"dep": "78",
+"lat": 48.7852,
+"lon": 2.0426,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc Relais",
+"commune": "La Ferté-sous-Jouarre",
+"dep": "77",
+"lat": 48.95,
+"lon": 3.1222,
+"type": "À étages",
+"h": null,
+"cap": 600,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc relais Vaires-Torcy",
+"commune": "Vaires-sur-Marne",
+"dep": "77",
+"lat": 48.8758,
+"lon": 2.6402,
+"type": "À étages",
+"h": null,
+"cap": 250,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Hôtel d'Agglomération",
+"commune": "Évry-Courcouronnes",
+"dep": "91",
+"lat": 48.6221,
+"lon": 2.4244,
+"type": "À étages",
+"h": null,
+"cap": 645,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Visiteurs Avancée",
+"commune": "Guyancourt",
+"dep": "78",
+"lat": 48.7641,
+"lon": 2.0808,
+"type": "À étages",
+"h": null,
+"cap": 348,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Saint-Cloud",
+"commune": "Versailles",
+"dep": "78",
+"lat": 48.8051,
+"lon": 2.1326,
+"type": "Souterrain",
+"h": 190,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Ikea",
+"commune": "Villabé",
+"dep": "91",
+"lat": 48.595,
+"lon": 2.4402,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Rive Droite",
+"commune": "Versailles",
+"dep": "78",
+"lat": 48.8088,
+"lon": 2.1347,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc Relais Gare de Nangis",
+"commune": "Nangis",
+"dep": "77",
+"lat": 48.562,
+"lon": 3.0113,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "PSR Mantes-la-Ville",
+"commune": "Mantes-la-Jolie",
+"dep": "78",
+"lat": 48.9888,
+"lon": 1.7026,
+"type": "À étages",
+"h": null,
+"cap": 706,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Relais Vilmorin",
+"commune": "Massy",
+"dep": "91",
+"lat": 48.7254,
+"lon": 2.2566,
+"type": "À étages",
+"h": null,
+"cap": 425,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Effia – Bonneuil-sur-Marne",
+"commune": "Bonneuil-sur-Marne",
+"dep": "94",
+"lat": 48.7711,
+"lon": 2.5067,
+"type": "À étages",
+"h": null,
+"cap": 404,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Val D'Europe - Parc Relais",
+"commune": "Serris",
+"dep": "77",
+"lat": 48.8538,
+"lon": 2.7689,
+"type": "Couvert",
+"h": 190,
+"cap": 722,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parc relais Villejuif Louis Aragon",
+"commune": "Villejuif",
+"dep": "94",
+"lat": 48.7876,
+"lon": 2.3675,
+"type": "À étages",
+"h": 190,
+"cap": 472,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Gare",
+"commune": "Chelles",
+"dep": "77",
+"lat": 48.8737,
+"lon": 2.5843,
+"type": "À étages",
+"h": null,
+"cap": 530,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Paul Bert",
+"commune": "Nogent-sur-Marne",
+"dep": "94",
+"lat": 48.8381,
+"lon": 2.4829,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking relais Onepark",
+"commune": "Herblay-sur-Seine",
+"dep": "95",
+"lat": 48.9916,
+"lon": 2.1599,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Centre",
+"commune": "Montigny-le-Bretonneux",
+"dep": "78",
+"lat": 48.7839,
+"lon": 2.0434,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la gare",
+"commune": "Chanteloup-les-Vignes",
+"dep": "78",
+"lat": 48.9709,
+"lon": 2.0277,
+"type": "À étages",
+"h": null,
+"cap": 100,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Centre-Ville",
+"commune": "Yerres",
+"dep": "91",
+"lat": 48.7169,
+"lon": 2.49,
+"type": "À étages",
+"h": null,
+"cap": 142,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Saint-Paul",
+"commune": "Massy",
+"dep": "91",
+"lat": 48.7343,
+"lon": 2.2894,
+"type": "À étages",
+"h": null,
+"cap": 220,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking René Pion",
+"commune": "Triel-sur-Seine",
+"dep": "78",
+"lat": 48.9802,
+"lon": 2.0046,
+"type": "À étages",
+"h": null,
+"cap": 112,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc de stationnement des Hauts de Rueil",
+"commune": "Rueil-Malmaison",
+"dep": "92",
+"lat": 48.8618,
+"lon": 2.1947,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Saint-Mammès",
+"commune": "Saint-Mammès",
+"dep": "77",
+"lat": 48.3777,
+"lon": 2.8023,
+"type": "À étages",
+"h": null,
+"cap": 250,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Jeu de Paume",
+"commune": "Arpajon",
+"dep": "91",
+"lat": 48.5885,
+"lon": 2.2467,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Parc Relais Achères",
+"commune": "Achères",
+"dep": "78",
+"lat": 48.9711,
+"lon": 2.0784,
+"type": "À étages",
+"h": null,
+"cap": 600,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Halle",
+"commune": "Saint-Ouen-sur-Seine",
+"dep": "93",
+"lat": 48.9125,
+"lon": 2.3282,
+"type": "À étages",
+"h": null,
+"cap": 734,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking intercommunal de Persan-Beaumont",
+"commune": "Persan",
+"dep": "95",
+"lat": 49.148,
+"lon": 2.2804,
+"type": "À étages",
+"h": null,
+"cap": 487,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Place de la liberté",
+"commune": "Bures-sur-Yvette",
+"dep": "91",
+"lat": 48.6828,
+"lon": 2.1688,
+"type": "Souterrain",
+"h": null,
+"cap": 120,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Qwartz",
+"commune": "L'Île-Saint-Denis",
+"dep": "93",
+"lat": 48.9255,
+"lon": 2.3289,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Vinci Hôpital Mignot",
+"commune": "Le Chesnay-Rocquencourt",
+"dep": "78",
+"lat": 48.8303,
+"lon": 2.1264,
+"type": "À étages",
+"h": null,
+"cap": 745,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Hôpital Henri Mondor",
+"commune": "Maisons-Alfort",
+"dep": "94",
+"lat": 48.7987,
+"lon": 2.4518,
+"type": "Couvert",
+"h": 190,
+"cap": 596,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking de l'Hôpital Simone Veil",
+"commune": "Eaubonne",
+"dep": "95",
+"lat": 49.0001,
+"lon": 2.2701,
+"type": "À étages",
+"h": null,
+"cap": 360,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Intermarché",
+"commune": "Cormeilles-en-Parisis",
+"dep": "95",
+"lat": 48.9576,
+"lon": 2.1975,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Clichy",
+"commune": "Clichy",
+"dep": "92",
+"lat": 48.9027,
+"lon": 2.3045,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Tour d'Asnières",
+"commune": "Clichy",
+"dep": "92",
+"lat": 48.9169,
+"lon": 2.3095,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centre - Grande Arche",
+"commune": "Puteaux",
+"dep": "92",
+"lat": 48.8909,
+"lon": 2.2412,
+"type": "Souterrain",
+"h": null,
+"cap": 751,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Mairie – Asnières-sur-Seine",
+"commune": "Asnières-sur-Seine",
+"dep": "92",
+"lat": 48.9104,
+"lon": 2.2888,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Les Saisons",
+"commune": "Courbevoie",
+"dep": "92",
+"lat": 48.8895,
+"lon": 2.2528,
+"type": "À étages",
+"h": 190,
+"cap": 956,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centrale de mobilité",
+"commune": "L'Île-Saint-Denis",
+"dep": "93",
+"lat": 48.9231,
+"lon": 2.3309,
+"type": "À étages",
+"h": null,
+"cap": 219,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Porte de Paris",
+"commune": "Saint-Denis",
+"dep": "93",
+"lat": 48.9295,
+"lon": 2.3572,
+"type": "Souterrain",
+"h": null,
+"cap": 300,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Rue de Sèvres - Stade Le Gallo",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8376,
+"lon": 2.2279,
+"type": "Couvert",
+"h": 190,
+"cap": 225,
+"src": [
+"OpenStreetMap",
+"Base nationale"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking couvert – Marly-le-Roi",
+"commune": "Marly-le-Roi",
+"dep": "78",
+"lat": 48.8718,
+"lon": 2.0988,
+"type": "Souterrain",
+"h": null,
+"cap": 96,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Saint-Aubin",
+"commune": "Saint-Aubin",
+"dep": "91",
+"lat": 48.7126,
+"lon": 2.1628,
+"type": "À étages",
+"h": null,
+"cap": 317,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Carré Sénart",
+"commune": "Lieusaint",
+"dep": "77",
+"lat": 48.6157,
+"lon": 2.5481,
+"type": "À étages",
+"h": 200,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Le Porrois",
+"commune": "Trappes",
+"dep": "78",
+"lat": 48.7823,
+"lon": 1.9893,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Gare Bercy Seine",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8351,
+"lon": 2.3808,
+"type": "Souterrain",
+"h": null,
+"cap": 284,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Les Miroirs",
+"commune": "Courbevoie",
+"dep": "92",
+"lat": 48.8903,
+"lon": 2.2504,
+"type": "À étages",
+"h": 180,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parc Relais de la Gare",
+"commune": "Cormeilles-en-Parisis",
+"dep": "95",
+"lat": 48.969,
+"lon": 2.1917,
+"type": "À étages",
+"h": 190,
+"cap": 304,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Lidl",
+"commune": "Saint-Cyr-l'École",
+"dep": "78",
+"lat": 48.809,
+"lon": 2.0555,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Sncf",
+"commune": "Étampes",
+"dep": "91",
+"lat": 48.4384,
+"lon": 2.1594,
+"type": "À étages",
+"h": 200,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Lidl",
+"commune": "Saint-Cyr-l'École",
+"dep": "78",
+"lat": 48.7953,
+"lon": 2.0534,
+"type": "À étages",
+"h": null,
+"cap": 77,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking relais de Longueville",
+"commune": "Longueville",
+"dep": "77",
+"lat": 48.5142,
+"lon": 3.2491,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Effia – Esbly",
+"commune": "Esbly",
+"dep": "77",
+"lat": 48.9027,
+"lon": 2.8076,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Relais La Verrière",
+"commune": "La Verrière",
+"dep": "78",
+"lat": 48.7562,
+"lon": 1.9461,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking couvert – Saint-Jean-de-Beauregard",
+"commune": "Saint-Jean-de-Beauregard",
+"dep": "91",
+"lat": 48.6775,
+"lon": 2.1744,
+"type": "Souterrain",
+"h": null,
+"cap": 150,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centrale de mobilités",
+"commune": "L'Île-Saint-Denis",
+"dep": "93",
+"lat": 48.926,
+"lon": 2.3342,
+"type": "À étages",
+"h": null,
+"cap": 380,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Indigo",
+"commune": "Bussy-Saint-Georges",
+"dep": "77",
+"lat": 48.8364,
+"lon": 2.7076,
+"type": "À étages",
+"h": null,
+"cap": 398,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Cœur de Ville",
+"commune": "Le Plessis-Robinson",
+"dep": "92",
+"lat": 48.7813,
+"lon": 2.263,
+"type": "Souterrain",
+"h": null,
+"cap": 212,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Magenta Gare de L Est",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.8757,
+"lon": 2.3553,
+"type": "Souterrain",
+"h": 185,
+"cap": 706,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Pa3",
+"commune": "Chevilly-Larue",
+"dep": "94",
+"lat": 48.7597,
+"lon": 2.3498,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du Centre-Ville",
+"commune": "Antony",
+"dep": "92",
+"lat": 48.7529,
+"lon": 2.3035,
+"type": "Souterrain",
+"h": null,
+"cap": 360,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Mairie de Drancy",
+"commune": "Drancy",
+"dep": "93",
+"lat": 48.9221,
+"lon": 2.4487,
+"type": "Souterrain",
+"h": null,
+"cap": 230,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Indigo – Viroflay",
+"commune": "Viroflay",
+"dep": "78",
+"lat": 48.8041,
+"lon": 2.1571,
+"type": "Souterrain",
+"h": null,
+"cap": 90,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Effia – Émerainville",
+"commune": "Émerainville",
+"dep": "77",
+"lat": 48.8042,
+"lon": 2.6227,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Lidl",
+"commune": "Domont",
+"dep": "95",
+"lat": 49.0316,
+"lon": 2.3351,
+"type": "Souterrain",
+"h": null,
+"cap": 80,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking souterrain du Prisme",
+"commune": "Bobigny",
+"dep": "93",
+"lat": 48.9132,
+"lon": 2.4213,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking du commerce",
+"commune": "Montfermeil",
+"dep": "93",
+"lat": 48.901,
+"lon": 2.5678,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Vallée Sud Mobilités",
+"commune": "Antony",
+"dep": "92",
+"lat": 48.7617,
+"lon": 2.2904,
+"type": "Souterrain",
+"h": null,
+"cap": 280,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking de la Louvière",
+"commune": "Saint-Maur-des-Fossés",
+"dep": "94",
+"lat": 48.8051,
+"lon": 2.4867,
+"type": "Souterrain",
+"h": null,
+"cap": 225,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Baltard",
+"commune": "Nogent-sur-Marne",
+"dep": "94",
+"lat": 48.8341,
+"lon": 2.4728,
+"type": "Souterrain",
+"h": null,
+"cap": 291,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Créteil Soleil",
+"commune": "Créteil",
+"dep": "94",
+"lat": 48.78,
+"lon": 2.4577,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Parking Sabatier - Gare SNCF",
+"commune": "Évry-Courcouronnes",
+"dep": "91",
+"lat": 48.6257,
+"lon": 2.4329,
+"type": "À étages",
+"h": null,
+"cap": 863,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Centre Commercial Les Arcades",
+"commune": "Noisy-le-Grand",
+"dep": "93",
+"lat": 48.8402,
+"lon": 2.5448,
+"type": "À étages",
+"h": null,
+"cap": 1800,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Gouraud",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8575,
+"lon": 2.2991,
+"type": "Souterrain",
+"h": 190,
+"cap": 339,
+"src": [
+"OpenStreetMap",
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Joffre",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8531,
+"lon": 2.3031,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Victor Hugo",
+"commune": "Montrouge",
+"dep": "92",
+"lat": 48.8163,
+"lon": 2.3205,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Genottes intérieur",
+"commune": "Cergy",
+"dep": "95",
+"lat": 49.0491,
+"lon": 2.0362,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"OpenStreetMap"
+],
+"statut": "osm"
+},
+{
+"nom": "Louvre Samaritaine",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8595,
+"lon": 2.3405,
+"type": "Souterrain",
+"h": 190,
+"cap": 569,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Sebastopol",
+"commune": "Paris 3e",
+"dep": "75",
+"lat": 48.861,
+"lon": 2.3495,
+"type": "Souterrain",
+"h": 190,
+"cap": 488,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Saint Martin",
+"commune": "Paris 3e",
+"dep": "75",
+"lat": 48.8659,
+"lon": 2.3536,
+"type": "Souterrain",
+"h": 190,
+"cap": 545,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Lutece",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8554,
+"lon": 2.3461,
+"type": "Souterrain",
+"h": 190,
+"cap": 322,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Saint Sulpice",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8512,
+"lon": 2.3336,
+"type": "Souterrain",
+"h": 190,
+"cap": 559,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Saints Peres",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.856,
+"lon": 2.3324,
+"type": "Souterrain",
+"h": 190,
+"cap": 460,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Bac Montalembert",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8566,
+"lon": 2.327,
+"type": "Souterrain",
+"h": 190,
+"cap": 417,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Joffre",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8542,
+"lon": 2.3052,
+"type": "Souterrain",
+"h": 190,
+"cap": 938,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Suffren",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.852,
+"lon": 2.3019,
+"type": "Souterrain",
+"h": 190,
+"cap": 162,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "George V",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8721,
+"lon": 2.2995,
+"type": "Souterrain",
+"h": 190,
+"cap": 1117,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Francois 1Er",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8674,
+"lon": 2.3056,
+"type": "Souterrain",
+"h": 190,
+"cap": 551,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Champs Elysees",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8707,
+"lon": 2.3054,
+"type": "Souterrain",
+"h": 190,
+"cap": 832,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Alma George V",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8653,
+"lon": 2.3016,
+"type": "Souterrain",
+"h": 190,
+"cap": 502,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Montholon",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8769,
+"lon": 2.346,
+"type": "Souterrain",
+"h": 190,
+"cap": 429,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Euronord Lariboisiere",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.882,
+"lon": 2.3522,
+"type": "Souterrain",
+"h": 190,
+"cap": 498,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Universite Diderot",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8294,
+"lon": 2.3789,
+"type": "Souterrain",
+"h": 190,
+"cap": 499,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Watt",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8265,
+"lon": 2.3787,
+"type": "Souterrain",
+"h": 190,
+"cap": 604,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Montparnasse",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8415,
+"lon": 2.3308,
+"type": "Souterrain",
+"h": 190,
+"cap": 764,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Maine Basch Alesia",
+"commune": "Paris 14e",
+"dep": "75",
+"lat": 48.8303,
+"lon": 2.3257,
+"type": "Souterrain",
+"h": 185,
+"cap": 481,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Porte de Versailles",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.8336,
+"lon": 2.2854,
+"type": "Souterrain",
+"h": 190,
+"cap": 474,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Foch",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8736,
+"lon": 2.292,
+"type": "Souterrain",
+"h": 190,
+"cap": 2175,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Eylau",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8638,
+"lon": 2.2861,
+"type": "Souterrain",
+"h": 190,
+"cap": 174,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Passy",
+"commune": "Paris 16e",
+"dep": "75",
+"lat": 48.8582,
+"lon": 2.2753,
+"type": "Souterrain",
+"h": 190,
+"cap": 351,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Place Victor Hugo",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8694,
+"lon": 2.2845,
+"type": "Souterrain",
+"h": 190,
+"cap": 538,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Victor Hugo Pompe",
+"commune": "Paris 16e",
+"dep": "75",
+"lat": 48.8678,
+"lon": 2.2807,
+"type": "Souterrain",
+"h": 190,
+"cap": 485,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Versailles Reynaud",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8397,
+"lon": 2.2626,
+"type": "Souterrain",
+"h": 190,
+"cap": 263,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Ampere",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8853,
+"lon": 2.2986,
+"type": "Souterrain",
+"h": 190,
+"cap": 204,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Villiers",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8819,
+"lon": 2.3143,
+"type": "Souterrain",
+"h": 190,
+"cap": 402,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Carnot",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.876,
+"lon": 2.2933,
+"type": "Souterrain",
+"h": 190,
+"cap": 413,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Ternes",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.879,
+"lon": 2.2933,
+"type": "Couvert",
+"h": 185,
+"cap": 1120,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Porte de Saint Ouen",
+"commune": "Saint-Ouen-sur-Seine",
+"dep": "93",
+"lat": 48.9001,
+"lon": 2.3294,
+"type": "Couvert",
+"h": 190,
+"cap": 535,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Porte Maillot",
+"commune": "Neuilly-sur-Seine",
+"dep": "92",
+"lat": 48.8787,
+"lon": 2.2823,
+"type": "Souterrain",
+"h": 190,
+"cap": 1445,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Prony",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8816,
+"lon": 2.3058,
+"type": "Souterrain",
+"h": 190,
+"cap": 172,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Jouffroy",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8872,
+"lon": 2.3132,
+"type": "Souterrain",
+"h": 190,
+"cap": 209,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Porte d'Asnieres",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8904,
+"lon": 2.3037,
+"type": "Souterrain",
+"h": 190,
+"cap": 310,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Porte de Clignancourt",
+"commune": "Paris 18e",
+"dep": "75",
+"lat": 48.8996,
+"lon": 2.3445,
+"type": "Souterrain",
+"h": 190,
+"cap": 522,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Parking Les Passages",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8369,
+"lon": 2.238,
+"type": "Couvert",
+"h": 205,
+"cap": 600,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Cours de l'Île Seguin",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8264,
+"lon": 2.2327,
+"type": "Couvert",
+"h": 190,
+"cap": 602,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Rives de Seine",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8247,
+"lon": 2.2368,
+"type": "Couvert",
+"h": 190,
+"cap": 595,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Hôtel de Ville",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8356,
+"lon": 2.2411,
+"type": "Couvert",
+"h": 190,
+"cap": 584,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Parchamp",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8465,
+"lon": 2.2364,
+"type": "Couvert",
+"h": 290,
+"cap": 300,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Camille Desmoulins",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.8307,
+"lon": 2.2651,
+"type": "Couvert",
+"h": 190,
+"cap": 176,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Île Saint Germain",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.8252,
+"lon": 2.2588,
+"type": "Couvert",
+"h": 190,
+"cap": 220,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Val de Seine",
+"commune": "Issy-les-Moulineaux",
+"dep": "92",
+"lat": 48.8295,
+"lon": 2.2627,
+"type": "Couvert",
+"h": 190,
+"cap": 290,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Parking Gallardon",
+"commune": "Sèvres",
+"dep": "92",
+"lat": 48.8217,
+"lon": 2.2061,
+"type": "Couvert",
+"h": 190,
+"cap": 58,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Les Halles St Eustache",
+"commune": "Paris 2e",
+"dep": "75",
+"lat": 48.8607,
+"lon": 2.346,
+"type": "Souterrain",
+"h": 185,
+"cap": 375,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Pyramides",
+"commune": "Paris 1er",
+"dep": "75",
+"lat": 48.8651,
+"lon": 2.3332,
+"type": "Souterrain",
+"h": 190,
+"cap": 659,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Rivoli Sebastopol",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8586,
+"lon": 2.3495,
+"type": "Souterrain",
+"h": 185,
+"cap": 267,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Monge",
+"commune": "Paris 5e",
+"dep": "75",
+"lat": 48.8425,
+"lon": 2.3514,
+"type": "Souterrain",
+"h": 190,
+"cap": 371,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Polytechnique",
+"commune": "Paris 5e",
+"dep": "75",
+"lat": 48.847,
+"lon": 2.351,
+"type": "Souterrain",
+"h": 190,
+"cap": 259,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Gay Lussac",
+"commune": "Paris 5e",
+"dep": "75",
+"lat": 48.8419,
+"lon": 2.3433,
+"type": "Souterrain",
+"h": 195,
+"cap": 105,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Lagrange Maubert",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8505,
+"lon": 2.3486,
+"type": "Souterrain",
+"h": 185,
+"cap": 447,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Maubert College des Bernardins",
+"commune": "Paris 4e",
+"dep": "75",
+"lat": 48.8495,
+"lon": 2.3509,
+"type": "Souterrain",
+"h": 185,
+"cap": 655,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Marche Saint Germain",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8518,
+"lon": 2.3367,
+"type": "Souterrain",
+"h": 190,
+"cap": 111,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Saint Augustin - Bergson",
+"commune": "Paris 8e",
+"dep": "75",
+"lat": 48.8757,
+"lon": 2.3203,
+"type": "Souterrain",
+"h": 190,
+"cap": 910,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Milton",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8791,
+"lon": 2.342,
+"type": "Souterrain",
+"h": 185,
+"cap": 688,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Colonel Fabien",
+"commune": "Paris 10e",
+"dep": "75",
+"lat": 48.8788,
+"lon": 2.3691,
+"type": "Couvert",
+"h": 190,
+"cap": 96,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Rene Boulanger",
+"commune": "Paris 3e",
+"dep": "75",
+"lat": 48.8684,
+"lon": 2.3617,
+"type": "Couvert",
+"h": 180,
+"cap": 191,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Roquette",
+"commune": "Paris 11e",
+"dep": "75",
+"lat": 48.8599,
+"lon": 2.3837,
+"type": "Souterrain",
+"h": 190,
+"cap": 292,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Bercy Seine",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8339,
+"lon": 2.3823,
+"type": "Couvert",
+"h": 190,
+"cap": 310,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Mairie du 14 Eme",
+"commune": "Paris 14e",
+"dep": "75",
+"lat": 48.8331,
+"lon": 2.3274,
+"type": "Souterrain",
+"h": 190,
+"cap": 164,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "General Beuret",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.8403,
+"lon": 2.3023,
+"type": "Souterrain",
+"h": 185,
+"cap": 170,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Mairie du 15 Eme Lecourbe",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.8416,
+"lon": 2.2996,
+"type": "Souterrain",
+"h": 180,
+"cap": 314,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Mozart",
+"commune": "Paris 16e",
+"dep": "75",
+"lat": 48.8537,
+"lon": 2.2687,
+"type": "Souterrain",
+"h": 190,
+"cap": 267,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Gros Boulainvilliers",
+"commune": "Paris 16e",
+"dep": "75",
+"lat": 48.8525,
+"lon": 2.276,
+"type": "Souterrain",
+"h": 190,
+"cap": 404,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Jean Bouin",
+"commune": "Boulogne-Billancourt",
+"dep": "92",
+"lat": 48.8453,
+"lon": 2.2536,
+"type": "Couvert",
+"h": 185,
+"cap": 487,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Sainte Perine",
+"commune": "Paris 16e",
+"dep": "75",
+"lat": 48.8453,
+"lon": 2.267,
+"type": "Couvert",
+"h": 185,
+"cap": 170,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Delessert",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8586,
+"lon": 2.287,
+"type": "Souterrain",
+"h": 195,
+"cap": 255,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Pereire",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8838,
+"lon": 2.2954,
+"type": "Couvert",
+"h": 210,
+"cap": 298,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Champagny",
+"commune": "Paris 7e",
+"dep": "75",
+"lat": 48.8581,
+"lon": 2.3194,
+"type": "Souterrain",
+"h": 190,
+"cap": 112,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Marcadet",
+"commune": "Paris 18e",
+"dep": "75",
+"lat": 48.8913,
+"lon": 2.339,
+"type": "Souterrain",
+"h": null,
+"cap": 145,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Carpeaux",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8903,
+"lon": 2.3297,
+"type": "Souterrain",
+"h": 190,
+"cap": 102,
+"src": [
+"Base nationale",
+"Ville de Paris"
+],
+"statut": "confirme"
+},
+{
+"nom": "Claude Bernard",
+"commune": "Paris 19e",
+"dep": "75",
+"lat": 48.8996,
+"lon": 2.3782,
+"type": "Couvert",
+"h": 190,
+"cap": 494,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Hôpital Robert Debre",
+"commune": "Le Pré-Saint-Gervais",
+"dep": "93",
+"lat": 48.8793,
+"lon": 2.4018,
+"type": "Couvert",
+"h": 190,
+"cap": 180,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Vaires Torcy",
+"commune": "Vaires-sur-Marne",
+"dep": "77",
+"lat": 48.8759,
+"lon": 2.6431,
+"type": "Couvert",
+"h": 190,
+"cap": 241,
+"src": [
+"Base nationale"
+],
+"statut": "officiel"
+},
+{
+"nom": "Andre Honnorat",
+"commune": "Paris 6e",
+"dep": "75",
+"lat": 48.8442,
+"lon": 2.338,
+"type": "Souterrain",
+"h": 190,
+"cap": 329,
+"src": [
+"Ville de Paris"
+],
+"statut": "officiel"
+},
+{
+"nom": "Cardinet",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.8901,
+"lon": 2.3169,
+"type": "Souterrain",
+"h": 195,
+"cap": 588,
+"src": [
+"Ville de Paris"
+],
+"statut": "officiel"
+},
+{
+"nom": "Anvers",
+"commune": "Paris 9e",
+"dep": "75",
+"lat": 48.8827,
+"lon": 2.344,
+"type": "Souterrain",
+"h": 190,
+"cap": 486,
+"src": [
+"Ville de Paris"
+],
+"statut": "officiel"
+},
+{
+"nom": "Pereire",
+"commune": "Paris 17e",
+"dep": "75",
+"lat": 48.881,
+"lon": 2.2902,
+"type": "Souterrain",
+"h": 200,
+"cap": 275,
+"src": [
+"Ville de Paris"
+],
+"statut": "officiel"
+},
+{
+"nom": "Damremont",
+"commune": "Paris 18e",
+"dep": "75",
+"lat": 48.8929,
+"lon": 2.3357,
+"type": "Souterrain",
+"h": 220,
+"cap": 134,
+"src": [
+"Ville de Paris"
+],
+"statut": "officiel"
+},
+{
+"nom": "Italie Deux",
+"commune": "Paris 13e",
+"dep": "75",
+"lat": 48.8306,
+"lon": 2.3555,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Beaugrenelle",
+"commune": "Paris 15e",
+"dep": "75",
+"lat": 48.8486,
+"lon": 2.2823,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Qwartz",
+"commune": "Villeneuve-la-Garenne",
+"dep": "92",
+"lat": 48.9325,
+"lon": 2.333,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Rosny 2",
+"commune": "Rosny-sous-Bois",
+"dep": "93",
+"lat": 48.8805,
+"lon": 2.48,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Domus",
+"commune": "Rosny-sous-Bois",
+"dep": "93",
+"lat": 48.877,
+"lon": 2.4735,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Bel Est",
+"commune": "Bagnolet",
+"dep": "93",
+"lat": 48.869,
+"lon": 2.417,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Le Millénaire",
+"commune": "Aubervilliers",
+"dep": "93",
+"lat": 48.9035,
+"lon": 2.38,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Basilique – centre-ville",
+"commune": "Saint-Denis",
+"dep": "93",
+"lat": 48.9355,
+"lon": 2.359,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "O'Parinor",
+"commune": "Aulnay-sous-Bois",
+"dep": "93",
+"lat": 48.953,
+"lon": 2.494,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Aéroville",
+"commune": "Tremblay-en-France",
+"dep": "93",
+"lat": 49.009,
+"lon": 2.5205,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Belle Épine",
+"commune": "Thiais",
+"dep": "94",
+"lat": 48.757,
+"lon": 2.365,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Bercy 2",
+"commune": "Charenton-le-Pont",
+"dep": "94",
+"lat": 48.8255,
+"lon": 2.3995,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Quais d'Ivry",
+"commune": "Ivry-sur-Seine",
+"dep": "94",
+"lat": 48.8195,
+"lon": 2.395,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "La Vache Noire",
+"commune": "Arcueil",
+"dep": "94",
+"lat": 48.8105,
+"lon": 2.3365,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Les Trois Fontaines",
+"commune": "Cergy",
+"dep": "95",
+"lat": 49.0385,
+"lon": 2.0765,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Côté Seine",
+"commune": "Argenteuil",
+"dep": "95",
+"lat": 48.945,
+"lon": 2.247,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Les Flanades",
+"commune": "Sarcelles",
+"dep": "95",
+"lat": 48.993,
+"lon": 2.38,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Aéroport Roissy-CDG – parkings",
+"commune": "Roissy-en-France",
+"dep": "95",
+"lat": 49.004,
+"lon": 2.571,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Westfield Vélizy 2",
+"commune": "Vélizy-Villacoublay",
+"dep": "78",
+"lat": 48.782,
+"lon": 2.22,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Gare des Chantiers",
+"commune": "Versailles",
+"dep": "78",
+"lat": 48.7955,
+"lon": 2.1355,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Les Terrasses de Poissy",
+"commune": "Poissy",
+"dep": "78",
+"lat": 48.93,
+"lon": 2.043,
+"type": "Souterrain",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Gare Marne-la-Vallée – Chessy",
+"commune": "Chessy",
+"dep": "77",
+"lat": 48.871,
+"lon": 2.783,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+},
+{
+"nom": "Chelles 2",
+"commune": "Chelles",
+"dep": "77",
+"lat": 48.879,
+"lon": 2.592,
+"type": "À étages",
+"h": null,
+"cap": null,
+"src": [
+"Liste Claude"
+],
+"statut": "a_verifier"
+}
+]

@@ -1,0 +1,10 @@
+.legal{min-height:100vh;background:#fff;color:#1E2A3F;font:16px/1.65 var(--font, system-ui, sans-serif)}
+.legal header{padding:18px 20px;border-bottom:1px solid #E6EBF3}
+.legal header img{height:34px;display:block}
+.legal main{max-width:720px;margin:0 auto;padding:28px 20px 64px}
+.legal h1{font-size:26px;line-height:1.25;color:#0B2A5B;margin:0 0 6px}
+.legal h2{font-size:18px;color:#0B2A5B;margin:30px 0 8px}
+.legal .maj{color:#6B7A93;font-size:14px;margin:0 0 8px}
+.legal ul{padding-left:20px;margin:8px 0}
+.legal li{margin:6px 0}
+.legal a{color:#17428F}

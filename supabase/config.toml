@@ -1,0 +1,65 @@
+# Réglages de déploiement des fonctions Edge (supabase functions deploy les lit).
+# Fonctions publiques (appelées sans compte, protégées par leur propre contrôle : origine, limitation de fréquence, jeton de lien).
+# Sans ces lignes, un déploiement remet la vérification de connexion et ces fonctions répondent 401.
+
+[functions.client-portal]
+verify_jwt = false
+
+# Lien d'apporteur d'affaires (/apporteur/<jeton>) : le jeton du lien fait foi.
+[functions.apporteur-lead]
+verify_jwt = false
+
+[functions.send-password-reset]
+verify_jwt = false
+
+[functions.lead-followup]
+verify_jwt = false
+
+# Appelées par pg_cron / Meta avec un secret ou une signature, jamais avec un JWT : sans cette ligne, un déploiement par défaut les passe en 401.
+[functions.retention-cleanup]
+verify_jwt = false
+
+[functions.meta-leads]
+verify_jwt = false
+
+# Appelée toutes les heures par pg_cron avec l'en-tête x-meteo-secret (jamais avec un JWT).
+[functions.meteo-recheck]
+verify_jwt = false
+
+# Appelée par pg_cron avec l'en-tête x-relance-secret, sans jeton de connexion.
+[functions.relance-lien]
+verify_jwt = false
+
+# Déjà déployées sans vérification de connexion en production (contrôle interne propre à chaque fonction).
+[functions.circonstance-ia]
+verify_jwt = false
+
+[functions.secure-docs]
+verify_jwt = false
+
+[functions.saisie-dossier]
+verify_jwt = false
+
+# Ringover : appelée par la tâche planifiée (en-tête secret) et par le personnel (jeton vérifié dans la fonction)
+[functions.ringover]
+verify_jwt = false
+
+# Rappels : appelée par la tâche planifiée (en-tête secret) et par le personnel (jeton vérifié dans la fonction)
+[functions.rappels]
+verify_jwt = false
+
+[functions.technicien]
+verify_jwt = false
+
+# E-mails de Réseau Glace (webhook Hostinger, en-tête Bearer = secret du webhook, pas de JWT Supabase)
+[functions.reseauglace-mail]
+verify_jwt = false
+
+[functions.crm-outils]
+verify_jwt = false
+
+[functions.leadgold]
+verify_jwt = false
+
+[functions.leads-pub]
+verify_jwt = false

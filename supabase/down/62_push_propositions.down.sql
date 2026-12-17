@@ -1,0 +1,1 @@
+-- Retour arrière de 62 : réappliquer la fonction push_recipients de l'étape 48_push.sql.

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/guide",
+      "destination": "/tech/guide.pdf"
+    },
+    {
+      "source": "/docs/guide-technicien.pdf",
+      "destination": "/tech/guide.pdf"
+    },
+    {
+      "source": "/api/leadgold",
+      "destination": "https://gbzzhhdoxynjwwpxzvff.supabase.co/functions/v1/leadgold"
+    },
+    {
+      "source": "/calibreur/:jeton/manifest.webmanifest",
+      "destination": "/calibreur.webmanifest"
+    },
+    {
+      "source": "/calibreur/:jeton",
+      "destination": "/tech"
+    },
+    {
+      "source": "/calibreur/:jeton/",
+      "destination": "/tech"
+    },
+    {
+      "source": "/tech/:jeton/manifest.webmanifest",
+      "destination": "/tech.webmanifest"
+    },
+    {
+      "source": "/tech/:jeton",
+      "destination": "/tech"
+    },
+    {
+      "source": "/tech/:jeton/",
+      "destination": "/tech"
+    },
+    {
+      "source": "/saisie/:jeton/manifest.webmanifest",
+      "destination": "/saisie.webmanifest"
+    },
+    {
+      "source": "/saisie/:jeton",
+      "destination": "/saisie"
+    },
+    {
+      "source": "/saisie/:jeton/",
+      "destination": "/saisie"
+    },
+    {
+      "source": "/((?!robots\\.txt|sitemap\\.xml|favicon\\.ico|google[0-9a-f]+\\.html|assets/|fonts/|img/|data/|workbox-|registerSW\\.js).*)",
+      "destination": "/app"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; media-src 'self' blob: https://cdn.ringover.com https://cdn-eu.ringover.com https://cdn-us.ringover.com; script-src 'self' 'wasm-unsafe-eval' https://www.googletagmanager.com https://googleads.g.doubleclick.net https://*.googletagmanager.com https://*.google-analytics.com https://www.googleadservices.com https://*.g.doubleclick.net https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.supabase.co https://www.google.com https://www.google.fr https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.doubleclick.net https://www.googleadservices.com https://*.google.com https://*.google.fr https://pagead2.googlesyndication.com https://www.gstatic.com https://tile.openstreetmap.org https://api.mapbox.com https://tilecache.rainviewer.com; connect-src 'self' blob: https://www.google.com https://google.com https://ad.doubleclick.net https://stats.g.doubleclick.net https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.supabase.co wss://*.supabase.co https://recherche-entreprises.api.gouv.fr https://data.geopf.fr https://api.open-meteo.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.doubleclick.net https://www.googleadservices.com https://*.google.com https://*.google.fr https://pagead2.googlesyndication.com https://www.gstatic.com https://api.mapbox.com https://events.mapbox.com https://api.rainviewer.com https://data.economie.gouv.fr https://tilecache.rainviewer.com; frame-src 'self' blob: https://*.doubleclick.net https://*.googletagmanager.com https://www.google.com https://td.doubleclick.net; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), geolocation=(self), microphone=(self), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(logo-navy|logo-white|logo-couleur)\\.png",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(index.html|app.html|app|sw.js|manifest.webmanifest|workbox-.*\\.js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(icon-192|icon-512|logo-navy|logo-white|logo-couleur|reseauglass-logo)\\.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/tech/guide.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/guide",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Guide-technicien-Express-Pare-Brise.pdf\""
+        }
+      ]
+    },
+    {
+      "source": "/version.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}

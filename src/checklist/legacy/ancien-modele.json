@@ -1,0 +1,259 @@
+{
+  "phases": [
+    {
+      "key": "p1",
+      "title": "1 · Avant le rendez-vous",
+      "steps": [
+        {
+          "key": "p1_garantie",
+          "label": "Garantie bris de glace vérifiée (attestation jointe)",
+          "type": "file",
+          "required": true
+        },
+        {
+          "key": "p1_franchise",
+          "label": "Franchise renseignée",
+          "type": "input",
+          "autoField": "franchise",
+          "required": true
+        },
+        {
+          "key": "p1_declare",
+          "label": "Sinistre déclaré à l'assureur",
+          "type": "check",
+          "autoField": "date_declaration",
+          "required": true,
+          "alert": "declaration_tardive"
+        },
+        {
+          "key": "p1_ref",
+          "label": "Référence du pare-brise identifiée par le VIN",
+          "type": "input",
+          "autoField": "ref_pare_brise"
+        },
+        {
+          "key": "p1_commande",
+          "label": "Pare-brise commandé",
+          "type": "check"
+        },
+        {
+          "key": "p1_controle",
+          "label": "Pare-brise contrôlé à réception (référence, aucun éclat, sérigraphie conforme)",
+          "type": "check"
+        },
+        {
+          "key": "p1_calibrage_resa",
+          "label": "Calibrage réservé chez le sous-traitant",
+          "type": "check",
+          "when": "camera"
+        },
+        {
+          "key": "p1_accord",
+          "label": "Accord de prise en charge obtenu (fichier ou note)",
+          "type": "file",
+          "noteOk": true,
+          "required": true
+        }
+      ]
+    },
+    {
+      "key": "p2",
+      "title": "2 · Arrivée chez le client",
+      "steps": [
+        {
+          "key": "p2_cession",
+          "label": "Cession de créance signée",
+          "type": "sign",
+          "required": true
+        },
+        {
+          "key": "p2_ordre",
+          "label": "Ordre de réparation signé",
+          "type": "sign",
+          "required": true
+        },
+        {
+          "key": "p2_docs",
+          "label": "Carte grise et attestation photographiées",
+          "type": "photo",
+          "photoKeys": [
+            "doc_carte_grise",
+            "doc_attestation"
+          ]
+        },
+        {
+          "key": "p2_photos_avant",
+          "label": "Photos AVANT",
+          "type": "photo",
+          "photoGroup": "Avant",
+          "required": true
+        },
+        {
+          "key": "p2_conditions",
+          "label": "Conditions de pose vérifiées (température, pluie, abri)",
+          "type": "check"
+        },
+        {
+          "key": "p2_housses",
+          "label": "Housses de protection posées",
+          "type": "check"
+        }
+      ]
+    },
+    {
+      "key": "p3",
+      "title": "3 · Pendant l'intervention",
+      "steps": [
+        {
+          "key": "p3_accessoires",
+          "label": "Accessoires déposés",
+          "type": "check"
+        },
+        {
+          "key": "p3_depose",
+          "label": "Ancien pare-brise découpé et déposé",
+          "type": "check"
+        },
+        {
+          "key": "p3_feuillure",
+          "label": "Photo feuillure à nu",
+          "type": "photo",
+          "photoKeys": [
+            "pe_feuillure"
+          ],
+          "required": true
+        },
+        {
+          "key": "p3_arasage",
+          "label": "Ancien cordon arasé, rayures traitées au primaire",
+          "type": "check"
+        },
+        {
+          "key": "p3_nettoyage",
+          "label": "Nouveau pare-brise nettoyé, activé et primairisé",
+          "type": "check"
+        },
+        {
+          "key": "p3_etiquette",
+          "label": "Photo étiquette du nouveau pare-brise",
+          "type": "photo",
+          "photoKeys": [
+            "pe_etiquette"
+          ],
+          "required": true
+        },
+        {
+          "key": "p3_cordon",
+          "label": "Photo cordon de colle",
+          "type": "photo",
+          "photoKeys": [
+            "pe_cordon"
+          ],
+          "required": true
+        },
+        {
+          "key": "p3_pose",
+          "label": "Pare-brise posé et centré, accessoires remontés, ruban de maintien",
+          "type": "check"
+        }
+      ]
+    },
+    {
+      "key": "p4",
+      "title": "4 · Après l'intervention",
+      "steps": [
+        {
+          "key": "p4_photos_apres",
+          "label": "Photos APRÈS",
+          "type": "photo",
+          "photoGroup": "Après",
+          "required": true
+        },
+        {
+          "key": "p4_tests",
+          "label": "Tests fonctionnels : essuie-glaces, lave-glace, capteurs, dégivrage",
+          "type": "check"
+        },
+        {
+          "key": "p4_calibrage",
+          "label": "Calibrage réalisé (réponse du calibreur)",
+          "type": "check",
+          "when": "camera",
+          "required": true,
+          "afterTech": true
+        },
+        {
+          "key": "p4_habitacle",
+          "label": "Habitacle aspiré, consignes données au client (délai avant de rouler, pas de lavage haute pression, ruban à retirer)",
+          "type": "check"
+        },
+        {
+          "key": "p4_recyclage",
+          "label": "Ancien pare-brise récupéré pour recyclage",
+          "type": "check"
+        }
+      ]
+    },
+    {
+      "key": "p5",
+      "title": "5 · Transmission du dossier",
+      "steps": [
+        {
+          "key": "p5_notif",
+          "label": "Cession de créance notifiée à l'assureur (preuve d'envoi jointe)",
+          "type": "file",
+          "required": true
+        },
+        {
+          "key": "p5_transmis",
+          "label": "Dossier complet transmis",
+          "type": "check"
+        }
+      ]
+    }
+  ],
+  "statusRules": [
+    {
+      "statut": "Garantie vérifiée",
+      "steps": [
+        "p1_garantie"
+      ]
+    },
+    {
+      "statut": "Accord assureur",
+      "steps": [
+        "p1_garantie",
+        "p1_accord"
+      ]
+    },
+    {
+      "statut": "Planifié",
+      "steps": [
+        "p1_accord"
+      ],
+      "fields": [
+        "date_intervention"
+      ]
+    },
+    {
+      "statut": "En cours",
+      "phases": [
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "statut": "Posé",
+      "steps": [
+        "p4_photos_apres"
+      ]
+    },
+    {
+      "statut": "Clos",
+      "steps": [
+        "p5_notif",
+        "p5_transmis"
+      ]
+    }
+  ]
+}

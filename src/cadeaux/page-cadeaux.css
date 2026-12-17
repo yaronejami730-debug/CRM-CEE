@@ -1,0 +1,97 @@
+/* 16/12/2026 (demande du propriétaire) : page « Cadeaux » (suivi comptable des avantages remis aux clients) et bloc des réglages
+   des attestations (Réglages › Rentabilité). Mode clair seulement. Préfixe « cx- ». Ordinateur : tableau ; sous 900 px : tableau
+   défilant ; sous 560 px : une carte par avantage. */
+/* 17/12/2026 : une seule colonne qui ne s'élargit jamais au tableau (sinon, entre 561 et ~1100 px, la colonne « Preuve » et le bord
+   droit des panneaux étaient coupés, sans défilement possible) ; c'est .cx-defile qui défile */
+.cx{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.cx>*{min-width:0}
+.cx-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cx-tete .ph{margin:0}
+.cx-periode{margin:6px 0 0;color:var(--mut);font:500 13.5px var(--sans)}
+.cx-panel{display:flex;flex-direction:column;gap:12px}
+.cx-panel>.ph{margin:0}
+.cx-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cx-actions .btn{width:auto}
+.cx-progres{display:flex;align-items:center;gap:10px;font:600 13.5px var(--sans);color:var(--mut)}
+.cx-progres i{display:block;width:140px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.cx-progres i b{display:block;height:100%;background:var(--marine);border-radius:99px;transition:width .2s}
+.cx-erreurs{margin:0;padding:10px 14px 10px 30px;border-radius:12px;background:#FFF7E6;border:1px solid #F5D89A;color:#7A5200;font:500 13.5px/1.45 var(--sans)}
+.cx-erreurs li{padding:1px 0}
+.cx-vide{margin:0;padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mut);font:500 14px var(--sans)}
+.cx-chiffres b.cx-alerte{color:#A32A1B}
+
+/* Tableau */
+.cx-defile{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cx-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.cx-table th{text-align:left;font:600 12.5px var(--sans);color:var(--mut);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cx-table td{padding:8px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.cx-table .cx-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cx-table th.cx-num{text-align:right}
+.cx-table a{color:var(--marine);font-weight:700;text-decoration:none}.cx-table a:hover{text-decoration:underline}
+.cx-table tr.cx-mois th{padding:14px 8px 6px;font:800 14px var(--sans);color:var(--ink);text-transform:capitalize;border-bottom:1px solid var(--line)}
+.cx-table tr.cx-sous td{font:700 13px var(--sans);color:var(--ink);background:#FBF8F6;border-bottom:1px solid var(--line)}
+.cx-table tfoot td{font:800 14px var(--sans);color:var(--ink);border-top:2px solid var(--ink);border-bottom:0;padding-top:10px}
+.cx-table .cx-version{margin-left:6px;color:var(--mut);font:600 12px var(--sans)}
+/* 17/12/2026 : pastille de preuve, version et « modifiée depuis vN » sur une ou deux lignes */
+.cx-table .cx-preuve{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 0}
+.cx-table .cx-modifiee{margin-left:6px}
+.cx-table .cx-dossiers{display:flex;flex-wrap:wrap;gap:4px 10px}
+.cx-supprime{display:block;color:var(--mut);font:500 12px var(--sans)}
+
+/* Nombre de clients par montant de cadeau (barres simples) */
+.cx-barres{display:flex;flex-direction:column;gap:6px}
+.cx-barres>div{display:grid;grid-template-columns:90px 1fr 92px;gap:10px;align-items:center;font:600 13px var(--sans)}
+.cx-barres>div>span{text-align:right;font-variant-numeric:tabular-nums}
+.cx-barres i{display:block;height:14px;border-radius:7px;background:var(--marine);min-width:3px}
+.cx-barres b{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Réglages des attestations (bloc de Réglages › Rentabilité) */
+.cx-reglages input[type=text],.cx-reglages input[type=url],.cx-reglages select{min-height:48px}
+.cx-reglages .cx-aide{margin:-4px 0 0 30px;color:var(--mut);font:500 13px/1.45 var(--sans)}
+.cx-histo{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font:500 13.5px var(--sans)}
+.cx-histo li{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline}
+.cx-histo a{color:var(--marine);overflow-wrap:anywhere}
+.cx-signature{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cx-signature-apercu{width:220px;height:110px;display:grid;place-items:center;border:1px dashed var(--line);border-radius:12px;background:#fff;color:var(--mut);font:500 13px var(--sans);text-align:center;padding:6px}
+.cx-signature-apercu img{max-width:100%;max-height:100%;object-fit:contain}
+.cx-fichier{position:relative;overflow:hidden}
+.cx-fichier input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
+
+@media (max-width:899px){
+  .cx-table th,.cx-table td{white-space:nowrap}
+  .cx-table tr.cx-sous td,.cx-table .cx-dossiers{white-space:normal}
+}
+/* 17/12/2026 : zones tactiles de 44 px sur téléphone et tablette (liens de dossier, historique des conditions de l'offre) */
+@media (max-width:899px),(pointer:coarse){
+  .cx-table a,.cx-histo a{display:inline-flex;align-items:center;min-height:44px}
+  .cx-histo a{max-width:100%}
+}
+/* 17/12/2026 : réglages sur ordinateur, champs de même hauteur et alignés. Le bouton du calendrier (DateChamp) prend la hauteur des
+   autres champs ; « Date de la version » est un div (la fenêtre du calendrier est dedans : un label renverrait chaque clic au bouton et
+   la refermerait), il reçoit donc à la main la marge et la taille d'intitulé que .shell donne aux label. */
+.cx-reglages .dc-champ{min-height:48px;width:100%}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .shell .cx-reglages div.mg-champ{margin-top:12px}
+  .shell .cx-reglages div.mg-champ>span{font-size:12.5px}
+  .cx-reglages .mg-grille{align-items:end}
+}
+/* Téléphone : une carte par avantage (les intitulés viennent de data-label) */
+@media (max-width:560px){
+  .cx-actions .btn{flex:1 1 150px}
+  .cx-table.cx-cartes thead{display:none}
+  .cx-table.cx-cartes,.cx-table.cx-cartes tbody,.cx-table.cx-cartes tfoot{display:block}
+  .cx-table.cx-cartes tr{display:block}
+  .cx-table.cx-cartes tr.cx-ligne{margin:8px 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .cx-table.cx-cartes tr.cx-mois th{display:block;padding:14px 2px 2px;border:0}
+  .cx-table.cx-cartes tr.cx-ligne td{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border:0;white-space:normal;text-align:right}
+  .cx-table.cx-cartes tr.cx-ligne td::before{content:attr(data-label);flex:0 0 auto;color:var(--mut);font:600 12.5px var(--sans);text-align:left}
+  /* 17/12/2026 : intitulé centré face aux liens de 44 px ; pastilles calées à droite */
+  .cx-table.cx-cartes tr.cx-ligne td{align-items:center}
+  .cx-table .cx-preuve{justify-content:flex-end}
+  .cx-table.cx-cartes tr.cx-sous,.cx-table.cx-cartes tfoot tr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 12px;border-radius:10px;background:#FBF8F6}
+  .cx-table.cx-cartes tr.cx-sous td,.cx-table.cx-cartes tfoot td{display:block;padding:0;border:0;background:none;white-space:normal}
+  .cx-table.cx-cartes tr.cx-sous td:empty,.cx-table.cx-cartes tfoot td:empty{display:none}
+  .cx-table.cx-cartes tfoot tr{margin-top:10px;border-top:2px solid var(--ink);border-radius:0;background:none}
+  .cx-barres>div{grid-template-columns:70px 1fr 76px;gap:8px}
+  .cx-signature-apercu{width:100%}
+}

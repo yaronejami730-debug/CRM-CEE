@@ -1,0 +1,56 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schéma des accès · Express Pare-Brise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+body{margin:0;background:#fdfcf8;font-family:Kalam,cursive;color:#1e1e1e}
+h1{text-align:center;margin:18px 0 0;font-size:34px}
+p.s{text-align:center;margin:4px 0 0;color:#666;font-size:18px}
+svg{display:block;margin:0 auto;width:min(1400px,98vw);height:auto}
+svg text{font-family:Kalam,cursive}
+</style></head><body>
+<h1>Comment marche Express Pare-Brise</h1>
+<p class="s">Une seule base · 6 portes d’entrée · chaque porte sait qui vous êtes grâce au lien (🔗) et au code (🔒)</p>
+<svg id="s" viewBox="0 0 1400 1010" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const svg = document.getElementById('s'), rc = rough.svg(svg)
+const NS = 'http://www.w3.org/2000/svg'
+function txt(x, y, t, o = {}) {
+  const e = document.createElementNS(NS, 'text'); e.setAttribute('x', x); e.setAttribute('y', y)
+  e.setAttribute('font-size', o.size || 19); e.setAttribute('fill', o.color || '#1e1e1e'); e.setAttribute('text-anchor', o.anchor || 'start')
+  if (o.bold) e.setAttribute('font-weight', 700); e.textContent = t; svg.appendChild(e)
+}
+// La base au centre
+svg.appendChild(rc.ellipse(700, 490, 380, 170, { fill: '#ffec99', fillStyle: 'hachure', hachureGap: 7, stroke: '#1e1e1e', strokeWidth: 2.2, roughness: 1.6 }))
+txt(700, 470, '🗄️ UNE SEULE BASE', { size: 28, bold: true, anchor: 'middle' })
+txt(700, 502, 'dossiers · clients · photos', { size: 19, anchor: 'middle' })
+txt(700, 528, 'messages · rendez-vous', { size: 19, anchor: 'middle' })
+
+const portes = [
+  { x: 40, y: 70, c: '#a5d8ff', t: '🖥️ CRM', qui: 'Vous, le bureau', url: '/crm', cle: '🔒 e-mail + mot de passe', voit: '👀 tout', notif: '🔔 aucune ici' },
+  { x: 535, y: 40, c: '#ffd8a8', t: '📱 App de saisie', qui: 'Noam, le bureau au tél.', url: '/saisie/‹lien secret›', cle: '🔗 1 lien pour tous + 🔒 3103', voit: '👀 dossiers, fiches', notif: '🔔 TOUTES les notifs bureau' },
+  { x: 1030, y: 70, c: '#b2f2bb', t: '🔧 Web app technicien', qui: 'Omar et les autres', url: '/tech/‹lien d’Omar›', cle: '🔗 1 lien PAR technicien + 🔒', voit: '👀 SES interventions', notif: '🔔 notif + ✉️ e-mail' },
+  { x: 40, y: 700, c: '#b2f2bb', t: '📐 Web app calibreur', qui: '1 entreprise', url: '/calibreur/‹lien›', cle: '🔗 1 lien par entreprise + 🔒', voit: '👀 véhicules à calibrer', notif: '🔔 notif + ✉️ e-mail' },
+  { x: 535, y: 760, c: '#eebefa', t: '👤 Portail client', qui: 'Le client', url: '/c/‹lien du dossier›', cle: '🔗 1 lien par dossier, pas de code', voit: '👀 SON dossier', notif: '✉️ e-mail + 💬 SMS' },
+  { x: 1030, y: 700, c: '#e9ecef', t: '🤝 Lien apporteur', qui: 'Un tech qui ramène un client', url: '/apporteur/‹lien›', cle: '🔗 lien du technicien', voit: '👀 formulaire « nouveau client »', notif: '—' },
+]
+const W = 330, H = 190
+for (const p of portes) {
+  svg.appendChild(rc.rectangle(p.x, p.y, W, H, { fill: p.c, fillStyle: 'solid', stroke: '#1e1e1e', strokeWidth: 2, roughness: 1.4 }))
+  txt(p.x + 16, p.y + 36, p.t, { size: 25, bold: true })
+  txt(p.x + 16, p.y + 62, p.qui, { size: 17, color: '#444' })
+  txt(p.x + 16, p.y + 90, p.url, { size: 16, color: '#1864ab' })
+  txt(p.x + 16, p.y + 118, p.cle, { size: 18 })
+  txt(p.x + 16, p.y + 144, p.voit, { size: 18 })
+  txt(p.x + 16, p.y + 170, p.notif, { size: 18, bold: true })
+  // flèche vers la base
+  const cx = p.x + W / 2, cy = p.y + (p.y < 400 ? H : 0)
+  const tx = 700 + (cx - 700) * 0.42, ty = 490 + (p.y < 400 ? -85 : 85) * 1
+  svg.appendChild(rc.line(cx, cy, tx, ty, { stroke: '#495057', strokeWidth: 1.8, roughness: 1.8 }))
+  const a = Math.atan2(ty - cy, tx - cx), L = 16
+  svg.appendChild(rc.line(tx, ty, tx - L * Math.cos(a - 0.45), ty - L * Math.sin(a - 0.45), { stroke: '#495057', strokeWidth: 1.8 }))
+  svg.appendChild(rc.line(tx, ty, tx - L * Math.cos(a + 0.45), ty - L * Math.sin(a + 0.45), { stroke: '#495057', strokeWidth: 1.8 }))
+}
+// Légende
+txt(700, 990, '🔗 le lien = QUI vous êtes     🔒 le code = 2ᵉ verrou si le lien fuit', { size: 19, anchor: 'middle', color: '#c92a2a', bold: true })
+</script></body></html>

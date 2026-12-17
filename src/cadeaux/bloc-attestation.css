@@ -1,0 +1,85 @@
+/* 16/12/2026 : attestation de remise du cadeau (src/cadeaux/BlocAttestation.tsx, onglet Marge). Mode clair, une colonne sous 900 px. */
+.av{display:flex;flex-direction:column;gap:12px;min-width:0}
+.av-tete{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.av-pastille{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font:800 13px var(--sans);border:1px solid var(--line);background:#F4F1EF;color:#5E5955}
+.av-pastille i{width:10px;height:10px;border-radius:50%;background:#A8A29E;flex:0 0 auto}
+.av-pastille.orange{background:#FDF0DC;border-color:#F5C77A;color:#8A5A00}.av-pastille.orange i{background:#E08A00}
+.av-pastille.vert{background:#E2F4EB;border-color:#9ED6B6;color:#1E6B3A}.av-pastille.vert i{background:#1F9D5B}
+.av-etat{font:600 12.5px var(--sans);color:var(--mut)}
+.av-etat.ok{color:#1E6B3A}.av-etat.erreur{color:#A32A1B}
+.av-conditions{margin-left:auto;font:700 13px var(--sans);color:var(--marine-2)}
+.av-attendu{margin:0;padding:8px 12px;border-radius:10px;background:#FFFAF0;border:1px solid #F5D89A;color:#7A5200;font:600 13.5px/1.45 var(--sans)}
+.av-q{display:flex;flex-direction:column;gap:10px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.av-q:last-of-type{border-bottom:0;padding-bottom:0}
+.av-titre{font:800 14px var(--sans);color:var(--ink)}
+.av-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.av-champ{display:flex;flex-direction:column;gap:6px;margin:0;font:700 14px var(--sans);color:var(--ink);min-width:0}
+.av-champ.large{grid-column:1/-1}
+.av-champ>input{margin:0;min-height:46px}
+/* 17/12/2026 : lignes Valeur TTC / Date de remise : même hauteur de champ (48 px), quel que soit l'ordre de chargement des feuilles (.shell input) */
+.av .av-champ>input{min-height:48px}
+.av .av-champ .mg-saisie input{min-height:45px}
+.av-champ small{font-weight:500}
+.av-champ .mg-saisie input{text-align:right}
+.av-seg{max-width:100%}
+.av-seg button{white-space:normal;text-align:center}
+.av-virement{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;border:1px solid #F2C2CA;background:#FFFBFA}
+.av-iban-zone{display:flex;flex-direction:column;gap:8px}
+.av-iban-info{margin:0;font:600 14px var(--sans);color:var(--ink)}
+.av-iban-txt{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+/* 17/12/2026 : IBAN saisi relu en entier sous le champ (téléphone seulement, voir plus bas) */
+.av-iban-relu{display:none;font:600 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.av-iban-vu{margin:0;padding:8px 12px;border-radius:10px;background:#F4F1EF;border:1px solid var(--line);font:600 14px var(--sans);word-break:break-all}
+.av-libelle{display:flex;flex-direction:column;gap:6px}
+.av-libelle-l{display:flex;gap:8px;align-items:stretch}
+.av-libelle-l input{flex:1;min-width:0;margin:0;font:600 13.5px var(--sans);background:#FAF7F5}
+/* 17/12/2026 : libellé en zone de texte de 2 lignes (lisible en entier) */
+.av-libelle-l textarea{flex:1;min-width:0;margin:0;font:600 13.5px/1.45 var(--sans);background:#FAF7F5;resize:none;white-space:normal;overflow-wrap:anywhere}
+.av-actions{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.av-generer{min-height:48px;border-radius:12px;font-weight:800}
+.av-info{font-size:13.5px}
+.av-manque{padding:8px 12px;border-radius:10px;background:#F7F4F2;border:1px solid var(--line);font:500 13.5px/1.45 var(--sans);color:var(--ink)}
+.av-manque ul{margin:4px 0 0;padding-left:18px}
+.av-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.av-piece,.av-version{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.av-piece-nom{font:600 13.5px var(--sans);color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.av-piece-act{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap}
+.av-piece-act .mg-lien{padding:2px 0;font-size:13px}
+.av-retirer{color:#A32A1B!important}
+.av-joint{color:#1D58B5;font-weight:700}
+.av-confirm{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 13px var(--sans);color:#A32A1B}
+/* 17/12/2026 : confirmations à l'écran en bloc (quitter le virement avec un IBAN enregistré, IBAN resté en base, remplacement au dossier assurance) */
+.av-confirm-bloc{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid #F5C77A;background:#FFFAF0;font:600 13.5px/1.45 var(--sans);color:#7A5200}
+.av-confirm-bloc.av-remplacer{border-color:#B9CCEB;background:#F3F7FD;color:#1D3F7A}
+.av-confirm-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.av-iban-reste{color:#8A2416}
+.av-preuve{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:#FAF7F5;border:1px solid var(--line)}
+.av-preuve-tete{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;font:500 13.5px/1.4 var(--sans)}
+.av-preuve-tete>span{min-width:0;flex:1 1 260px}
+/* signature du client à l'écran (src/ui/SignatureEcran.tsx) : zone blanche, pas de défilement pendant la signature */
+.av-sig .sig-ecran{display:flex;flex-direction:column;gap:8px}
+.av-sig .sig-ecran-titre{margin:0;font:700 14px var(--sans);color:var(--ink)}
+.av-sig .sig-ecran-zone{display:block;width:100%;height:200px;border:1.5px dashed #C9BEB7;border-radius:12px;background:#fff;touch-action:none;cursor:crosshair}
+.av-sig .sig-ecran-act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+/* 17/12/2026 : message quand la zone de signature change de taille (la trace est effacée) */
+.av-sig .sig-ecran-avis{margin:0;font:600 13px var(--sans);color:#8A5A00}
+@media (max-width:899px){
+  .av-grille{grid-template-columns:minmax(0,1fr)}
+  .av-conditions{margin-left:0}
+  .av-actions>.btn,.av-preuve-tete>.btn{flex:1 1 100%}
+  /* 17/12/2026 : les libellés longs passent à la ligne au lieu de déborder du cadre (« Virement fait : retirer l'IBAN de la base ») */
+  .av-actions>.btn,.av-confirm-act>.btn{white-space:normal;min-width:0}
+  .av-confirm-act>.btn{flex:1 1 100%}
+  /* 17/12/2026 : libellé du virement lisible, « Copier » dessous sur toute la largeur */
+  .av-libelle-l{flex-direction:column}
+  .av-libelle-l>.btn{width:100%}
+  /* 17/12/2026 : IBAN saisi : pas d'espacement des lettres, relu en entier sous le champ */
+  input.av-iban-txt{letter-spacing:0}
+  .av-iban-relu{display:block}
+  .av-sig .sig-ecran-zone{height:180px}
+  .av-sig .sig-ecran-act .btn{flex:1 1 auto}
+}
+/* 17/12/2026 : zones tactiles de 44 px (téléphone, tablette) pour le lien des conditions de l'offre */
+@media (max-width:899px),(pointer:coarse){
+  .av-conditions{display:inline-flex;align-items:center;min-height:44px}
+}

@@ -1,0 +1,92 @@
+{
+  "version": 2,
+  "mode": "technicien",
+  "options": {
+    "galerie": "facultatives"
+  },
+  "phases": [
+    {
+      "key": "av",
+      "title": "AVANT · Contrôle avant dépose",
+      "steps": [
+        {
+          "key": "av_photos",
+          "label": "Photo AVANT",
+          "type": "photo",
+          "photoGroup": "Avant",
+          "required": true
+        },
+        {
+          "key": "av_fonctionne",
+          "label": "Tout fonctionne avant l’intervention (caméra, capteurs, essuie-glaces, chauffant, voyants)",
+          "type": "ctl",
+          "required": true,
+          "answers": "okko",
+          "compact": true
+        }
+      ]
+    },
+    {
+      "key": "pe",
+      "title": "PENDANT · Pare-brise déposé",
+      "steps": [
+        {
+          "key": "pe_photos",
+          "label": "Photo PENDANT (pare-brise déposé)",
+          "type": "photo",
+          "photoGroup": "Pendant",
+          "required": true
+        },
+        {
+          "key": "pe_feuillure",
+          "label": "Feuillure saine et primaire appliqué partout",
+          "type": "ctl",
+          "required": true,
+          "answers": "okko",
+          "compact": true
+        }
+      ]
+    },
+    {
+      "key": "ap",
+      "title": "APRÈS · Contrôle après repose",
+      "steps": [
+        {
+          "key": "ap_photos",
+          "label": "Photo APRÈS",
+          "type": "photo",
+          "photoGroup": "Après",
+          "required": true
+        },
+        {
+          "key": "ap_tout_ok",
+          "label": "Pose conforme : colle bien répartie, étanche, tout refonctionne (essuie-glaces, capteurs, caméra)",
+          "type": "ctl",
+          "required": true,
+          "answers": "okko",
+          "compact": true
+        }
+      ]
+    }
+  ],
+  "statusRules": [
+    {
+      "statut": "Pendant pose",
+      "phases": [
+        "av"
+      ]
+    },
+    {
+      "statut": "Après pose",
+      "phases": [
+        "pe"
+      ]
+    },
+    {
+      "statut": "Posé",
+      "phases": [
+        "ap"
+      ]
+    }
+  ]
+}

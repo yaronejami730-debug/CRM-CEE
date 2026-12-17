@@ -1,0 +1,11 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+supabase/COMPTES_TEST_LOCAL.md
+supabase/.temp
+.vercel
+.DS_Store
+!.env.production
+.claude/worktrees

@@ -1,0 +1,73 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comment marchent les liens · Express Pare-Brise</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.ac{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px}
+.ac h3{margin:0 0 4px;font-size:18px}.ac .url{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#f4f4f5;border-radius:6px;padding:3px 7px;display:inline-block;margin:4px 0 10px}
+.ac dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:0;font-size:14px}.ac dt{color:#71717a}.ac dd{margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.bleu{background:#eef4ff;color:#1d3a8a}.vert{background:#eafaf0;color:#17663a}.orange{background:#fff4e5;color:#9a5b00}.gris{background:#f4f4f5;color:#52525b}
+.schema{background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:18px;font-size:15px;line-height:1.7}
+.cle{background:#fffbea;border:1px solid #f5e6a8;border-radius:14px;padding:16px;margin-top:14px;font-size:15px;line-height:1.6}
+</style></head><body><div class="wrap">
+<header><h1>Comment marchent les liens et les accès</h1><p class="muted">Une seule base de données, plusieurs « portes d’entrée ». Chaque porte sait qui vous êtes grâce à <b>ce que vous avez</b> (un lien secret) et/ou <b>ce que vous savez</b> (un code ou un mot de passe).</p></header>
+
+<section><h2>En une image</h2>
+<div class="schema">
+🏢 <b>Une seule base</b> (les dossiers, les clients, les photos, les messages)<br>
+&nbsp;&nbsp;├─ 🖥️ <b>CRM</b> (vous, le bureau) → e-mail + mot de passe<br>
+&nbsp;&nbsp;├─ 📱 <b>App de saisie</b> /saisie (Noam, le bureau au téléphone) → lien secret + code <b>3103</b><br>
+&nbsp;&nbsp;├─ 🔧 <b>App technicien</b> /tech (Omar…) → <b>son</b> lien personnel + son code<br>
+&nbsp;&nbsp;├─ 📐 <b>App calibreur</b> /calibreur (une entreprise) → son lien + son code<br>
+&nbsp;&nbsp;├─ 👤 <b>Portail client</b> /c → le lien unique du client (pas de code)<br>
+&nbsp;&nbsp;└─ 🤝 <b>Lien apporteur</b> /apporteur → le lien d’un technicien qui ramène un client
+</div>
+<div class="cle">🔑 <b>Le principe :</b> le lien est une <b>clé secrète</b> (une longue suite de lettres impossible à deviner). Le code est un <b>deuxième verrou</b> : si quelqu’un trouve le lien, sans le code il ne rentre pas. Une fois le code tapé, le téléphone est « reconnu » pendant un certain temps, puis le code est redemandé.</div>
+</section>
+
+<section><h2>Les 6 portes, une par une</h2><div class="ac-grid">
+
+<div class="ac"><h3>🖥️ Le CRM <span class="tag bleu">Bureau</span></h3><span class="url">expressparebrise.io/crm</span>
+<dl><dt>Pour qui</dt><dd>Vous et l’équipe du bureau</dd>
+<dt>Comment il sait que c’est vous</dt><dd>Votre <b>e-mail + mot de passe</b> (un vrai compte). Votre compte a un rôle (administrateur…) qui décide ce que vous voyez : la Marge et les Stats seulement pour l’administrateur.</dd>
+<dt>Ce qu’on voit</dt><dd>Tout : tous les dossiers, l’agenda, l’équipe, les réglages.</dd>
+<dt>Notifications</dt><dd>Aucune ici : les notifications du bureau arrivent sur l’app de saisie.</dd></dl></div>
+
+<div class="ac"><h3>📱 L’app de saisie <span class="tag orange">Bureau mobile</span></h3><span class="url">expressparebrise.io/saisie/&lt;lien secret&gt;</span>
+<dl><dt>Pour qui</dt><dd>Celui qui prend les appels (Noam) et vous sur votre téléphone</dd>
+<dt>Comment il sait</dt><dd>Il n’y a <b>qu’un seul lien de saisie</b> pour toute l’entreprise (gardé secret sur le serveur) + le code <b>3103</b>. Le téléphone reste reconnu <b>2 heures</b>, puis le code est redemandé.</dd>
+<dt>Ce qu’on voit</dt><dd>Créer un dossier client, chercher un client, ouvrir sa fiche, « À faire ».</dd>
+<dt>Notifications</dt><dd>C’est <b>ici</b> que le bureau reçoit toutes les notifications (nouveau dossier, pièce reçue, message…), sur chaque téléphone qui a installé l’app et accepté les notifications.</dd></dl></div>
+
+<div class="ac"><h3>🔧 La web app technicien <span class="tag vert">Terrain</span></h3><span class="url">expressparebrise.io/tech/&lt;lien d’Omar&gt;</span>
+<dl><dt>Pour qui</dt><dd>Chaque technicien, interne ou partenaire</dd>
+<dt>Comment il sait</dt><dd>Chaque technicien a <b>son propre lien</b>, créé quand vous l’ajoutez dans Équipe (envoyé par e-mail et SMS) + le code des techniciens (le même pour tous). Le lien dit « c’est Omar ». Téléphone reconnu <b>30 jours</b>.</dd>
+<dt>Ce qu’on voit</dt><dd><b>Seulement ses</b> interventions : client, adresse, véhicule, VIN, dates, photos, messagerie.</dd>
+<dt>Notifications</dt><dd>Sur <b>son</b> téléphone (l’app installée sait que c’est le téléphone d’Omar) + un e-mail.</dd></dl></div>
+
+<div class="ac"><h3>📐 L’app calibreur <span class="tag vert">Terrain</span></h3><span class="url">expressparebrise.io/calibreur/&lt;lien&gt;</span>
+<dl><dt>Pour qui</dt><dd>Une entreprise de calibrage (un lien pour toute l’entreprise)</dd>
+<dt>Comment il sait</dt><dd>Même principe que le technicien : le lien = l’entreprise, + un code. La personne tape son nom et prénom en déposant le rapport.</dd>
+<dt>Ce qu’on voit</dt><dd>Les véhicules à calibrer, « Je la prends », déposer le rapport PDF.</dd>
+<dt>Notifications</dt><dd>Notification + e-mail.</dd></dl></div>
+
+<div class="ac"><h3>👤 Le portail client <span class="tag gris">Client</span></h3><span class="url">expressparebrise.io/c/&lt;lien du client&gt;</span>
+<dl><dt>Pour qui</dt><dd>Le client, un seul lien par dossier</dd>
+<dt>Comment il sait</dt><dd>Le lien est unique à <b>son dossier</b>. Pas de code : on ne veut pas compliquer le client. Le lien expire au bout de quelques jours ; on en renvoie un nouveau si besoin (l’ancien ne marche plus).</dd>
+<dt>Ce qu’on voit</dt><dd>Seulement son dossier : déposer carte grise, attestation, photos, date du sinistre.</dd>
+<dt>Notifications</dt><dd>E-mail + SMS (lien, relances carte grise / attestation).</dd></dl></div>
+
+<div class="ac"><h3>🤝 Le lien apporteur <span class="tag gris">Partenaire</span></h3><span class="url">expressparebrise.io/apporteur/&lt;lien&gt;</span>
+<dl><dt>Pour qui</dt><dd>Un technicien qui vous ramène un client</dd>
+<dt>Comment il sait</dt><dd>Le lien est rattaché au technicien : tout dossier créé avec est marqué « ramené par lui » (pour sa commission).</dd>
+<dt>Ce qu’on voit</dt><dd>Seulement le formulaire pour ajouter un client.</dd></dl></div>
+
+</div></section>
+
+<section><h2>Questions fréquentes</h2><div class="schema">
+<b>Si je renvoie son lien à Omar, l’ancien marche encore ?</b> Non : un nouveau lien remplace l’ancien.<br>
+<b>Comment l’app sait sur quel téléphone envoyer la notification ?</b> Quand quelqu’un installe l’app et accepte les notifications, son téléphone est enregistré <i>avec</i> son lien. Si Omar a 2 téléphones, les 2 sonnent.<br>
+<b>Noam voit-il la Marge ?</b> Non : l’app de saisie ne montre ni marge ni stats, seulement les dossiers.<br>
+<b>Le code 3103 est le même pour tout le monde ?</b> Oui pour la saisie (un seul lien d’entreprise). Pour les techniciens aussi le code est commun, mais chacun a son propre lien : c’est le lien qui dit qui il est.
+</div></section>
+</div></body></html>

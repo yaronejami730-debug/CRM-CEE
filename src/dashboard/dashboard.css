@@ -1,0 +1,108 @@
+/* Tableau de bord en graphiques (15/12/2026). Préfixe tb- : rien d'autre dans l'app n'est touché. */
+.tb{--tb-orange:#CF3A12;--tb-bleu:#1D58B5;--tb-vert:#157A53;--tb-violet:#6E3FD1;--tb-teal:#0B7482;--tb-ambre:#B4440B;--tb-ombre:0 1px 2px rgba(23,23,26,.04),0 4px 14px rgba(23,23,26,.04)}
+
+/* En-tête : titre, période, nouveau client */
+.tb-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.tb-tete h1{margin:0;font:800 28px/1.1 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.tb-tete .sub{margin:4px 0 0;color:var(--mut)}
+.tb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tb-periode{display:inline-flex;padding:3px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--tb-ombre)}
+.tb-periode button{all:unset;box-sizing:border-box;cursor:pointer;padding:7px 15px;border-radius:999px;font:700 13px var(--sans);color:var(--mut);transition:background .15s,color .15s}
+.tb-periode button:hover{color:var(--ink)}
+.tb-periode button.on{background:var(--ink);color:#fff}
+.tb-periode button:focus-visible{box-shadow:var(--focus)}
+
+/* Chiffres clés */
+.tb-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.tb-kpi{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px;min-height:132px;padding:14px 16px 12px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--tb-ombre);transition:box-shadow .15s,transform .15s}
+.tb-kpi::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c)}
+.tb-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(23,23,26,.09)}
+.tb-kpi:focus-visible{box-shadow:var(--focus)}
+.tb-kpi-nom{font:700 12.5px/1.3 var(--sans);color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.tb-kpi>b{font:800 34px/1.05 var(--display);color:var(--c);letter-spacing:-.02em}
+.tb-kpi-pied{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:auto;position:relative;z-index:1}
+.tb-kpi-pied small{color:var(--mut);font-size:11.5px}
+.tb-spark{position:absolute;right:0;bottom:0;width:58%;height:40px;pointer-events:none}
+.c-orange{--c:var(--tb-orange)}.c-bleu{--c:var(--tb-bleu)}.c-vert{--c:var(--tb-vert)}.c-violet{--c:var(--tb-violet)}.c-teal{--c:var(--tb-teal)}.c-ambre{--c:var(--tb-ambre)}
+
+.tb-pastille{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font:700 11.5px/1.5 var(--sans);white-space:nowrap}
+.tb-pastille.hausse{background:var(--green-bg);color:var(--green)}
+.tb-pastille.baisse{background:var(--red-bg);color:var(--red)}
+.tb-pastille.stable,.tb-pastille.zero{background:var(--grey-bg);color:var(--mut)}
+.tb-pastille.neutre{background:var(--glass-soft);color:var(--glass-ink)}
+
+/* Cartes des graphiques */
+.tb-grille{display:grid;gap:16px;margin-bottom:16px}
+.tb-g-activite{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.tb-g-deux{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tb-carte{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--tb-ombre);min-width:0;display:flex;flex-direction:column}
+.tb-carte-tete{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tb-carte-tete h2{margin:0;font:800 16px/1.3 var(--display);color:var(--ink)}
+.tb-carte-tete p{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+.tb-cles{display:flex;gap:12px;flex-wrap:wrap;font:600 12px var(--sans);color:var(--mut)}
+.tb-cles span{display:inline-flex;align-items:center;gap:6px}
+.tb-cles i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.tb-cles i.ligne{height:3px;width:14px;border-radius:2px}
+.tb-courbe{height:280px}
+.tb-vide{flex:1;display:grid;place-items:center;min-height:180px;color:var(--mut);font-size:13.5px;background:var(--line-2);border-radius:14px}
+
+/* Camemberts */
+.tb-donut{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr);gap:18px;align-items:center;flex:1}
+.tb-donut-rond{position:relative;width:100%;aspect-ratio:1}
+.tb-donut-centre{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.tb-donut-centre b{font:800 30px/1 var(--display);color:var(--ink)}
+.tb-donut-centre small{color:var(--mut);font-size:12px;margin-top:2px}
+.tb-legende{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tb-legende li>*{display:grid;grid-template-columns:10px minmax(0,1fr) auto 42px;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;color:inherit;text-decoration:none;font-size:13px}
+.tb-legende li>a:hover{background:var(--line-2)}
+.tb-legende i{width:10px;height:10px;border-radius:50%}
+.tb-leg-nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-legende b{font-weight:800;color:var(--ink)}
+.tb-legende small{color:var(--mut);text-align:right;font-size:12px}
+
+/* Barres des assureurs */
+.tb-barres{width:100%}
+
+/* Bulles des graphiques */
+.tb-bulle{background:var(--ink);color:#fff;border-radius:10px;padding:8px 11px;font:500 12.5px/1.5 var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.18);display:grid;gap:2px;min-width:140px}
+.tb-bulle b{text-transform:capitalize;font-weight:700;margin-bottom:2px}
+.tb-bulle span{display:flex;align-items:center;gap:7px}
+.tb-bulle i{width:8px;height:8px;border-radius:50%;flex:none}
+.tb-bulle em{font-style:normal;font-weight:800;margin-left:auto;padding-left:10px}
+
+/* Place réservée pendant le chargement des graphiques */
+.tb-attente{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.tb-attente div{height:358px;border-radius:18px;background:linear-gradient(90deg,var(--line-2),#fff,var(--line-2));background-size:200% 100%;animation:tb-luit 1.4s ease-in-out infinite;border:1px solid var(--line)}
+@keyframes tb-luit{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.tb-attente div{animation:none}.tb-kpi{transition:none}}
+
+/* Le travail du jour */
+.tb-section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
+.tb-section h2{margin:0;font:800 20px/1.2 var(--display);color:var(--ink);letter-spacing:-.01em}
+.tb-raccourcis{display:flex;flex-wrap:wrap;gap:8px}
+.tb-raccourcis button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font:600 13px var(--sans);color:var(--mut)}
+.tb-raccourcis button b{color:var(--ink);font-weight:800;margin-right:2px}
+.tb-raccourcis button:hover{border-color:#D9CCC4;color:var(--ink)}
+.tb-raccourcis button:focus-visible{box-shadow:var(--focus)}
+.tb-raccourcis button.chaud{background:#FFF6ED;border-color:#FDDCAB}.tb-raccourcis button.chaud b{color:#C4320A}
+.tb-raccourcis button.violet{background:#F4F3FF;border-color:#D9D6FE}.tb-raccourcis button.violet b{color:#5925DC}
+
+/* Écrans moyens puis téléphone : les blocs passent en colonne */
+@media (max-width:1280px){.tb-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1024px){.tb-g-activite,.tb-g-deux,.tb-attente{grid-template-columns:minmax(0,1fr)}.tb-attente div+div{display:none}}
+@media (max-width:640px){
+  .tb-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tb-kpi{min-height:118px;padding:12px 12px 10px}
+  .tb-kpi>b{font-size:28px}
+  .tb-courbe{height:230px}
+  .tb-donut{grid-template-columns:minmax(0,1fr)}
+  .tb-donut-rond{max-width:200px;margin:0 auto}
+  .tb-tete{align-items:flex-start}
+}
+/* 16/12/2026 (propriétaire) : sur ordinateur, le tableau de bord prend toute la largeur (plus de colonne étroite au centre) */
+@media (min-width:900px){.page.tb{max-width:none;padding-left:28px;padding-right:28px}}
+/* 16/12/2026 : « .tb » est aussi la classe des boutons de la barre du bas (colonne centrée) : sur la page, on l'annule,
+   sinon « À traiter » et les autres blocs rétrécissent au centre et s'empilent en colonne */
+.page.tb{display:block;min-height:0;min-width:0;gap:0;font:inherit;color:inherit;flex:none}
+@media (min-width:900px){.page.tb{padding-left:28px;padding-right:28px}}
+@media (min-width:1300px){.at-groupes{grid-template-columns:repeat(4,minmax(0,1fr))}}
