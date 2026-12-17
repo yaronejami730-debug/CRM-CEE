@@ -279,7 +279,7 @@ Deno.serve(async (req) => {
     const cles = env('VAPID_KEYS')
     if (cles && abos.length && lien) {
       try {
-        const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${env('BREVO_SENDER_EMAIL') || 'contact@express-parebrise.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
+        const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${env('BREVO_SENDER_EMAIL') || 'contact@eco-habitat.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
         const contenu = JSON.stringify({ title: t.titre, body: t.corps, url: `${new URL(lien).pathname}?id=${dossier}`, tag: `tech-${dossier}` })
         await Promise.all(abos.map(async (x) => {
           try { await serveur.subscribe({ endpoint: x.endpoint, keys: { p256dh: x.p256dh, auth: x.auth } }).pushTextMessage(contenu, { ttl: 3 * 86400, urgency: webpush.Urgency.High }); push++ }

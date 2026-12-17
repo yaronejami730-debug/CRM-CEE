@@ -124,7 +124,7 @@ function preparerWebApp(): void {
   const lien = document.querySelector<HTMLLinkElement>('link[rel="manifest"]')
   if (lien) lien.setAttribute('href', 'manifest.webmanifest')
   else { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l) }
-  for (const [n, v] of [['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', CAL ? 'EPB Calibreur' : 'EPB Technicien'], ['robots', 'noindex, nofollow']]) {
+  for (const [n, v] of [['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', CAL ? 'EH Calibreur' : 'EH Technicien'], ['robots', 'noindex, nofollow']]) {
     const m = document.createElement('meta'); m.name = n; m.content = v; document.head.appendChild(m)
   }
   document.title = `${CAL ? 'Calibreur' : 'Technicien'} · Eco Habitat`
@@ -238,7 +238,7 @@ function Notifications({ vapid }: { vapid: string }) {
   if (CAL && !installee() && (iPhone() || android())) return <ProcedureNotifs />
   if (iPhone() && !installee()) return <InstallerApp pour={pour} />
   if (!pushPossible()) return <p className="muted small">{iPhone() ? 'Notifications impossibles sur cette version d’iOS (16.4 minimum : Réglages → Général → Mise à jour logicielle).' : 'Ce navigateur ne reçoit pas les notifications.'} {repli}</p>
-  if (Notification.permission === 'denied') return <p className="tech-astuce">🔕 Notifications bloquées : Réglages du téléphone → Notifications → {CAL ? 'EPB Calibreur' : 'EPB Technicien'} (ou le navigateur) → Autoriser, puis rouvrez l’app. {repli}</p>
+  if (Notification.permission === 'denied') return <p className="tech-astuce">🔕 Notifications bloquées : Réglages du téléphone → Notifications → {CAL ? 'EH Calibreur' : 'EH Technicien'} (ou le navigateur) → Autoriser, puis rouvrez l’app. {repli}</p>
   return (
     <div>
       <button type="button" className="btn saisie-notif" disabled={etatN === 'busy'} onClick={async () => {

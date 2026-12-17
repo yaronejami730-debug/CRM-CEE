@@ -47,7 +47,7 @@ export async function envoyerPush(env: (k: string) => string, url: string, H: Re
   if (!abos.length) return 0
   let n = 0
   try {
-    const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${env('BREVO_SENDER_EMAIL') || 'contact@express-parebrise.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
+    const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${env('BREVO_SENDER_EMAIL') || 'contact@eco-habitat.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
     const texte = JSON.stringify(contenu)
     const morts: string[] = []
     await Promise.all(abos.map(async (x) => {
@@ -185,7 +185,7 @@ export async function alerteTest(env: (k: string) => string, url: string, H: Rec
   let push = 0, detail = !s.ok ? 'base non prête (SQL 80)' : !cles ? 'clés absentes' : !abos.length ? 'aucun téléphone abonné' : ''
   if (cles && abos.length) {
     try {
-      const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${sender || 'contact@express-parebrise.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
+      const serveur = await webpush.ApplicationServer.new({ contactInformation: `mailto:${sender || 'contact@eco-habitat.fr'}`, vapidKeys: await webpush.importVapidKeys(lireCles(cles), { extractable: false }) })
       const contenu = JSON.stringify({ title: 'Eco Habitat', body: 'Notification test : tout fonctionne ✓', url: `/saisie/${jeton}/`, tag: 'test' })
       await Promise.all(abos.map(async (x) => {
         try { await serveur.subscribe({ endpoint: x.endpoint, keys: { p256dh: x.p256dh, auth: x.auth } }).pushTextMessage(contenu, { ttl: 600, urgency: webpush.Urgency.High }); push++ }

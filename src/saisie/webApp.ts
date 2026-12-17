@@ -14,7 +14,7 @@ export function preparerWebApp(): () => void {
   const ancien = lien?.getAttribute('href') ?? null
   if (lien) lien.setAttribute('href', 'manifest.webmanifest')
   else { const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l); ajouts.push(l) }
-  for (const [n, v] of [['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', 'EPB Dossiers'], ['apple-mobile-web-app-status-bar-style', 'default']]) {
+  for (const [n, v] of [['apple-mobile-web-app-capable', 'yes'], ['mobile-web-app-capable', 'yes'], ['apple-mobile-web-app-title', 'EH Dossiers'], ['apple-mobile-web-app-status-bar-style', 'default']]) {
     const m = document.createElement('meta'); m.name = n; m.content = v; document.head.appendChild(m); ajouts.push(m)
   }
   return () => { ajouts.forEach((x) => x.remove()); if (lien && ancien) lien.setAttribute('href', ancien) }

@@ -1652,7 +1652,7 @@ function Notifications({ token, session, vapid, simple }: { token: string; sessi
     setEtat('busy'); setErr('')
     try { const sub = await abonnerPush(vapid, REPLI_SAISIE); await appel({ action: 'abonner', token, session, sub }); setEtat('ok') } catch (e) { setErr((e as Error).message); setEtat('') }
   }
-  if (Notification.permission === 'denied') return <p className="tech-astuce">🔕 Notifications bloquées : Réglages du téléphone → Notifications → EPB Dossiers (ou le navigateur) → Autoriser, puis rouvrez l’app. {REPLI_SAISIE}</p>
+  if (Notification.permission === 'denied') return <p className="tech-astuce">🔕 Notifications bloquées : Réglages du téléphone → Notifications → EH Dossiers (ou le navigateur) → Autoriser, puis rouvrez l’app. {REPLI_SAISIE}</p>
   return <>
     <button type="button" className="btn saisie-notif" disabled={etat === 'busy'} onClick={() => void activer()}>🔔 {etat === 'busy' ? 'Activation…' : 'Activer les notifications'}</button>
     {err && <p className="error" role="alert">{err}</p>}
