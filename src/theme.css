@@ -3716,3 +3716,15 @@ button.mc-p{cursor:pointer}button.mc-p:hover{border-color:#D6D3D1}
 .qc-res.cat-modeste { background: #fff6dc; border-color: #e0a800; }
 .qc-res.cat-classique { background: #f2f2f2; }
 .qc-res.ko { background: #fdeaea; border-color: #d33; }
+
+/* 17/12/2026 (SQL 172) : étapes CEE après la pose */
+.etape.e-dossier_cee{background:#EFE5FD;color:#6D28D9}.ldl-dos.e-dossier_cee{background:#F7F1FE!important;--ec:#6D28D9;border-color:#E4D4FB}
+.etape.e-attente_paiement{background:#E3EDFF;color:#1D4ED8}.ldl-dos.e-attente_paiement{background:#F1F6FF!important;--ec:#1D4ED8;border-color:#CBDDFE}
+.etape.e-cofrac{background:#DDF5F3;color:#0F766E}.ldl-dos.e-cofrac{background:#EFFBFA!important;--ec:#0F766E;border-color:#BDEBE6}
+.sx-tuile.t-dossier_cee,.sx-ligne-e.e-dossier_cee{--bg:#F7F1FE;--c:#6D28D9;--bd:#E4D4FB}
+.sx-tuile.t-attente_paiement,.sx-ligne-e.e-attente_paiement{--bg:#F1F6FF;--c:#1D4ED8;--bd:#CBDDFE}
+.sx-tuile.t-cofrac,.sx-ligne-e.e-cofrac{--bg:#EFFBFA;--c:#0F766E;--bd:#BDEBE6}
+/* 17/12/2026 (SQL 173) : commande et pose de la PAC */
+.commande-pac .cp-grille{display:grid;grid-template-columns:1fr;gap:10px 14px;margin-bottom:10px}
+@media(min-width:700px){.commande-pac .cp-grille{grid-template-columns:1fr 1fr}}
+.commande-pac .row{display:flex;gap:12px;align-items:center}

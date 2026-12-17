@@ -18,7 +18,7 @@ describe('recherche d’un dossier sur le lien /saisie', () => {
     non('0799999999')
   })
   it('plaque avec ou sans tirets, numéro de dossier avec ou sans tirets', () => { oui('AB-123-CD'); oui('ab123cd'); oui('ab 123'); oui('D-26-0035'); oui('0035'); oui('d260035') })
-  it('véhicule, assureur, ville, code postal, étape', () => { oui('peugeot'); oui('308'); oui('maif'); oui('ris orangis'); oui('91130'); oui('réseau glace'); oui('envoyer'); non('renault') })
+  it('véhicule, assureur, ville, code postal, étape', () => { oui('peugeot'); oui('308'); oui('maif'); oui('ris orangis'); oui('91130'); oui('documents reçus'); oui('reçus'); non('renault') })
   it('plusieurs moyens mélangés : chaque mot doit se trouver quelque part', () => { oui('durand maif'); oui('léa peugeot 91130'); non('durand axa') })
   it('dossier presque vide : ne plante pas', () => { expect(correspond({}, 'léa')).toBe(false); expect(correspond({ client_nom: null, client_telephone: null }, '06')).toBe(false) })
 })

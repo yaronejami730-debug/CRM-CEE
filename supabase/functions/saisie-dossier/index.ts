@@ -867,6 +867,8 @@ Deno.serve(async (req) => {
       ...(s.vitrage ? { vitrage: s.vitrage } : {}), ...(s.plaque ? { plaque: s.plaque } : {}), ...(s.lieu ? { lieu_sinistre: s.lieu, lieu_sinistre_insee: s.lieu_insee } : {}), contexte_sinistre: s.circonstances, created_by: null,
       // CEE (SQL 171) : réponses de qualification, zone et catégorie de revenus calculée au barème
       qualif: s.qualif, zone_revenus: s.zone, categorie_revenus: resumeCee(s.qualif, s.zone).categorie,
+      // SQL 173 : télépro = nom du lien de saisie nominatif utilisé (vide pour le lien principal)
+      ...(lien.nom ? { telepro: lien.nom } : {}),
     }
     const creer = (corps: Record<string, unknown>) => fetch(`${url}/rest/v1/dossiers`, { method: 'POST', headers: { ...H, Prefer: 'return=representation' }, body: JSON.stringify(corps) })
     let r = await creer({ ...ligne, elements_endommages: s.elements })

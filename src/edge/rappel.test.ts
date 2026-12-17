@@ -65,7 +65,7 @@ describe('ringover : appels dans la messagerie', () => {
 import { texteChangement } from '../../supabase/functions/_shared/etapes'
 describe('changements notifiés', () => {
   it('texte', () => {
-    expect(texteChangement({ quoi: 'etape', avant: 'attente_documents', apres: 'attente_verif_rg' })).toBe('Étape : Attente documents → À envoyer à Réseau Glace')
+    expect(texteChangement({ quoi: 'etape', avant: 'attente_documents', apres: 'attente_verif_rg' })).toBe('Étape : Attente documents → Documents reçus')
     expect(texteChangement({ quoi: 'statut', avant: 'Planifié', apres: 'Posé' })).toBe('Statut : Planifié → Posé')
   })
 })

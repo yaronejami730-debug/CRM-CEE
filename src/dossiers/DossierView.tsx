@@ -30,6 +30,7 @@ import { useOutbox } from '../offline/hooks'
 import InfoReadOnly from './InfoReadOnly'
 import BandeauPrincipe from './BandeauPrincipe'
 import RdvEnTete from './RdvEnTete'
+import CommandePac from './CommandePac'
 import { paris } from '../../supabase/functions/_shared/moteur-rdv'
 import { flowChip, needsCalibrage } from '../dispatch/flow'
 import { missingForTech, missingText } from '../dispatch/missing'
@@ -312,6 +313,7 @@ function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: s
         {/* 25/11/2026 : plus de blocs à déplier, tout est à plat, dans l'ordre du parcours. Ancien « Rendez-vous et technicien » et « Suivi » retirés (anciens comptes) */}
         {tab === 'Infos' && isStaff && <div className="blocs">
           <section className="bloc" id="sec-sinistre"><h3>Le sinistre</h3><SinistreCRM d={d} onChange={refresh} /></section>
+          <section className="bloc" id="sec-commande"><h3>🔧 Commande et pose de la PAC</h3><CommandePac dossier={d} onChange={refresh} /></section>
           <section className="bloc" id="sec-appels"><h3>📞 Appels</h3>{!termine && <RappelCrm dossierId={d.id} email={d.client_email} />}<Appels dossierId={d.id} telephone={d.client_telephone} /></section>
           <section className="bloc" id="sec-infos"><h3>📋 Client, véhicule, assurance</h3><DossierForm dossier={d} techniciens={techniciens} calibreurs={calibreurs} onSave={save} /></section>
           <section className="bloc" id="sec-prix"><h3>📍 Lieu, météo et prix</h3><Suspense fallback={null}><RdvPanel dossier={d} onChange={refresh} /></Suspense></section>

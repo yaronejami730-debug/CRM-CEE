@@ -417,7 +417,7 @@ export default function SaisiePage() {
   const [nDos, setNDos] = useState(0)
   useEffect(() => {
     if (!session) return
-    const lireL = () => appel<{ dossiers: Ligne[] }>({ action: 'liste', token, session }).then((r) => { memo.set('liste', r.dossiers); setNDos(r.dossiers.filter((d) => rgAEnvoyer(d) || aAppeler(d)).length) }).catch(() => undefined)
+    const lireL = () => appel<{ dossiers: Ligne[] }>({ action: 'liste', token, session }).then((r) => { memo.set('liste', r.dossiers); setNDos(r.dossiers.filter(docsRecus).length) }).catch(() => undefined)
     void lireL(); const t = window.setInterval(() => { if (!document.hidden) void lireL() }, 120_000)
     return () => window.clearInterval(t)
   }, [token, session])
@@ -659,23 +659,21 @@ function CodeAcces({ token, longueur, onOk }: { token: string; longueur: number;
 // Filtres de la liste (26/11/2026) : où en est chaque client, dans les mots du bureau
 type Filtre = { cle: string; nom: string; aide: string; ic: string; ton: string; test: (d: Ligne, e?: EtatPieces) => boolean }
 const ouvert = (d: Ligne) => !['Annulé', 'Clos', 'Payé'].includes(d.statut)
-const accepte = (e: string) => e === 'acceptation' || e === 'signature' || e === 'intervention'
-const rgAEnvoyer = (d: Ligne) => ouvert(d) && etapeValide(d.etape_bureau) === 'attente_verif_rg'
-const aAppeler = (d: Ligne) => ouvert(d) && accepte(etapeValide(d.etape_bureau)) && !d.date_intervention
+const docsRecus = (d: Ligne) => ouvert(d) && etapeValide(d.etape_bureau) === 'attente_verif_rg'
+const a = (d: Ligne, ...cles: string[]) => cles.includes(etapeValide(d.etape_bureau))
 // 16/12/2026 (propriétaire : « des beaux filtres avec des beaux boutons ») : une tuile par étape, icône + couleur + nombre en gros
+// 17/12/2026 (Eco Habitat, SQL 172) : étapes du dossier CEE
 const FILTRES: Filtre[] = [
   { cle: '', nom: 'Tous', ic: '📁', ton: 'tous', aide: 'Tous les dossiers', test: () => true },
-  { cle: 'a_traiter', nom: 'À traiter', ic: '🔥', ton: 'attente_verif_rg', aide: 'Documents à envoyer à Réseau Glace + clients acceptés à appeler', test: (d) => rgAEnvoyer(d) || aAppeler(d) },
-  { cle: 'nouveaux', nom: 'Nouveaux', ic: '🆕', ton: 'nouveau', aide: 'Dossier créé, lien pas encore envoyé', test: (d) => ouvert(d) && etapeValide(d.etape_bureau) === 'nouveau' },
-  { cle: 'lien', nom: 'En attente docs', ic: '📄', ton: 'attente_documents', aide: 'Le client a reçu son lien mais n’a pas encore envoyé avis d’impôt + attestation', test: (d) => ouvert(d) && etapeValide(d.etape_bureau) === 'attente_documents' },
-  { cle: 'rg_complet', nom: 'Complet · à envoyer à RG', ic: '🟢', ton: 'intervention', aide: 'Tout est reçu (avis d’impôt, attestation, photos, kilométrage) : à envoyer à Réseau Glace', test: (d, e) => ouvert(d) && ETAPES_AVANT_RG.includes(etapeValide(d.etape_bureau)) && e?.pieces === 'complet' },
-  { cle: 'rg_a_envoyer', nom: 'À envoyer à Réseau Glace', ic: '📨', ton: 'attente_verif_rg', aide: 'Avis d’impôt + attestation reçues, pas encore chez Réseau Glace', test: rgAEnvoyer },
-  { cle: 'rg', nom: 'Chez Réseau Glace', ic: '🏢', ton: 'chez_rg', aide: 'Réseau Glace a le dossier, en attente de l’accord de l’assurance', test: (d) => ouvert(d) && etapeValide(d.etape_bureau) === 'chez_rg' },
-  { cle: 'complement', nom: 'Compléments demandés', ic: '❓', ton: 'complement', aide: 'L’assurance ou le client attend quelque chose', test: (d) => ouvert(d) && etapeValide(d.etape_bureau) === 'complement' },
-  { cle: 'a_appeler', nom: 'Acceptés · à appeler', ic: '📞', ton: 'acceptation', aide: 'L’assurance a accepté, aucune date d’intervention', test: aAppeler },
-  { cle: 'planifies', nom: 'Planifiés', ic: '📅', ton: 'intervention_planifiee', aide: 'Une date d’intervention est fixée', test: (d) => ouvert(d) && (['intervention_planifiee', 'intervention_en_cours'].includes(etapeValide(d.etape_bureau)) || (accepte(etapeValide(d.etape_bureau)) && !!d.date_intervention)) },
-  { cle: 'facturer', nom: 'À facturer', ic: '🧾', ton: 'attente_facturation', aide: 'Intervention faite, facturation de l’assurance', test: (d) => ouvert(d) && ['intervention_terminee', 'attente_facturation'].includes(etapeValide(d.etape_bureau)) },
-  { cle: 'paye', nom: 'Terminé · payé', ic: '✅', ton: 'termine_paye', aide: 'L’assurance nous a payés (encaissé)', test: (d) => etapeValide(d.etape_bureau) === 'termine_paye' },
+  { cle: 'a_traiter', nom: 'À traiter', ic: '🔥', ton: 'attente_verif_rg', aide: 'Documents reçus : rappeler le client et fixer la date de pose', test: docsRecus },
+  { cle: 'nouveaux', nom: 'Nouveaux', ic: '🆕', ton: 'nouveau', aide: 'Dossier créé, lien pas encore envoyé', test: (d) => ouvert(d) && a(d, 'nouveau') },
+  { cle: 'lien', nom: 'Attente documents', ic: '📄', ton: 'attente_documents', aide: 'Le client a reçu son lien mais n’a pas encore tout envoyé', test: (d) => ouvert(d) && a(d, 'attente_documents') },
+  { cle: 'planifies', nom: 'Pose planifiée', ic: '📅', ton: 'intervention_planifiee', aide: 'Date de pose fixée', test: (d) => ouvert(d) && a(d, 'intervention_planifiee', 'intervention_en_cours') },
+  { cle: 'posees', nom: 'Pose réalisée', ic: '🔧', ton: 'intervention_terminee', aide: 'PAC posée : dossier administratif à envoyer au CEE', test: (d) => a(d, 'intervention_terminee') },
+  { cle: 'cee', nom: 'Envoyé au CEE', ic: '📨', ton: 'dossier_cee', aide: 'Dossier administratif envoyé au CEE', test: (d) => a(d, 'dossier_cee') },
+  { cle: 'paiement', nom: 'Attente paiement', ic: '💶', ton: 'attente_paiement', aide: 'En attente de l’argent du CEE', test: (d) => a(d, 'attente_paiement') },
+  { cle: 'cofrac', nom: 'Contrôle Cofrac', ic: '🔍', ton: 'cofrac', aide: 'Contrôle Cofrac à valider', test: (d) => a(d, 'cofrac') },
+  { cle: 'paye', nom: 'Terminé', ic: '✅', ton: 'termine_paye', aide: 'Cofrac validé, dossier payé', test: (d) => a(d, 'termine_paye') },
 ]
 
 // 09/12/2026 (demande du propriétaire : « ça devrait être des filtres, pas des notifications ») : où en sont les pièces du client.
@@ -1968,11 +1966,11 @@ function Dashboard({ token, session, onOuvrir, vapid, aller }: { token: string; 
     return () => window.clearInterval(t)
   }, [token, session])
   const filtre = (cle: string) => { memo.set('filtre', cle); aller('dossiers') }
-  const nRg = liste?.filter(rgAEnvoyer).length ?? null, nAppel = liste?.filter(aAppeler).length ?? null
+  const nRg = liste?.filter(docsRecus).length ?? null, nAppel = liste?.filter((d) => a(d, 'intervention_terminee')).length ?? null
   const taches = [
     { n: st?.leads_a_traiter ?? null, ic: <Megaphone />, titre: 'Leads à appeler', aide: 'Nouveaux contacts des pubs', go: () => aller('leads'), chaud: true },
-    { n: nRg, ic: <Send />, titre: 'Dossiers à envoyer à Réseau Glace', aide: 'Avis d’impôt + attestation reçues', go: () => filtre('rg_a_envoyer') },
-    { n: nAppel, ic: <Phone />, titre: 'Clients acceptés à appeler', aide: 'Fixer la date de pose', go: () => filtre('a_appeler') },
+    { n: nRg, ic: <Send />, titre: 'Documents reçus : appeler le client', aide: 'Annoncer la bonne nouvelle et fixer la date de pose', go: () => filtre('a_traiter') },
+    { n: nAppel, ic: <Phone />, titre: 'Poses réalisées : dossier CEE à envoyer', aide: 'Envoyer le dossier administratif au CEE', go: () => filtre('posees') },
     { n: st?.interventions_auj ?? null, ic: <Wrench />, titre: 'Poses aujourd’hui', aide: 'Voir l’agenda', go: () => aller('agenda') },
   ]
   const rien = taches.every((t) => t.n === 0)

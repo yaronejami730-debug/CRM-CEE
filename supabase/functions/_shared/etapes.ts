@@ -2,27 +2,17 @@
 // (Nouveau → Planifié → Posé → Clos), que la pose fait avancer seule. Changé à la main depuis le lien /saisie ou le CRM (dossiers.etape_bureau).
 // Miroir de la contrainte de supabase/82_etape_bureau.sql : toute modification se fait des deux côtés.
 export const ETAPES_BUREAU = [
-  { cle: 'nouveau', nom: 'Nouveau', aide: 'Dossier créé' },
-  { cle: 'attente_documents', nom: 'Attente documents', aide: 'Le client doit envoyer ses pièces' },
-  // 26/11/2026 (SQL 115) : l'étape « Documents reçus · à vérifier » est supprimée : avis d’impôt + attestation → Instruction Réseau Glace
-  // 28/11/2026 : l'étape est coupée en deux. « À envoyer » : pièces reçues, Réseau Glace ne nous a encore rien écrit sur ce dossier ;
-  // « Chez Réseau Glace » : automatique dès le 1er e-mail de Réseau Glace sur ce dossier (plaque, nom ou n° Réseau Glace).
-  { cle: 'attente_verif_rg', nom: 'À envoyer à Réseau Glace', aide: 'Avis d’impôt + attestation reçues : créer le dossier sur Réseau Glace' },
-  { cle: 'chez_rg', nom: 'Chez Réseau Glace', aide: 'Réseau Glace a le dossier : en attente de l’accord de l’assurance' },
-  // 26/11/2026 (SQL 116) : à la main, quand ça bloque entre Réseau Glace et l'accord de l'assurance
-  { cle: 'complement', nom: 'Compléments demandés', aide: 'L’assurance demande une pièce ou une info en plus, ou le client attend une réponse (le cadeau…)' },
-  { cle: 'acceptation', nom: 'Acceptation assurance', aide: 'Appeler le client' },
-  { cle: 'signature', nom: 'Faire signer les documents', aide: 'Documents à faire signer au client' },
-  { cle: 'intervention', nom: 'Organiser l’intervention', aide: 'Donner une date d’intervention au client' },
-  // 26/11/2026 (SQL 114) : automatique quand le rendez-vous est confirmé des deux côtés (technicien + date + heure)
-  { cle: 'intervention_planifiee', nom: 'Intervention planifiée', aide: 'Rendez-vous confirmé par le technicien et par le bureau' },
-  // 25/11/2026 : automatiques (SQL 99) : le jour J, à la fin, le lendemain
-  { cle: 'intervention_en_cours', nom: 'Intervention en cours', aide: 'C’est le jour de l’intervention' },
-  { cle: 'intervention_terminee', nom: 'Intervention terminée', aide: 'Le technicien a fini' },
-  { cle: 'attente_facturation', nom: 'Attente facturation assurance', aide: 'Facturer l’assurance' },
-  // 16/12/2026 (propriétaire, SQL 161) : dernière étape, à la main : l'assurance nous a payés (encaissé). Rien à voir avec le paiement
-  // du technicien ni du calibreur, qui se suivent à part.
-  { cle: 'termine_paye', nom: 'Terminé · payé', aide: 'L’assurance nous a payés (encaissé). Technicien et calibreur se règlent à part.' },
+  // 17/12/2026 (Eco Habitat, SQL 172) : étapes du dossier CEE. Les clés internes des étapes automatiques sont gardées.
+  { cle: 'nouveau', nom: 'Nouveau dossier', aide: 'Dossier créé' },
+  { cle: 'attente_documents', nom: 'Attente documents', aide: 'Le client doit envoyer avis d’impôt, taxe foncière et carte d’identité' },
+  { cle: 'attente_verif_rg', nom: 'Documents reçus', aide: 'Rappeler le client le lendemain : annoncer la bonne nouvelle et fixer la date de pose' },
+  { cle: 'intervention_planifiee', nom: 'Pose planifiée', aide: 'Date de pose et poseur confirmés' },
+  { cle: 'intervention_en_cours', nom: 'Pose en cours', aide: 'C’est le jour de la pose' },
+  { cle: 'intervention_terminee', nom: 'Pose réalisée', aide: 'La pompe à chaleur est posée : préparer le dossier administratif' },
+  { cle: 'dossier_cee', nom: 'Dossier envoyé au CEE', aide: 'Dossier administratif envoyé à l’obligé / délégataire CEE' },
+  { cle: 'attente_paiement', nom: 'Attente paiement CEE', aide: 'En attente de la réception de l’argent' },
+  { cle: 'cofrac', nom: 'Contrôle Cofrac', aide: 'Contrôle Cofrac à valider' },
+  { cle: 'termine_paye', nom: 'Terminé', aide: 'Cofrac validé, dossier payé et clos' },
 ] as const
 export type EtapeBureau = (typeof ETAPES_BUREAU)[number]['cle']
 export const estEtapeBureau = (x: unknown): x is EtapeBureau => typeof x === 'string' && ETAPES_BUREAU.some((e) => e.cle === x)
@@ -32,7 +22,8 @@ export const nomEtape = (x: string | null | undefined): string => ETAPES_BUREAU.
  *  gris = rien reçu · orange = il manque des documents · rouge = à vous de vérifier · violet = chez Réseauglass ·
  *  bleu = accord de l'assurance · turquoise = signature · vert = intervention à organiser. Classes CSS : .etape.e-<clé> (src/theme.css). */
 export const COULEUR_ETAPE: Record<EtapeBureau, string> = {
-  nouveau: 'gris', attente_documents: 'orange', attente_verif_rg: 'rouge', chez_rg: 'violet', complement: 'ambre', acceptation: 'bleu', signature: 'turquoise', intervention: 'vert', intervention_planifiee: 'indigo', intervention_en_cours: 'jaune', intervention_terminee: 'vert foncé', attente_facturation: 'ardoise', termine_paye: 'émeraude',
+  nouveau: 'gris', attente_documents: 'orange', attente_verif_rg: 'rouge', intervention_planifiee: 'indigo', intervention_en_cours: 'jaune', intervention_terminee: 'vert foncé',
+  dossier_cee: 'violet', attente_paiement: 'bleu', cofrac: 'turquoise', termine_paye: 'émeraude',
 }
 export const etapeValide = (x: string | null | undefined): EtapeBureau => (estEtapeBureau(x) ? x : 'nouveau')
 /** Rang de l'étape (1 à 7), affiché devant son nom */

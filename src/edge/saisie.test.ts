@@ -120,7 +120,7 @@ describe('suivi du bureau (étape du dossier, changée depuis le lien)', () => {
   const ID = '00000000-0000-4000-8000-000000000001'
   const e = (etape: unknown) => parseRequete(JSON.stringify({ action: 'etape', token: T, session: `${Date.now() + 1000}.${'a'.repeat(64)}`, id: ID, etape }), NOW)
   it('les étapes de la liste sont acceptées, rien d’autre (plus « attente_verif » depuis le 26/11/2026)', () => {
-    for (const x of ['nouveau', 'attente_documents', 'attente_verif_rg', 'acceptation', 'signature', 'intervention', 'intervention_planifiee']) expect(e(x)).toMatchObject({ ok: true, req: { action: 'etape', id: ID, etape: x } })
+    for (const x of ['nouveau', 'attente_documents', 'attente_verif_rg', 'intervention_planifiee', 'dossier_cee', 'attente_paiement', 'cofrac', 'termine_paye']) expect(e(x)).toMatchObject({ ok: true, req: { action: 'etape', id: ID, etape: x } })
     expect(e('attente_verif').ok).toBe(false)
     expect(e('Clos').ok).toBe(false)
     expect(e("nouveau'; drop table dossiers").ok).toBe(false)
