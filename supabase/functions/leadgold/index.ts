@@ -1,5 +1,5 @@
 // LeadGold, option 1 (28/11/2026) : LeadGold nous envoie chaque demande dès qu'elle arrive (webhook).
-// Adresse : POST https://gbzzhhdoxynjwwpxzvff.supabase.co/functions/v1/leadgold   (déployée avec --no-verify-jwt)
+// Adresse : POST https://ohaoqsacpizcvozxjfvh.supabase.co/functions/v1/leadgold   (déployée avec --no-verify-jwt)
 // Preuve que ça vient d'eux : en-tête X-LeadGold-Secret = secret LEADGOLD_WEBHOOK_SECRET (donné par LeadGold).
 // Corps : { evenement: "demande.creee", test: bool, demande: {...} }. L'envoi de test est accepté et ignoré.
 // L'option 2 (récupération chaque minute, fonction rappels) reste en filet de sécurité : jamais de doublon.

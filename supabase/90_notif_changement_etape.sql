@@ -20,7 +20,7 @@ revoke all on public.dossier_changements from anon, authenticated;
 
 -- Adresse de la fonction « rappels », gardée par schedule_rappels (déjà planifiée : complétée ci-dessous)
 alter table public.rappels_reglage add column if not exists url text;
-update public.rappels_reglage set url = 'https://gbzzhhdoxynjwwpxzvff.supabase.co/functions/v1/rappels' where id and url is null
+update public.rappels_reglage set url = 'https://ohaoqsacpizcvozxjfvh.supabase.co/functions/v1/rappels' where id and url is null
   and exists (select 1 from pg_roles where rolname = 'service_role');
 
 create or replace function public.dossier_changement_noter() returns trigger

@@ -15,7 +15,7 @@
     },
     {
       "source": "/api/leadgold",
-      "destination": "https://gbzzhhdoxynjwwpxzvff.supabase.co/functions/v1/leadgold"
+      "destination": "https://ohaoqsacpizcvozxjfvh.supabase.co/functions/v1/leadgold"
     },
     {
       "source": "/calibreur/:jeton/manifest.webmanifest",
