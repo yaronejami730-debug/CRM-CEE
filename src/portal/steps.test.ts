@@ -13,7 +13,7 @@ const AVIS = slot('cl_carte_grise', 1), TAXE = slot('cl_memo_assurance', 1), CNI
 describe('parcours CEE', () => {
   it('ordre des écrans et pièces attendues', () => {
     expect(STEP_ORDER).toEqual(['avis_impot', 'taxe_fonciere', 'identite', 'adresse', 'recap'])
-    expect(STEP_SLOT).toEqual({ avis_impot: 'cl_carte_grise', taxe_fonciere: 'cl_memo_assurance', identite: 'cl_identite' })
+    expect(STEP_SLOT).toEqual({ avis_impot: 'cl_carte_grise', taxe_fonciere: 'cl_memo_assurance', identite: 'cl_identite', radiateurs: 'cl_bris_1', chauffage: 'cl_bris_2', ballon: 'cl_bris_3' })
     expect(STEP_NUMBER.recap).toBe(4)
   })
   it('étape de départ déduite de l’état serveur', () => {

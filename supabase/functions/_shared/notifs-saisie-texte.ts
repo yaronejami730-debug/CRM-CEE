@@ -94,10 +94,10 @@ export const notifDocsPasRecus = (ids: string[]): NotifSaisie => ({ titre: `⚪ 
 export const notifLienOuvert = (dossierId: string, nom: string): NotifSaisie => ({ titre: '⚪ Lien ouvert', corps: `${nom} vient d’ouvrir son lien`, icon: '/notif/lien.png', page: pageDossier(dossierId, 'pieces'), tag: `lien-${dossierId}` })
 export const notifDocument = (dossierId: string, nom: string, quoi: string[]): NotifSaisie => ({ titre: '🔵 Document reçu', corps: `${nom} · ${quoi.join(', ')}`, icon: '/notif/document.png', page: pageDossier(dossierId, 'pieces'), tag: `doc-${dossierId}` })
 /** 12/12/2026 : 📨 dossier prêt pour Réseau Glace (avis d’impôt + attestation, ou complet), pas encore envoyé. Une fois par palier et par dossier. */
-export const notifPretRG = (dossierId: string, nom: string, estComplet: boolean): NotifSaisie => ({ titre: estComplet ? '📨 Dossier complet : à envoyer à Réseau Glace' : '📨 À envoyer à Réseau Glace',
-  corps: `${nom} · ${estComplet ? 'avis d’impôt, attestation, photos et kilométrage reçus' : 'avis d’impôt + attestation reçues'}`, icon: '/notif/document.png', page: pageDossier(dossierId, 'rg'), tag: `rg-${dossierId}` })
-export const notifPhotosManquantes = (dossierId: string, nom: string, manquantes: string[]): NotifSaisie => ({ titre: '🔵 Photos manquantes', corps: `${nom} · ${manquantes.join(', ')}`, icon: '/notif/document.png', page: pageDossier(dossierId, 'pieces'), tag: `photos-${dossierId}` })
-export const notifInterventionDemain = (dossierId: string, nom: string, date: string, heure: string | null): NotifSaisie => ({ titre: '🔵 Intervention prévue demain', corps: `${nom} · ${interventionFr(date, heure)}`, icon: '/notif/intervention.png', page: pageDossier(dossierId), tag: `intervention-${dossierId}` })
+export const notifPretRG = (dossierId: string, nom: string, estComplet: boolean): NotifSaisie => ({ titre: estComplet ? '🟢 Dossier complet : rappeler le client pour la pose' : '🟡 Avis d’impôt + taxe foncière reçus',
+  corps: `${nom} · ${estComplet ? 'avis d’impôt, taxe foncière et carte d’identité reçus' : 'il manque la carte d’identité'}`, icon: '/notif/document.png', page: pageDossier(dossierId, 'rg'), tag: `rg-${dossierId}` })
+export const notifPhotosManquantes = (dossierId: string, nom: string, manquantes: string[]): NotifSaisie => ({ titre: '🔵 Documents manquants', corps: `${nom} · ${manquantes.join(', ')}`, icon: '/notif/document.png', page: pageDossier(dossierId, 'pieces'), tag: `photos-${dossierId}` })
+export const notifInterventionDemain = (dossierId: string, nom: string, date: string, heure: string | null): NotifSaisie => ({ titre: '🔧 Pose prévue demain', corps: `${nom} · ${interventionFr(date, heure)}`, icon: '/notif/intervention.png', page: pageDossier(dossierId), tag: `intervention-${dossierId}` })
 /** Message : l'auteur est le client → « Sophie Martin : … » ; sinon « Sophie Martin · Mehdi : … » (on sait toujours de quel dossier il s'agit) */
 export function notifMessage(o: { dossierId: string; client: string; auteur: string | null; deClient: boolean; texte: string; id?: string | number }): NotifSaisie {
   const qui = o.deClient || !o.auteur?.trim() ? o.client : `${o.client} · ${o.auteur.trim()}`
@@ -106,16 +106,13 @@ export function notifMessage(o: { dossierId: string; client: string; auteur: str
 // TODO (09/12/2026) : 🟣 notification violette « démarche du client auprès de son assureur, pas encore de confirmation de Réseau Glace » :
 // sera spécifiée plus tard par le propriétaire (icône /notif/pas-precomplet.png disponible). Ne rien envoyer en attendant.
 
-// ===== Pièces du client =====
-// Pièces exigées du client (même liste que le portail : client-portal/lib.ts REQUIRED_SLOTS) :
-//   avis d’impôt (cl_carte_grise ou document carte_grise_client), attestation (cl_memo_assurance ou attestation_client),
-//   photos : cl_bris_2 gros plan de l'impact, cl_bris_3 kilométrage (compteur), cl_bris_1 voiture de face plaque visible.
-// « Pré-complet » = avis d’impôt + attestation reçues. « Complet » = pré-complet + kilométrage + les 2 photos.
-export const PHOTOS_CLIENT: { slot: string; nom: string }[] = [
-  { slot: 'cl_bris_2', nom: 'gros plan de l’impact' }, { slot: 'cl_bris_3', nom: 'kilométrage' }, { slot: 'cl_bris_1', nom: 'plan large' },   // 09/12/2026 : neutre (pare-brise, vitre, custode, lunette…)
-]
-export const SLOTS_EXIGES = ['cl_carte_grise', 'cl_memo_assurance', ...PHOTOS_CLIENT.map((p) => p.slot)]
-const DOC_SLOT: Record<string, string> = { carte_grise_client: 'cl_carte_grise', carte_grise: 'cl_carte_grise', attestation_client: 'cl_memo_assurance', attestation: 'cl_memo_assurance' }
+// ===== Pièces du client (17/12/2026, Eco Habitat / CEE) =====
+// Pièces exigées (même liste que le portail : client-portal/lib.ts REQUIRED_SLOTS) : avis d’impôt (cl_carte_grise / carte_grise_client),
+// taxe foncière (cl_memo_assurance / attestation_client), carte d’identité (cl_identite / identite_client). Plus de photos du véhicule.
+// « Pré-complet » = avis d’impôt + taxe foncière (on peut déjà classer le foyer). « Complet » = les 3 pièces.
+export const PHOTOS_CLIENT: { slot: string; nom: string }[] = [{ slot: 'cl_identite', nom: 'carte d’identité' }]
+export const SLOTS_EXIGES = ['cl_carte_grise', 'cl_memo_assurance', 'cl_identite']
+const DOC_SLOT: Record<string, string> = { carte_grise_client: 'cl_carte_grise', carte_grise: 'cl_carte_grise', attestation_client: 'cl_memo_assurance', attestation: 'cl_memo_assurance', identite_client: 'cl_identite' }
 /** Les pièces reçues d'un dossier, à partir des photos du client et des documents */
 export function piecesRecues(photos: { step_key: string }[], docs: { kind: string }[]): Set<string> {
   const s = new Set<string>(photos.map((p) => p.step_key))
@@ -124,14 +121,20 @@ export function piecesRecues(photos: { step_key: string }[], docs: { kind: strin
 }
 export const precomplet = (r: Set<string>) => r.has('cl_carte_grise') && r.has('cl_memo_assurance')
 export const complet = (r: Set<string>) => SLOTS_EXIGES.every((s) => r.has(s))
-export const photosManquantes = (r: Set<string>) => PHOTOS_CLIENT.filter((p) => !r.has(p.slot)).map((p) => p.nom)
+/** Pièces encore attendues (noms lisibles) */
+export const photosManquantes = (r: Set<string>) => [['cl_carte_grise', 'avis d’impôt'], ['cl_memo_assurance', 'taxe foncière'], ['cl_identite', 'carte d’identité']].filter(([k]) => !r.has(k)).map(([, n]) => n)
 
+const NOM_PHOTO_EQUIP: Record<string, string> = { cl_bris_1: 'photo des radiateurs', cl_bris_2: 'photo du chauffage', cl_bris_3: 'photo du ballon' }
 /** Événement de la file dossier_changements → la pièce reçue du client (null : pas une pièce du client) */
 export function pieceDuChangement(c: { quoi: string; avant: string | null; apres: string | null }): string | null {
-  if (c.quoi === 'document') return c.apres === 'carte_grise_client' ? 'avis d’impôt' : c.apres === 'attestation_client' ? 'assurance' : null
+  if (c.quoi === 'document') return c.apres === 'carte_grise_client' ? 'avis d’impôt' : c.apres === 'attestation_client' ? 'taxe foncière' : c.apres === 'identite_client' ? 'carte d’identité' : null
   if (c.quoi !== 'photo' || c.avant !== 'client') return null
-  const l = (c.apres ?? '').toLowerCase()   // libellés du portail (SQL 41) : « Avis d’impôt (client) », « Intérieur (client) » = kilométrage…
-  return l.startsWith('avis d’impôt') ? 'avis d’impôt' : l.startsWith('attestation') ? 'assurance' : l.startsWith('intérieur') || l.includes('kilom') ? 'kilométrage' : 'photos'
+  const l = (c.apres ?? '').toLowerCase()
+  if (l.startsWith('avis d’impôt')) return 'avis d’impôt'
+  if (l.includes('foncière') || l.startsWith('attestation')) return 'taxe foncière'
+  if (l.includes('identité')) return 'carte d’identité'
+  for (const [k, n] of Object.entries(NOM_PHOTO_EQUIP)) if (l.includes(k)) return n
+  return 'photo de l’équipement'
 }
 
 /** Lead jamais appelé ? (« Appeler » ou appui sur le numéro : call_count / last_call_at ; ou état changé) */

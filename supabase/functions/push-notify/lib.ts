@@ -35,11 +35,11 @@ export function quand(i: Pick<Info, 'date_intervention' | 'heure_intervention' |
 
 /** Messages courts, en français : ni nom du client ni adresse (l'écran de verrouillage du téléphone les afficherait). */
 export function buildMessages(kind: Kind, dossierId: string, i: Info, tokens: string[]): ExpoMessage[] {
-  const plaque = (i.plaque ?? '').trim() || 'véhicule'
+  const plaque = (i.commune ?? '').trim() || 'pose PAC'   // 17/12/2026 (CEE) : plus de plaque, la commune du logement
   // Message du bureau : jamais le texte dans la notification (écran de verrouillage), seulement la plaque
-  if (kind === 'message') return [...new Set(tokens)].map((to) => ({ to, title: `Message du bureau : ${plaque}`, body: 'Ouvre le dossier pour le lire.', sound: 'default', priority: 'high', channelId: 'interventions', data: { dossier_id: dossierId, kind } }))
-  const title = kind === 'proposition' ? `Nouveau rendez-vous proposé : ${plaque}` : kind === 'tech' ? `Nouvelle intervention : ${plaque}` : `Nouveau calibrage : ${plaque}`
-  const body = [kind === 'proposition' ? (i.commune ?? '') : [i.marque, i.modele].filter(Boolean).join(' '), quand(i), kind === 'proposition' && i.prix != null ? `${i.prix} €` : ''].filter(Boolean).join(' · ') || 'Ouvre l’application pour voir le détail.'
+  if (kind === 'message') return [...new Set(tokens)].map((to) => ({ to, title: `Message du bureau · ${plaque}`, body: 'Ouvre le dossier pour le lire.', sound: 'default', priority: 'high', channelId: 'interventions', data: { dossier_id: dossierId, kind } }))
+  const title = kind === 'proposition' ? `Nouveau rendez-vous proposé : ${plaque}` : kind === 'tech' ? `Nouvelle pose PAC : ${plaque}` : `Nouveau calibrage : ${plaque}`
+  const body = [kind === 'proposition' ? (i.commune ?? '') : 'Pompe à chaleur', quand(i), kind === 'proposition' && i.prix != null ? `${i.prix} €` : ''].filter(Boolean).join(' · ') || 'Ouvre l’application pour voir le détail.'
   return [...new Set(tokens)].map((to) => ({ to, title, body, sound: 'default', priority: 'high', channelId: 'interventions', data: { dossier_id: dossierId, kind } }))
 }
 

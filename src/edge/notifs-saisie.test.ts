@@ -56,19 +56,17 @@ describe('lead toujours pas appelé : une fois, 15 min après (lead de nuit : 9 
 })
 
 describe('pièces du client : pré-complet et complet', () => {
-  it('avis d’impôt + attestation = pré-complet ; + kilométrage + 2 photos = complet', () => {
-    const r = piecesRecues([{ step_key: 'cl_bris_2' }], [{ kind: 'carte_grise_client' }, { kind: 'attestation_client' }])
+  it('CEE : avis d’impôt + taxe foncière = pré-complet ; + carte d’identité = complet', () => {
+    const r = piecesRecues([], [{ kind: 'carte_grise_client' }, { kind: 'attestation_client' }])
     expect(precomplet(r)).toBe(true)
     expect(complet(r)).toBe(false)
-    expect(photosManquantes(r)).toEqual(['kilométrage', 'plan large'])
-    const t = piecesRecues([{ step_key: 'cl_carte_grise' }, { step_key: 'cl_memo_assurance' }, { step_key: 'cl_bris_1' }, { step_key: 'cl_bris_2' }, { step_key: 'cl_bris_3' }], [])
-    expect(complet(t)).toBe(true)
+    expect(photosManquantes(r)).toEqual(['carte d’identité'])
+    expect(complet(piecesRecues([], [{ kind: 'carte_grise_client' }, { kind: 'attestation_client' }, { kind: 'identite_client' }]))).toBe(true)
   })
   it('événement de la file → pièce reçue', () => {
     expect(pieceDuChangement({ quoi: 'document', avant: null, apres: 'carte_grise_client' })).toBe('avis d’impôt')
-    expect(pieceDuChangement({ quoi: 'document', avant: null, apres: 'attestation_client' })).toBe('assurance')
-    expect(pieceDuChangement({ quoi: 'photo', avant: 'client', apres: 'Intérieur (client)' })).toBe('kilométrage')
-    expect(pieceDuChangement({ quoi: 'photo', avant: 'client', apres: 'Gros plan de l\'impact (client)' })).toBe('photos')
+    expect(pieceDuChangement({ quoi: 'document', avant: null, apres: 'attestation_client' })).toBe('taxe foncière')
+    expect(pieceDuChangement({ quoi: 'document', avant: null, apres: 'identite_client' })).toBe('carte d’identité')
     expect(pieceDuChangement({ quoi: 'photo', avant: 'technicien', apres: 'Avant' })).toBeNull()
   })
 })

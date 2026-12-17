@@ -76,7 +76,7 @@ export async function dossiersEnAttente(url: string, H: Hd, now: Date): Promise<
   const [ds, ph, docs] = await Promise.all([
     lire<{ id: string; client_prenom: string | null; client_nom: string | null; numero: string | null }>(url, H, `dossiers?id=in.(${liste})&purged_at=is.null&statut=in.(${statuts})&select=id,client_prenom,client_nom,numero&order=created_at.desc`),
     lire<{ dossier_id: string; step_key: string; server_time: string | null }>(url, H, `photos?dossier_id=in.(${liste})&origine=eq.client&step_key=in.(${SLOTS_EXIGES.join(',')})&select=dossier_id,step_key,server_time&limit=5000`),
-    lire<{ dossier_id: string; kind: string; created_at: string | null }>(url, H, `dossier_documents?dossier_id=in.(${liste})&kind=in.(carte_grise_client,attestation_client,carte_grise,attestation)&select=dossier_id,kind,created_at&limit=5000`),
+    lire<{ dossier_id: string; kind: string; created_at: string | null }>(url, H, `dossier_documents?dossier_id=in.(${liste})&kind=in.(carte_grise_client,attestation_client,identite_client,carte_grise,attestation)&select=dossier_id,kind,created_at&limit=5000`),
   ])
   return ds.map((d) => {
     const p = ph.filter((x) => x.dossier_id === d.id), k = docs.filter((x) => x.dossier_id === d.id && x.kind.endsWith('_client'))

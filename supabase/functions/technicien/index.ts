@@ -443,8 +443,8 @@ Deno.serve(async (req) => {
         const c = await contactDe(d.tech_contact_id); if (!c) continue
         const qui = c.prenom ? `${c.prenom}, ` : ''
         const t = etape === 1
-          ? { titre: '📸 Pensez aux photos', corps: `${qui}n’oubliez pas les photos dans l’app : le constat (impact, compteur, plaque) puis avant, pendant et après la pose.` }
-          : { titre: '📸 Photos manquantes', corps: `${qui}il manque ${manque.length > 1 ? 'les photos' : 'la photo'} ${manque.map((ph) => LIB_PHASE[ph] ?? ph).join(', ')}. Ajoutez-${manque.length > 1 ? 'les' : 'la'} dans l’app.` }
+          ? { titre: '📸 Pensez à ConstApp', corps: `${qui}n’oubliez pas les photos horodatées dans ConstApp (Fidealis) : avant, pendant et après la pose.` }
+          : { titre: '📸 Photos ConstApp manquantes', corps: `${qui}il manque ${manque.length > 1 ? 'les photos' : 'la photo'} ${manque.map((ph) => LIB_PHASE[ph] ?? ph).join(', ')}. Ajoutez-${manque.length > 1 ? 'les' : 'la'} dans l’app.` }
         const noms = manque.map((ph) => LIB_PHASE[ph] ?? ph)
         await prevenirTech(c.id, d.id, t, () => '', (lien, i, prenom) => mailPhotosTech({ baseUrl: base, prenom, lien, i, manque: noms, relance: etape === 2 })).catch(() => undefined)
         rappelsPhotos++
