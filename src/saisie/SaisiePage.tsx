@@ -246,10 +246,10 @@ const attendreReseau = (ms: number) => new Promise<void>((ok) => {
   const vis = () => { if (!document.hidden) fin() }
   const t = window.setTimeout(fin, ms); window.addEventListener('online', fin); document.addEventListener('visibilitychange', vis)
 })
-async function creerSansDoublon(token: string, session: string, a: Attente, info: (m: string) => void): Promise<{ numero: string; envoi: string } | { erreur: string; garder?: boolean }> {
+async function creerSansDoublon(token: string, session: string, a: Attente, info: (m: string) => void): Promise<{ numero: string; envoi: string; id?: string } | { erreur: string; garder?: boolean }> {
   for (let essai = 0; ; essai++) {
     try {
-      const r = await appel<{ numero: string; envoi: string }>({ action: 'create', token, session, site: a.site, cle: a.cle, saisie: a.saisie })
+      const r = await appel<{ numero: string; envoi: string; id?: string }>({ action: 'create', token, session, site: a.site, cle: a.cle, saisie: a.saisie })
       return r
     } catch (e) {
       const st = (e as { status?: number }).status ?? 0
@@ -353,7 +353,7 @@ export default function SaisiePage() {
   const [site, setSite] = useState('')   // leurre anti-robot, jamais affiché
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
-  const [fait, setFait] = useState<{ numero: string; envoi: string } | null>(null)
+  const [fait, setFait] = useState<{ numero: string; envoi: string; id?: string } | null>(null)
   const [lead, setLead] = useState<Lead | null>(null)   // dossier créé depuis un lead de pub
   const [comLead, setComLead] = useState('')   // 07/12/2026 : commentaire du lead, écrit dans la fenêtre « Créer le dossier »
   const [rappelModal, setRappelModal] = useState(false)   // 07/12/2026 : « Programmer un rappel » depuis la fenêtre
@@ -475,9 +475,9 @@ export default function SaisiePage() {
     if (leadId) { leadsCache = leadsCache.filter((x) => x.id !== leadId); window.dispatchEvent(new Event('saisie-leads')) }
     const qui = [att.saisie.prenom, att.saisie.nom].filter(Boolean).join(' ')
     if (att.depuisLead || vueRef.current !== 'nouveau') {
-      setAnnonce(`✅ Dossier ${r.numero ? `${r.numero} ` : ''}créé pour ${qui}. ${r.envoi === 'non envoyé' ? 'Le lien n’a pas pu partir : renvoyez-le depuis la fiche.' : r.envoi === 'email' ? 'Lien envoyé par e-mail.' : r.envoi === 'sms' ? 'Lien envoyé par SMS.' : 'Lien envoyé par SMS et e-mail.'}`)
+      setAnnonce(`✅ Dossier ${r.numero ? `${r.numero} ` : ''}créé pour ${qui}. ${r.envoi === 'manuel' || r.envoi === 'en cours' ? 'Envoyez le lien au client depuis sa fiche quand vous êtes prêt.' : r.envoi === 'non envoyé' ? 'Le lien n’a pas pu partir : renvoyez-le depuis la fiche.' : r.envoi === 'email' ? 'Lien envoyé par e-mail.' : r.envoi === 'sms' ? 'Lien envoyé par SMS.' : 'Lien envoyé par SMS et e-mail.'}`)
       vider(); allerRef.current('dossiers')
-    } else { setFait({ numero: r.numero, envoi: r.envoi }); window.scrollTo({ top: 0 }) }
+    } else { setFait({ numero: r.numero, envoi: r.envoi, id: 'id' in r ? r.id : undefined }); window.scrollTo({ top: 0 }) }
   }
 
   // 09/12/2026 (SQL 143) : rendez-vous de principe, depuis l'agenda.
@@ -603,12 +603,12 @@ export default function SaisiePage() {
       <div className="card step-card">
         <div className="done-head" role="status"><h1>Dossier enregistré ✓</h1></div>
         {fait.numero && <p className="done-date">Dossier {fait.numero}</p>}
-        <p className="done-text">{fait.envoi === 'en cours' ? <>Le lien de son espace part au client <b>par SMS et par e-mail</b> : il y envoie son avis d’impôt, son attestation et ses photos.</>
-          : fait.envoi === 'email+sms' ? <>Le client a reçu le lien de son espace <b>par SMS et par e-mail</b> pour envoyer son avis d’impôt, son attestation et ses photos.</>
+        <p className="done-text">{fait.envoi === 'manuel' || fait.envoi === 'en cours' ? <>Dossier enregistré. <b>Le lien n’est pas encore parti</b> : ouvrez la fiche du client et cliquez « Envoyer le lien » pour qu’il envoie son avis d’impôt, sa taxe foncière et sa carte d’identité.</>
+          : fait.envoi === 'email+sms' ? <>Le client a reçu le lien de son espace <b>par SMS et par e-mail</b> pour envoyer son avis d’impôt, sa taxe foncière et sa carte d’identité.</>
           : fait.envoi === 'non envoyé' ? <>Le dossier est enregistré, mais le lien n’a pas pu être envoyé au client : l’équipe Eco Habitat s’en occupe.</>
           : <>Le client a reçu le lien de son espace par {fait.envoi === 'email' ? 'e-mail' : 'SMS'}.</>}</p>
-        <p className="done-text muted small">L’équipe Eco Habitat prend le relais.</p>
-        <button type="button" className="btn primary" onClick={vider}>Nouveau dossier</button>
+        {fait.id && (fait.envoi === 'manuel' || fait.envoi === 'en cours') && <button type="button" className="btn primary" onClick={() => { const id = fait.id!; vider(); ouvrir(id) }}>📨 Ouvrir la fiche pour envoyer le lien</button>}
+        <button type="button" className={fait.id ? 'btn' : 'btn primary'} style={fait.id ? { marginTop: 8 } : undefined} onClick={vider}>Nouveau dossier</button>
         {lead ? <button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => { vider(); aller('leads') }}>Retour aux leads</button>
           : <button type="button" className="btn" style={{ marginTop: 8 }} onClick={() => aller('dossiers')}>Voir les dossiers</button>}
       </div>

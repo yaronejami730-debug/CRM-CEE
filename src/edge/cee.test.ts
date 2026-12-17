@@ -1,20 +1,22 @@
 import { describe, expect, it } from 'vitest'
 import { blocages, categorie, lireQualif, manquantes, plafond, QUALIF_VIDE, resume, zoneDe } from '../../supabase/functions/_shared/cee'
 
-describe('barème 2026', () => {
+describe('barème Anah 2025 (ancien barème)', () => {
   it('plafonds officiels, et personnes supplémentaires', () => {
-    expect(plafond('tres_modeste', 'idf', 1)).toBe(24031)
-    expect(plafond('tres_modeste', 'hors_idf', 4)).toBe(35676)
-    expect(plafond('modeste', 'hors_idf', 5)).toBe(52348)
-    expect(plafond('modeste', 'idf', 7)).toBe(68877 + 2 * 8663)
-    expect(plafond('tres_modeste', 'hors_idf', 6)).toBe(40835 + 5151)
+    expect(plafond('tres_modeste', 'idf', 1)).toBe(23768)
+    expect(plafond('tres_modeste', 'hors_idf', 4)).toBe(35285)
+    expect(plafond('modeste', 'hors_idf', 5)).toBe(51775)
+    expect(plafond('modeste', 'idf', 7)).toBe(68123 + 2 * 8568)
+    expect(plafond('intermediaire', 'hors_idf', 6)).toBe(73098 + 9254)
   })
-  it('catégorie : plafond inclus', () => {
-    expect(categorie(17363, 1, 'hors_idf')).toBe('tres_modeste')
-    expect(categorie(17364, 1, 'hors_idf')).toBe('modeste')
-    expect(categorie(22260, 1, 'hors_idf')).toBe('classique')
+  it('fiche : bleue, jaune, violette, rose (plafond inclus)', () => {
+    expect(categorie(17173, 1, 'hors_idf')).toBe('tres_modeste')
+    expect(categorie(17174, 1, 'hors_idf')).toBe('modeste')
+    expect(categorie(30844, 1, 'hors_idf')).toBe('intermediaire')
+    expect(categorie(30845, 1, 'hors_idf')).toBe('superieur')
     expect(categorie(30000, 3, 'idf')).toBe('tres_modeste')
     expect(categorie(45000, 3, 'idf')).toBe('modeste')
+    expect(categorie(60000, 3, 'idf')).toBe('intermediaire')
   })
   it('zone par code INSEE ou postal', () => {
     expect(zoneDe('93066')).toBe('idf')
@@ -38,6 +40,6 @@ describe('questions', () => {
   it('résumé avec catégorie', () => {
     const r = resume({ ...QUALIF_VIDE, rfr: 20000, nb_personnes: 2, chauffage: 'gaz' }, 'hors_idf')
     expect(r.categorie).toBe('tres_modeste')
-    expect(r.texte).toContain('Très modeste')
+    expect(r.texte).toContain('Fiche bleue')
   })
 })

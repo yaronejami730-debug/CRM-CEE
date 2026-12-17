@@ -1,41 +1,49 @@
 // Qualification CEE (pompe à chaleur, Coup de pouce Chauffage) : questions de la saisie, barème de revenus, catégorie du foyer.
 // Logique pure, partagée par la saisie (src/saisie), le CRM et la fonction saisie-dossier. Testée par vitest (src/edge/cee.test.ts).
 //
-// Barème : plafonds de ressources des ménages « très modestes » et « modestes », en vigueur depuis le 1er janvier 2026
-// (Anah / Coup de pouce Chauffage, ecologie.gouv.fr et service-public.gouv.fr F1328, relevés le 17/12/2026).
-// Revenu = somme des revenus fiscaux de référence (RFR) de tout le foyer. À METTRE À JOUR chaque 1er janvier.
+// Barème : plafonds de ressources Anah 2025 (« ancien barème », demandé par le propriétaire le 17/12/2026 en attendant le nouveau).
+// Source : Anah, plafonds applicables depuis le 1er janvier 2025 (relevés le 17/12/2026). Les 4 fiches :
+//   bleue = très modeste, jaune = modeste, violette = intermédiaire, rose = supérieur (au-dessus du plafond intermédiaire).
+// Revenu = somme des revenus fiscaux de référence (RFR) de tout le foyer. Changer le barème : remplacer BAREME et BAREME_VALIDITE.
 
 export type Zone = 'idf' | 'hors_idf'
-export type Categorie = 'tres_modeste' | 'modeste' | 'classique'
+export type Categorie = 'tres_modeste' | 'modeste' | 'intermediaire' | 'superieur'
+type Plafonnee = Exclude<Categorie, 'superieur'>
 
 /** Plafonds pour 1 à 5 personnes, puis montant par personne supplémentaire. */
-export const BAREME_2026: Record<Exclude<Categorie, 'classique'>, Record<Zone, { base: readonly [number, number, number, number, number]; plus: number }>> = {
+export const BAREME: Record<Plafonnee, Record<Zone, { base: readonly [number, number, number, number, number]; plus: number }>> = {
   tres_modeste: {
-    idf: { base: [24031, 35270, 42357, 49455, 56580], plus: 7116 },
-    hors_idf: { base: [17363, 25393, 30540, 35676, 40835], plus: 5151 },
+    idf: { base: [23768, 34884, 41893, 48914, 55961], plus: 7038 },
+    hors_idf: { base: [17173, 25115, 30206, 35285, 40388], plus: 5094 },
   },
   modeste: {
-    idf: { base: [29253, 42933, 51564, 60208, 68877], plus: 8663 },
-    hors_idf: { base: [22259, 32553, 39148, 45735, 52348], plus: 6598 },
+    idf: { base: [28933, 42463, 51000, 59549, 68123], plus: 8568 },
+    hors_idf: { base: [22015, 32197, 38719, 45234, 51775], plus: 6525 },
+  },
+  intermediaire: {
+    idf: { base: [40404, 59394, 71060, 83637, 95758], plus: 12122 },
+    hors_idf: { base: [30844, 45340, 54592, 63844, 73098], plus: 9254 },
   },
 }
-export const BAREME_VALIDITE = 'Plafonds en vigueur depuis le 1er janvier 2026'
+export const BAREME_VALIDITE = 'Barème Anah 2025 (ancien barème, en attendant le nouveau)'
 
 export const CATEGORIE_LABEL: Record<Categorie, string> = {
-  tres_modeste: 'Très modeste (bleu)', modeste: 'Modeste (jaune)', classique: 'Classique (au-dessus des plafonds)',
+  tres_modeste: 'Fiche bleue · très modeste', modeste: 'Fiche jaune · modeste', intermediaire: 'Fiche violette · intermédiaire', superieur: 'Fiche rose · supérieur',
 }
+export const CATEGORIE_COURT: Record<Categorie, string> = { tres_modeste: 'Bleue', modeste: 'Jaune', intermediaire: 'Violette', superieur: 'Rose' }
 
 /** Plafond d'une catégorie pour un foyer de n personnes (n ≥ 1). */
-export function plafond(cat: Exclude<Categorie, 'classique'>, zone: Zone, n: number): number {
-  const b = BAREME_2026[cat][zone], k = Math.max(1, Math.floor(n))
+export function plafond(cat: Plafonnee, zone: Zone, n: number): number {
+  const b = BAREME[cat][zone], k = Math.max(1, Math.floor(n))
   return k <= 5 ? b.base[k - 1]! : b.base[4] + (k - 5) * b.plus
 }
 
-/** Catégorie du foyer d'après le RFR (somme du foyer), le nombre de personnes et la zone. Un RFR égal au plafond reste dans la catégorie. */
+/** Fiche du foyer d'après le RFR (somme du foyer), le nombre de personnes et la zone. Un RFR égal au plafond reste dans la fiche. */
 export function categorie(rfr: number, n: number, zone: Zone): Categorie {
   if (rfr <= plafond('tres_modeste', zone, n)) return 'tres_modeste'
   if (rfr <= plafond('modeste', zone, n)) return 'modeste'
-  return 'classique'
+  if (rfr <= plafond('intermediaire', zone, n)) return 'intermediaire'
+  return 'superieur'
 }
 
 /** Île-de-France : départements 75, 77, 78, 91, 92, 93, 94, 95 (code INSEE de la commune ou code postal). */

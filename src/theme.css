@@ -3714,7 +3714,9 @@ button.mc-p{cursor:pointer}button.mc-p:hover{border-color:#D6D3D1}
 .qc-res p { margin: 2px 0; }
 .qc-res.cat-tres_modeste { background: #e8f0ff; border-color: #2f6fe0; }
 .qc-res.cat-modeste { background: #fff6dc; border-color: #e0a800; }
-.qc-res.cat-classique { background: #f2f2f2; }
+.qc-res.cat-intermediaire { background: #f3e8ff; border-color: #8b3fd9; }
+.qc-res.cat-superieur { background: #ffe4ef; border-color: #e0457b; }
+.qc-res .qc-fiche b { font-size: 1.15em; }
 .qc-res.ko { background: #fdeaea; border-color: #d33; }
 
 /* 17/12/2026 (SQL 172) : étapes CEE après la pose */

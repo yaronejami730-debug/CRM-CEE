@@ -893,22 +893,23 @@ Deno.serve(async (req) => {
       await fetch(`${url}/rest/v1/leads?id=eq.${s.lead_id}`, { method: 'PATCH', headers: { ...H, Prefer: 'return=minimal' }, body: JSON.stringify({ brouillon: null }) }).catch(() => undefined)
     }
 
-    // 2) Le lien du portail (unique, gardé chiffré) envoyé au client par e-mail et SMS. Un échec d'envoi n'annule jamais le dossier.
+    // 2) 17/12/2026 (Eco Habitat) : le lien du client NE part PLUS à la création. Il s'envoie à la main depuis la fiche du dossier
+    //    (bouton « Envoyer le lien », action « renvoyer »), quand le télépro le décide.
     const base = env('PORTAL_BASE_URL').replace(/\/+$/, ''), bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Eco Habitat'
-    const canal = await envoyerLien(dos.id, s.prenom, s.email, s.telephone)
+    const canal = 'non envoyé'
 
     // 3) Le bureau est prévenu
     // e-mail au bureau coupé le 26/11/2026 (notification « Nouveau dossier » seulement)
     const to = false as boolean ? env('LEAD_NOTIFY_EMAIL') || sender : ''
     if (bkey && sender && to) {
       const mail = mailBureau({ numero: dos.numero ?? '', client: `${s.prenom} ${s.nom}`, telephone: s.telephone, email: s.email, elements: s.elements.join(', '),
-        dateSinistre: CATEGORIE_LABEL[resumeCee(s.qualif, s.zone).categorie ?? 'classique'], envoi: canal === 'email+sms' ? 'envoyé par SMS et e-mail' : canal === 'non envoyé' ? 'NON envoyé : à envoyer depuis le CRM' : `envoyé par ${canal === 'email' ? 'e-mail' : 'SMS'} seulement`,
+        dateSinistre: (() => { const c = resumeCee(s.qualif, s.zone).categorie; return c ? CATEGORIE_LABEL[c] : 'Fiche à calculer' })(), envoi: canal === 'email+sms' ? 'envoyé par SMS et e-mail' : canal === 'non envoyé' ? 'NON envoyé : à envoyer depuis le CRM' : `envoyé par ${canal === 'email' ? 'e-mail' : 'SMS'} seulement`,
         crmUrl: `${base}/crm/dossiers/${dos.id}`, baseUrl: base })
       await fetch('https://api.brevo.com/v3/smtp/email', { method: 'POST', headers: { 'api-key': bkey, 'Content-Type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({ ...brevoEmailPayload({ senderName, senderEmail: sender, to, mail }), tags: ['saisie-formulaire'] }) }).catch(() => undefined)
     }
     })())
-    return json(req, 200, { ok: true, numero: dos.numero, id: dos.id, envoi: 'en cours' })
+    return json(req, 200, { ok: true, numero: dos.numero, id: dos.id, envoi: 'manuel' })
   } catch {
     console.log(JSON.stringify({ erreur: 'saisie' }))
     return json(req, 500, { error: 'Une erreur est survenue. Réessayez.' })

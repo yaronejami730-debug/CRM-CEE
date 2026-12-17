@@ -1,7 +1,7 @@
 // Questions de qualification CEE posées au téléphone par le télépro (17/12/2026), dans l'ordre de l'appel.
 // La catégorie de revenus s'affiche dès que le RFR, le nombre de personnes et la commune sont connus (barème 2026, supabase/functions/_shared/cee.ts).
 import { Choix, OuiNon } from '../ui/Choix'
-import { BAREME_VALIDITE, blocages, CATEGORIE_LABEL, CHAUFFAGES, plafond, RADIATEURS, resume, type Qualif, type Zone } from '../../supabase/functions/_shared/cee'
+import { BAREME_VALIDITE, blocages, categorie, CATEGORIE_LABEL, CHAUFFAGES, plafond, RADIATEURS, resume, type Qualif, type Zone } from '../../supabase/functions/_shared/cee'
 
 const num = (v: string): number | null => { const n = Number(v.replace(/\s/g, '').replace(',', '.')); return v.trim() && Number.isFinite(n) ? n : null }
 
@@ -53,8 +53,9 @@ export default function QualifCee({ q, zone, disabled, onChange }: { q: Qualif; 
 
       <div className={`qc-res${bl.length ? ' ko' : r.categorie ? ` cat-${r.categorie}` : ''}`} role="status" aria-live="polite">
         {bl.length > 0 && <p><b>⚠ Non éligible</b> : {bl.join(' ; ')}</p>}
-        {r.categorie ? <p><b>{CATEGORIE_LABEL[r.categorie]}</b>{zone && q.nb_personnes ? <span className="muted small"> · plafond très modeste {plafond('tres_modeste', zone, q.nb_personnes).toLocaleString('fr-FR')} €, modeste {plafond('modeste', zone, q.nb_personnes).toLocaleString('fr-FR')} € ({zone === 'idf' ? 'Île-de-France' : 'hors Île-de-France'})</span> : null}</p>
-          : <p className="muted small">Catégorie : renseignez la commune, le nombre de personnes et le RFR.</p>}
+        {r.categorie ? <p className="qc-fiche"><b>{CATEGORIE_LABEL[r.categorie]}</b>{zone && q.nb_personnes ? <span className="muted small"> · plafonds pour {q.nb_personnes} pers. ({zone === 'idf' ? 'Île-de-France' : 'hors Île-de-France'}) : bleue {plafond('tres_modeste', zone, q.nb_personnes).toLocaleString('fr-FR')} €, jaune {plafond('modeste', zone, q.nb_personnes).toLocaleString('fr-FR')} €, violette {plafond('intermediaire', zone, q.nb_personnes).toLocaleString('fr-FR')} €</span> : null}</p>
+          : q.rfr != null && q.nb_personnes ? <p className="qc-fiche"><b>Hors Île-de-France : {CATEGORIE_LABEL[categorie(q.rfr, q.nb_personnes, 'hors_idf')]}</b><br /><b>Île-de-France : {CATEGORIE_LABEL[categorie(q.rfr, q.nb_personnes, 'idf')]}</b><span className="muted small"> · renseignez la commune pour trancher</span></p>
+          : <p className="muted small">Fiche : renseignez le nombre de personnes et le RFR.</p>}
         <p className="muted small">{BAREME_VALIDITE}.</p>
       </div>
     </div>
