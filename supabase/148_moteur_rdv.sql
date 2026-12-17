@@ -11,7 +11,7 @@ create table if not exists public.rdv_moteur_reglages (
   updated_at timestamptz not null default now()
 );
 insert into public.rdv_moteur_reglages (id, duree_pose_min, tech_defaut, calib_defaut, defaut_jusqua)
-values (1, 90, '6957d770-2383-4fc7-a435-2d8a189b1450', '7752a0e1-a9c1-42c4-84d8-093a57d71520', '2027-02-09')
+values (1, 90, null, null, null)   -- CEE : techniciens par défaut à choisir dans le CRM
 on conflict (id) do nothing;
 alter table public.rdv_moteur_reglages enable row level security;
 drop policy if exists rdvr_lire on public.rdv_moteur_reglages;
