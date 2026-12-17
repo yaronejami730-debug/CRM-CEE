@@ -84,6 +84,29 @@ Deno.serve(async (req) => {
 
   /** Le lien du portail (UN seul par dossier, gardé chiffré) envoyé au client par e-mail ET SMS. Réutilise le lien actif (prolongé de 90 jours),
    *  sinon en crée un. Renvoie le canal (« email+sms », « email », « sms » ou « non envoyé »). Un échec d'envoi ne lève jamais d'erreur. */
+  // 17/12/2026 (Eco Habitat) : le lien du client, créé (ou repris s'il est encore valable) SANS l'envoyer : à copier dans WhatsApp / SMS
+  async function lienClient(dossierId: string): Promise<string> {
+    const base = env('PORTAL_BASE_URL').replace(/\/+$/, '')
+    const ring = parseKeyRing(env('DOC_ENCRYPTION_KEYS'), env('DOC_ENCRYPTION_KEY'))
+    const expires = new Date(Date.now() + TTL_JOURS * 86400_000)
+    let token = '', tokId = ''
+    const act = ring ? await fetch(`${url}/rest/v1/client_tokens?dossier_id=eq.${dossierId}&kind=eq.portail&revoked_at=is.null&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&token_chiffre=not.is.null&select=id,token_chiffre&order=created_at.desc&limit=1`, { headers: H }) : null
+    const row = act?.ok ? ((await act.json()) as { id: string; token_chiffre: string }[])[0] : undefined
+    if (row && ring) {
+      try { token = new TextDecoder().decode(await decryptBytes(ring, unb64(row.token_chiffre), `portail:${row.id}`)); tokId = row.id } catch { /* illisible : nouveau lien */ }
+    }
+    if (tokId) await fetch(`${url}/rest/v1/client_tokens?id=eq.${tokId}`, { method: 'PATCH', headers: H, body: JSON.stringify({ expires_at: expires.toISOString() }) })
+    else {
+      token = generateToken()
+      const tr = await fetch(`${url}/rest/v1/client_tokens`, { method: 'POST', headers: { ...H, Prefer: 'return=representation' }, body: JSON.stringify({ dossier_id: dossierId, token_hash: await sha256Hex(token), expires_at: expires.toISOString(), kind: 'portail' }) })
+      const tok = tr.ok ? ((await tr.json()) as { id: string }[])[0] : undefined
+      if (!tok) throw new Error('jeton')
+      tokId = tok.id
+      if (ring) await fetch(`${url}/rest/v1/client_tokens?id=eq.${tokId}`, { method: 'PATCH', headers: H, body: JSON.stringify({ token_chiffre: b64(await encryptBytes(ring, new TextEncoder().encode(token), `portail:${tokId}`)) }) })
+    }
+    const link = portalLink(base, token)
+    return link
+  }
   async function envoyerLien(dossierId: string, prenom: string, email: string | null, telephone: string | null, demande?: { message: string; sms: string }): Promise<string> {
     const base = env('PORTAL_BASE_URL').replace(/\/+$/, ''), bkey = env('BREVO_API_KEY'), sender = env('BREVO_SENDER_EMAIL'), senderName = env('BREVO_SENDER_NAME') || 'Eco Habitat'
     const ring = parseKeyRing(env('DOC_ENCRYPTION_KEYS'), env('DOC_ENCRYPTION_KEY'))
@@ -521,7 +544,7 @@ Deno.serve(async (req) => {
       return json(req, 200, { conversations })
     }
     // Fiche, messages, pièces : tout dossier du CRM non purgé
-    if (p.req.action === 'pose_infos' || p.req.action === 'pose' || p.req.action === 'constapp' || p.req.action === 'fiche' || p.req.action === 'resume' || p.req.action === 'messages' || p.req.action === 'ecrire' || p.req.action === 'annuler_message' || p.req.action === 'piece' || p.req.action === 'renvoyer' || p.req.action === 'etape' || p.req.action === 'circonstances' || p.req.action === 'calibrage' || p.req.action === 'rdv' || p.req.action === 'rappel' || p.req.action === 'rappel_annuler' || p.req.action === 'principe' || p.req.action === 'cadeau' || p.req.action === 'merci' || p.req.action === 'facturer' || p.req.action === 'cession' || p.req.action === 'cadeau_regle' || p.req.action === 'adresse_rdv' || p.req.action === 'souhaits' || p.req.action === 'lieu' || p.req.action === 'photos_client' || p.req.action === 'pieces' || p.req.action === 'avis') {
+    if (p.req.action === 'lien_client' || p.req.action === 'pose_infos' || p.req.action === 'pose' || p.req.action === 'constapp' || p.req.action === 'fiche' || p.req.action === 'resume' || p.req.action === 'messages' || p.req.action === 'ecrire' || p.req.action === 'annuler_message' || p.req.action === 'piece' || p.req.action === 'renvoyer' || p.req.action === 'etape' || p.req.action === 'circonstances' || p.req.action === 'calibrage' || p.req.action === 'rdv' || p.req.action === 'rappel' || p.req.action === 'rappel_annuler' || p.req.action === 'principe' || p.req.action === 'cadeau' || p.req.action === 'merci' || p.req.action === 'facturer' || p.req.action === 'cession' || p.req.action === 'cadeau_regle' || p.req.action === 'adresse_rdv' || p.req.action === 'souhaits' || p.req.action === 'lieu' || p.req.action === 'photos_client' || p.req.action === 'pieces' || p.req.action === 'avis') {
       const id = p.req.id
       if (p.req.action !== 'fiche' && p.req.action !== 'piece') {   // la fiche lit le dossier elle-même ; une pièce est lue avec son dossier_id (02/12/2026 : un aller-retour de moins)
         const a = await fetch(`${url}/rest/v1/dossiers?id=eq.${id}&purged_at=is.null&select=id&limit=1`, { headers: H })
@@ -533,7 +556,7 @@ Deno.serve(async (req) => {
       const lirePieces = async () => {
         const [ph, docs, rv] = await Promise.all([
           fetch(`${url}/rest/v1/photos?dossier_id=eq.${id}&origine=eq.client&select=id,step_key,server_time,device_time,capture_mode&order=server_time`, { headers: H }),
-          fetch(`${url}/rest/v1/dossier_documents?dossier_id=eq.${id}&kind=in.(attestation_client,carte_grise_client)&select=id,kind,mime,created_at&order=created_at`, { headers: H }),
+          fetch(`${url}/rest/v1/dossier_documents?dossier_id=eq.${id}&kind=in.(attestation_client,carte_grise_client,identite_client)&select=id,kind,mime,created_at&order=created_at`, { headers: H }),
           fetch(`${url}/rest/v1/client_photo_reviews?dossier_id=eq.${id}&created_at=gt.${encodeURIComponent(new Date(Date.now() - 30 * 86400_000).toISOString())}&select=slot,decision,message,created_at&order=created_at`, { headers: H }),
         ])
         const photos = ph.ok ? ((await ph.json()) as { id: string; step_key: string; server_time: string; device_time: string | null; capture_mode: string | null }[]) : []
@@ -551,11 +574,14 @@ Deno.serve(async (req) => {
         const dern = new Map<string, { slot: string; decision: string; message: string | null; created_at: string }>()
         for (const r of revues) dern.set(r.slot, r)
         const recuApres = (slot: string, t: string) => {
-          const kind = slot === 'cl_carte_grise' ? 'carte_grise_client' : slot === 'cl_memo_assurance' ? 'attestation_client' : ''
+          const kind = slot === 'cl_carte_grise' ? 'carte_grise_client' : slot === 'cl_memo_assurance' ? 'attestation_client' : slot === 'cl_identite' ? 'identite_client' : ''
           return [...photos.filter((x) => x.step_key === slot && x.server_time > t).map((x) => x.server_time), ...docsL.filter((x) => kind && x.kind === kind && x.created_at > t).map((x) => x.created_at)].sort()[0] ?? null
         }
         const demandes = [...dern.values()].filter((r) => r.decision === 'a_refaire').map((r) => ({ slot: r.slot, le: r.created_at, message: r.message, recu: recuApres(r.slot, r.created_at) }))
-        return { pieces, demandes }
+        // 17/12/2026 : photos de l'intervention (ConstApp / Fidealis : PDF horodaté et ZIP des photos), rangées par la fonction fidealis
+        const iv = await fetch(`${url}/rest/v1/dossier_documents?dossier_id=eq.${id}&path=like.*%2Fconstapp%2F*&select=id,label,mime,size,created_at&order=created_at.desc`, { headers: H }).catch(() => null)
+        const intervention = iv?.ok ? ((await iv.json()) as { id: string; label: string; mime: string; size: number | null; created_at: string }[]).map((x) => ({ ref: `doc:${x.id}`, label: x.label, mime: x.mime, taille: x.size, recu: x.created_at })) : []
+        return { pieces, demandes, intervention }
       }
       if (p.req.action === 'pieces') return json(req, 200, await lirePieces())
       // 02/12/2026 : « Laisser un avis Google » : e-mail seulement, envoyé pendant l'appel au client (dossier en attente de facturation)
@@ -679,6 +705,9 @@ Deno.serve(async (req) => {
         const r = await fetch(`${url}/rest/v1/dossiers?id=eq.${id}`, { method: 'PATCH', headers: { ...H, Prefer: 'return=minimal' }, body: JSON.stringify({ rdv_souhaits: p.req.souhaits.length ? p.req.souhaits : null }) })
         return r.ok ? json(req, 200, { ok: true }) : json(req, 502, { error: 'Dates non enregistrées. Réessayez.' })
       }
+      if (p.req.action === 'lien_client') {
+        try { return json(req, 200, { lien: await lienClient(id) }) } catch { return json(req, 502, { error: 'Lien impossible à créer. Réessayez.' }) }
+      }
       // 17/12/2026 (Eco Habitat) : la pose et ConstApp, réservés au lien CRM (menu complet) : les télépros ne fixent pas les poses
       if (p.req.action === 'pose_infos' || p.req.action === 'pose' || p.req.action === 'constapp') {
         if (!lienAcces || lienAcces.vues !== null || !lienAcces.nom) return json(req, 403, { error: 'Réservé au CRM.' })   // lien nominatif au menu complet (code CRM), pas le lien télépro principal
@@ -801,10 +830,10 @@ Deno.serve(async (req) => {
           if (row && !f?.ok) f = await fetch(`${url}/storage/v1/object/photos/${row.path_original}`, { headers: H })
           if (f?.ok) { octets = new Uint8Array(await f.arrayBuffer()); const ct = f.headers.get('content-type'); if (ct?.startsWith('image/')) mime = ct }
         } else {
-          const r = await fetch(`${url}/rest/v1/dossier_documents?id=eq.${ref.id}&dossier_id=eq.${id}&kind=in.(attestation_client,carte_grise_client)&select=id,path,bucket,enc,mime`, { headers: H })
+          const r = await fetch(`${url}/rest/v1/dossier_documents?id=eq.${ref.id}&dossier_id=eq.${id}&or=(kind.in.(attestation_client,carte_grise_client,identite_client),path.like.*%2Fconstapp%2F*)&select=id,path,bucket,enc,mime`, { headers: H })
           const row = r.ok ? ((await r.json()) as { id: string; path: string; bucket: string | null; enc: string | null; mime: string }[])[0] : undefined
           if (row) {
-            mime = row.mime === 'application/pdf' ? 'application/pdf' : 'image/jpeg'
+            mime = row.mime === 'application/pdf' || row.mime === 'application/zip' ? row.mime : 'image/jpeg'
             const f = await fetch(`${url}/storage/v1/object/${row.enc ? 'client-docs' : row.bucket || 'dossier-docs'}/${row.path}`, { headers: H })
             if (f.ok) {
               const brut = new Uint8Array(await f.arrayBuffer())
@@ -838,7 +867,7 @@ Deno.serve(async (req) => {
       if (t?.token_chiffre && ring && new Date(t.expires_at) > new Date()) {
         try { lien = portalLink(env('PORTAL_BASE_URL').replace(/\/+$/, ''), new TextDecoder().decode(await decryptBytes(ring, unb64(t.token_chiffre), `portail:${t.id}`))) } catch { /* lien illisible : non affiché */ }
       }
-      const { pieces, demandes } = await piecesP
+      const { pieces, demandes, intervention } = await piecesP
       const champs = ['qualif', 'zone_revenus', 'categorie_revenus', 'pac_modele', 'telepro', 'lead_source', 'merci_a_envoyer', 'merci_envoye_at', 'tech_done_at', 'cadeau_id', 'cadeau_nom', 'cadeau_choisi_at', 'cadeau_annonce_at', 'date_intervention', 'heure_intervention', 'acquis_at', 'id', 'numero', 'statut', 'created_at', 'client_prenom', 'client_nom', 'client_telephone', 'client_email', 'client_adresse', 'elements_endommages', 'contexte_sinistre',
         'date_sinistre', 'date_declaration', 'lieu_sinistre', 'date_intervention', 'heure_intervention', 'plaque', 'marque', 'modele', 'assureur', 'franchise',
         // 02/12/2026 : presque tout le CRM dans la fiche de la saisie
@@ -849,7 +878,7 @@ Deno.serve(async (req) => {
         'rdv_adresse', 'rdv_commune']
       const techId = typeof dos.tech_contact_id === 'string' ? dos.tech_contact_id : ''
       const tech = techId ? ((await fetch(`${url}/rest/v1/contacts?id=eq.${techId}&select=prenom,nom,entreprise,telephone`, { headers: H }).then((r) => (r.ok ? r.json() : [])).catch(() => [])) as { prenom: string | null; nom: string | null; entreprise: string | null; telephone: string | null }[])[0] : undefined
-      return json(req, 200, { technicien: tech ? { nom: tech.entreprise || [tech.prenom, tech.nom].filter(Boolean).join(' '), telephone: tech.telephone } : null, dossier: Object.fromEntries(champs.map((k) => [k, dos[k] ?? null])), lien, envoye: t?.sent_at ?? null, canal: t?.sent_channel ?? null, ouvert: t?.last_used_at ?? null, pieces, demandes, etape: typeof dos.etape_bureau === 'string' ? dos.etape_bureau : 'nouveau', rappels: await rappelsP, lien_suivi: await suiviP.then(([o, e]) => ({ premier: o[0]?.created_at ?? null, etape: e[0]?.detail ?? null, etape_at: e[0]?.created_at ?? null })) })
+      return json(req, 200, { technicien: tech ? { nom: tech.entreprise || [tech.prenom, tech.nom].filter(Boolean).join(' '), telephone: tech.telephone } : null, dossier: Object.fromEntries(champs.map((k) => [k, dos[k] ?? null])), lien, envoye: t?.sent_at ?? null, canal: t?.sent_channel ?? null, ouvert: t?.last_used_at ?? null, pieces, demandes, intervention, etape: typeof dos.etape_bureau === 'string' ? dos.etape_bureau : 'nouveau', rappels: await rappelsP, lien_suivi: await suiviP.then(([o, e]) => ({ premier: o[0]?.created_at ?? null, etape: e[0]?.detail ?? null, etape_at: e[0]?.created_at ?? null })) })
     }
     if (p.req.robot) return json(req, 200, { ok: true, numero: '' })   // leurre rempli : on ne dit rien
     const s = p.req.saisie

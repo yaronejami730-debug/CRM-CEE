@@ -6,25 +6,31 @@ import { aidePlanLarge, titreGrosPlan, titrePlanLarge, zoneDossier, type Zone } 
 
 // CRM Eco Habitat (17/12/2026, SQL 170) : 1 avis d'impôt → 2 taxe foncière → 3 carte d'identité → 4 adresse des travaux puis récapitulatif.
 // Clés de stockage conservées : cl_carte_grise = avis d'impôt, cl_memo_assurance = taxe foncière ; nouvelle : cl_identite.
-export type StepId = 'avis_impot' | 'taxe_fonciere' | 'identite' | 'adresse' | 'recap' | 'done'
+export type StepId = 'avis_impot' | 'taxe_fonciere' | 'identite' | 'radiateurs' | 'chauffage' | 'ballon' | 'adresse' | 'recap' | 'done'
 /** Ordre des écrans. */
 export const STEP_ORDER: readonly StepId[] = ['avis_impot', 'taxe_fonciere', 'identite', 'adresse', 'recap']
 /** Numéro affiché « Étape n sur 4 » (l'adresse et le récapitulatif forment l'étape 4). */
-export const STEP_NUMBER: Record<StepId, number> = { avis_impot: 1, taxe_fonciere: 2, identite: 3, adresse: 4, recap: 4, done: 4 }
+export const STEP_NUMBER: Record<StepId, number> = { avis_impot: 1, taxe_fonciere: 2, identite: 3, radiateurs: 4, chauffage: 4, ballon: 4, adresse: 4, recap: 4, done: 4 }
 export const STEP_TOTAL = 4
 /** Plus de photos du véhicule dans le parcours CEE (gardé vide pour les écrans qui l'importent encore). */
 export const PHOTO_STEPS: readonly { step: StepId; slot: string; key: ClientPhotoKey; n: number; optional: boolean }[] = []
 export const isOptionalStep = (_s: StepId) => false
 /** Pièce attendue à chaque étape. */
-export const STEP_SLOT: Partial<Record<StepId, string>> = { avis_impot: 'cl_carte_grise', taxe_fonciere: 'cl_memo_assurance', identite: 'cl_identite' }
+export const STEP_SLOT: Partial<Record<StepId, string>> = { avis_impot: 'cl_carte_grise', taxe_fonciere: 'cl_memo_assurance', identite: 'cl_identite', radiateurs: 'cl_bris_1', chauffage: 'cl_bris_2', ballon: 'cl_bris_3' }
+/** 17/12/2026 : photos de l'équipement, seulement quand le bureau les demande (facultatives, hors des 3 pièces obligatoires). */
+export const EQUIP_STEPS = ['radiateurs', 'chauffage', 'ballon'] as const
+export const isEquipStep = (s: StepId): s is (typeof EQUIP_STEPS)[number] => (EQUIP_STEPS as readonly string[]).includes(s)
 /** Pièces du client (toutes chiffrées, photo ou PDF). */
 export const DOC_STEPS = ['avis_impot', 'taxe_fonciere', 'identite'] as const
-export const DOC_INFO: Record<(typeof DOC_STEPS)[number], { titre: string; court: string; aide: string; bouton: string; plusTard: string }> = {
+export const DOC_INFO: Record<(typeof DOC_STEPS)[number] | (typeof EQUIP_STEPS)[number], { titre: string; court: string; aide: string; bouton: string; plusTard: string }> = {
+  radiateurs: { titre: 'Une photo de vos radiateurs', court: 'la photo des radiateurs', aide: 'Un radiateur en entier, bien éclairé, dans une pièce à vivre.', bouton: 'Photographier un radiateur', plusTard: 'Plus tard' },
+  chauffage: { titre: 'Une photo de votre chauffage actuel', court: 'la photo du chauffage', aide: 'Votre chaudière (ou appareil de chauffage) en entier, avec sa plaque si possible.', bouton: 'Photographier mon chauffage', plusTard: 'Plus tard' },
+  ballon: { titre: 'Une photo de votre ballon d’eau chaude', court: 'la photo du ballon', aide: 'Le ballon d’eau chaude en entier, avec son étiquette si possible.', bouton: 'Photographier mon ballon', plusTard: 'Plus tard' },
   avis_impot: { titre: 'Votre avis d’impôt', court: 'l’avis d’impôt', aide: 'Le dernier avis d’impôt sur le revenu, toutes les pages (le revenu fiscal de référence doit être lisible). En photo ou en PDF.', bouton: 'Photographier mon avis d’impôt', plusTard: 'Envoyer mon avis d’impôt plus tard' },
   taxe_fonciere: { titre: 'Votre taxe foncière', court: 'la taxe foncière', aide: 'Le dernier avis de taxe foncière du logement des travaux, en entier. En photo ou en PDF.', bouton: 'Photographier ma taxe foncière', plusTard: 'Envoyer ma taxe foncière plus tard' },
   identite: { titre: 'Votre carte d’identité', court: 'la carte d’identité', aide: 'Recto et verso, à plat, bien éclairée, les 4 coins visibles. Passeport accepté. Ajoutez le verso en deuxième photo.', bouton: 'Photographier ma carte d’identité', plusTard: 'Envoyer ma carte d’identité plus tard' },
 }
-export const isDocStep = (s: StepId): s is (typeof DOC_STEPS)[number] => (DOC_STEPS as readonly string[]).includes(s)
+export const isDocStep = (s: StepId): s is (typeof DOC_STEPS)[number] | (typeof EQUIP_STEPS)[number] => (DOC_STEPS as readonly string[]).includes(s) || isEquipStep(s)
 export const stepOfSlot = (slot: string): StepId | undefined => (Object.keys(STEP_SLOT) as StepId[]).find((k) => STEP_SLOT[k] === slot)
 export const isPhotoStep = (_s: StepId) => false
 export const EXTRA_SLOTS = ['cl_bris_4', 'cl_bris_5', 'cl_bris_6'] as const
@@ -38,7 +44,7 @@ export const slotRedo = (s: SlotState | undefined) => !!s && s.statut === 'a_ref
 export function stepDone(step: StepId, st: PortalState): boolean {
   const by = bySlot(st)
   switch (step) {
-    case 'avis_impot': case 'taxe_fonciere': case 'identite': return slotOk(by[STEP_SLOT[step]!])
+    case 'avis_impot': case 'taxe_fonciere': case 'identite': case 'radiateurs': case 'chauffage': case 'ballon': return slotOk(by[STEP_SLOT[step]!])
     case 'adresse': return !!st.renseigne?.adresse
     case 'recap': return DOC_STEPS.every((s) => stepDone(s, st))
     case 'done': return !!st.declared_at
@@ -56,7 +62,7 @@ export function startStep(st: PortalState): { step: StepId; redo?: string } {
 /** La première pièce « à refaire » dans l'ordre du parcours, sinon undefined. */
 export function firstRedo(st: PortalState): string | undefined {
   const by = bySlot(st)
-  for (const s of STEP_ORDER) { const slot = STEP_SLOT[s]; if (slot && slotRedo(by[slot])) return slot }
+  for (const s of [...STEP_ORDER, ...EQUIP_STEPS]) { const slot = STEP_SLOT[s]; if (slot && slotRedo(by[slot])) return slot }
   return undefined
 }
 /** Ce qui manque encore, dans l'ordre du parcours (l'adresse est recommandée mais ne bloque pas). */
@@ -67,6 +73,8 @@ export function missing(st: PortalState): string[] {
 }
 /** Étape suivante après « Continuer » / « plus tard » : on saute ce qui est déjà fait. */
 export function prochaineEtape(depuis: StepId, st: PortalState, _vues: ReadonlySet<StepId>): StepId {
+  // photo d'équipement demandée : la suivante encore « à refaire », sinon le récapitulatif
+  if (isEquipStep(depuis)) { const r = firstRedo(st); const s = r ? stepOfSlot(r) : undefined; return s && s !== depuis && isEquipStep(s) ? s : 'recap' }
   for (let n = nextStep(depuis); n; n = nextStep(n)) {
     if (n === 'recap') return 'recap'
     if (!stepDone(n, st)) return n

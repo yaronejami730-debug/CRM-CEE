@@ -77,6 +77,7 @@ interface Ligne extends LigneRecherche { id: string; numero: string | null; clie
 type PieceFiche = { ref: string; quoi: 'carte_grise' | 'attestation' | 'identite' | 'photo'; mime: string; slot?: string; recu?: string; prise?: string | null; mode?: string | null }
 type DemandeFiche = { slot: string; le: string; message: string | null; recu: string | null }
 interface Fiche {
+  /** 17/12/2026 : documents ConstApp (Fidealis) de l'intervention */ intervention?: { ref: string; label: string; mime: string; taille: number | null; recu: string }[]
   dossier: Ligne & { client_email: string | null; client_adresse: string | null; rdv_adresse?: string | null; rdv_commune?: string | null; elements_endommages: string[] | null; contexte_sinistre: string | null; date_sinistre: string | null; date_declaration: string | null; lieu_sinistre?: string | null
     date_intervention: string | null; heure_intervention: string | null; plaque: string | null; marque: string | null; modele: string | null; assureur: string | null
     franchise?: number | string | null; vin?: string | null; annee?: number | null; n_contrat?: string | null; n_sinistre?: string | null; rg_dossier?: string | null; calibrage_reponse?: string | null; tech_contact_id?: string | null
@@ -985,7 +986,7 @@ function EnvoiRG({ token, session, id, f, busy, onEnvoye }: { token: string; ses
     for (const p of [...f.pieces].sort((a, b) => (a.recu ?? '').localeCompare(b.recu ?? ''))) m.set(p.quoi === 'photo' ? p.slot ?? p.ref : p.quoi, p)
     return [...m.values()]
   }
-  const nomDe = (p: PieceFiche) => (p.quoi === 'carte_grise' ? 'Avis d’impôt' : p.quoi === 'attestation' ? 'Attestation' : ({ cl_bris_1: 'Voiture de face', cl_bris_2: 'Photo du bris', cl_bris_3: 'Kilometrage' } as Record<string, string>)[p.slot ?? ''] ?? 'Photo')
+  const nomDe = (p: PieceFiche) => (p.quoi === 'carte_grise' ? 'Avis d’impôt' : p.quoi === 'attestation' ? 'Taxe foncière' : p.quoi === 'identite' ? 'Carte d’identité' : ({ cl_bris_1: 'Radiateurs', cl_bris_2: 'Chauffage actuel', cl_bris_3: 'Ballon d’eau chaude' } as Record<string, string>)[p.slot ?? ''] ?? 'Photo')
   // 16/12/2026 (propriétaire) : un seul ZIP rangé (Documents / Photos du bris de glace / Fiche sinistre PDF), généré à la demande
   async function toutTelecharger() {
     setDl(true); setMsg(null)
@@ -1234,6 +1235,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           {ajoutMsg && <p className={ajoutMsg.ok ? 'okmsg' : 'error'} role="status">{ajoutMsg.text}</p>}
           {/* 16/12/2026 (propriétaire) : deux fenêtres bien séparées : « Espace client » (le lien, son suivi, l'envoi) et « Documents » (demander des photos / pièces) */}
           <LienEnDirect f={f} />
+          <LienClientBouton token={token} session={session} id={id} prenom={d.client_prenom ?? ''} tel={d.client_telephone ?? ''} />
           <div className="saisie-modales-btns">
             <button type="button" className="btn saisie-lien-btn" onClick={() => setOuvre('espace')}>🔗 Espace client{f.envoye ? (f.ouvert ? ' · 👀 ouvert' : ' · envoyé') : ' · pas encore envoyé'}</button>
             <button type="button" className="btn saisie-lien-btn" onClick={() => setOuvre('docs')}>📷 Documents · demander des photos</button>
@@ -1264,7 +1266,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
             </div>
           </div>}
           </div>
-          {false as boolean && demandesVues.length > 0 && <div id="zone-photos" className="zone">
+          {demandesVues.length > 0 && <div id="zone-photos" className="zone">
           <h2>Photos demandées au client</h2>
           <p className="muted small" style={{ margin: '-4px 0 6px' }}>Les nouvelles photos que vous avez redemandées par e-mail et SMS. Mises à jour en direct dès que le client les envoie.</p>
           <div className="saisie-pieces">{demandesVues.map((dm) => {
@@ -1296,7 +1298,13 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           {VUES_LIEN === null && !!lireProfil(token)?.nom ? <div className="card step-card"><h2>📅 La pose</h2>
             <PoseCee dossier={d as unknown as Dossier} onChange={() => void charger()} api={poseApi} />
             <ConstAppBouton dossierId={id} lienVia={async () => (await appel<{ lien?: string }>({ action: 'constapp', token, session, id })).lien ?? null} />
-          </div> : ligne('Pose', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}
+          </div> : null}
+          {f.intervention !== undefined && <div className="card step-card"><h2>📸 Photos de l’intervention</h2>
+            {f.intervention.length === 0 ? <p className="muted small">Aucune pour l’instant. Le poseur les prend avec ConstApp (Fidealis) : le PDF horodaté et les photos arrivent ici tout seuls à la fin de son dépôt.</p>
+              : <ul className="interv-liste">{f.intervention.map((x) => <li key={x.ref}><span>{x.mime === 'application/zip' ? '🗂️' : '📄'} {x.label}<small className="muted"> · {new Date(x.recu).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}{x.taille ? ` · ${Math.round(x.taille / 1024)} Ko` : ''}</small></span>
+                <button type="button" className="btn small" onClick={() => void telecharger(token, session, id, x.ref).then((b) => { const u = URL.createObjectURL(b); const l = document.createElement('a'); l.href = u; l.download = x.mime === 'application/zip' ? 'photos-intervention.zip' : 'constat-intervention.pdf'; l.click(); setTimeout(() => URL.revokeObjectURL(u), 30000) })}>Télécharger</button></li>)}</ul>}
+          </div>}
+          {VUES_LIEN === null && !!lireProfil(token)?.nom ? null : ligne('Pose', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}
           </div>
         </>}
       </div>
@@ -1365,6 +1373,34 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
 /** 16/12/2026 : coches WhatsApp : 🕓 en cours, ✓ envoyé, ✓✓ reçu par le bureau, ✓✓ bleu vu */
 /** 16/12/2026 (propriétaire) : le client est-il sur son lien en ce moment, et à quelle étape ? (le lien se relit toutes les 15 s) */
 const NOM_ETAPE_LIEN: Record<string, string> = { avis_impot: 'Avis d’impôt', taxe_fonciere: 'Taxe foncière', identite: 'Carte d’identité', carte_grise: 'Avis d’impôt', assurance: 'Taxe foncière', adresse: 'Adresse des travaux', recap: 'Récapitulatif (avant d’envoyer)', done: 'Terminé : dossier envoyé' }
+/** 17/12/2026 (Eco Habitat) : génère le lien de l'espace client (avis d'impôt, taxe foncière, carte d'identité) SANS l'envoyer,
+ *  pour le copier ou l'envoyer par WhatsApp / SMS depuis le téléphone (pas encore d'envoi automatique e-mail / SMS). */
+function LienClientBouton({ token, session, id, prenom, tel }: { token: string; session: string; id: string; prenom: string; tel: string }) {
+  const [lien, setLien] = useState<string | null>(null), [busy, setBusy] = useState(false), [msg, setMsg] = useState<{ ok: boolean; t: string } | null>(null)
+  const texte = (l: string) => `Bonjour${prenom ? ` ${prenom}` : ''}, voici votre espace sécurisé Eco Habitat pour déposer votre avis d’impôt, votre taxe foncière et votre carte d’identité : ${l}`
+  async function generer() {
+    setBusy(true); setMsg(null)
+    try { const r = await appel<{ lien: string }>({ action: 'lien_client', token, session, id }); setLien(r.lien)
+      try { await navigator.clipboard.writeText(r.lien); setMsg({ ok: true, t: 'Lien copié ✓' }) } catch { setMsg({ ok: true, t: 'Lien prêt' }) } }
+    catch (e) { setMsg({ ok: false, t: (e as Error).message }) }
+    setBusy(false)
+  }
+  const e164 = tel.replace(/\D/g, '').replace(/^0/, '33')
+  return (
+    <div className="lien-client">
+      <button type="button" className="btn primary" disabled={busy} onClick={() => void generer()}>{busy ? 'Création…' : lien ? '🔗 Recopier le lien client' : '🔗 Générer le lien client'}</button>
+      {lien && <>
+        <input className="lien-client-url" readOnly value={lien} onFocus={(e) => e.currentTarget.select()} aria-label="Lien du client" />
+        <div className="lien-client-envoi">
+          <a className="btn" href={`https://wa.me/${e164}?text=${encodeURIComponent(texte(lien))}`} target="_blank" rel="noreferrer">💬 WhatsApp</a>
+          <a className="btn" href={`sms:${tel.replace(/\s/g, '')}?&body=${encodeURIComponent(texte(lien))}`}>✉️ SMS</a>
+        </div>
+      </>}
+      {msg && <span className={msg.ok ? 'okmsg' : 'error'} role="status">{msg.t}</span>}
+    </div>
+  )
+}
+
 function LienEnDirect({ f }: { f: Fiche }) {
   const [, tic] = useState(0)
   useEffect(() => { const t = window.setInterval(() => tic((x) => x + 1), 15_000); return () => window.clearInterval(t) }, [])
@@ -2063,11 +2099,11 @@ function datesPhoto(p: { recu?: string; prise?: string | null; mode?: string | n
 /** 02/12/2026 : nom de chaque pièce demandable (demandes en cours) */
 // 09/12/2026 : noms adaptés à ce que la saisie a coché (custode, vitre gauche, lunette…) : supabase/functions/_shared/photos-vitrage.ts
 const grosPlan = (z: Zone) => titreGrosPlan(z).replace(/^Le g/, 'G')
-const nomPiece = (z: Zone): Record<string, string> => ({ cl_carte_grise: 'Avis d’impôt', cl_memo_assurance: 'Taxe foncière', cl_bris_2: grosPlan(z), cl_bris_3: 'Kilométrage (compteur)', cl_bris_1: `Plan large (${courtPlanLarge(z)})` })
+const nomPiece = (_z: Zone): Record<string, string> => ({ cl_carte_grise: 'Avis d’impôt', cl_memo_assurance: 'Taxe foncière', cl_identite: 'Carte d’identité', cl_bris_1: 'Photo des radiateurs', cl_bris_2: 'Photo du chauffage actuel', cl_bris_3: 'Photo du ballon d’eau chaude' })
 
 /** 02/12/2026 : le nom de chaque photo du client (au lieu de « Photo 2 ») */
-const nomPhoto = (z: Zone): Record<string, string> => ({ cl_bris_2: grosPlan(z), cl_bris_3: 'Kilométrage (compteur)', cl_bris_1: `Plan large (${courtPlanLarge(z)})`, cl_bris_4: 'Photo supplémentaire 1', cl_bris_5: 'Photo supplémentaire 2', cl_bris_6: 'Photo supplémentaire 3' })
-const COURT_PHOTO: Record<string, string> = { cl_bris_2: 'Gros plan', cl_bris_3: 'Kilométrage', cl_bris_1: 'Plan large', cl_bris_4: 'Supp. 1', cl_bris_5: 'Supp. 2', cl_bris_6: 'Supp. 3' }
+const nomPhoto = (_z: Zone): Record<string, string> => ({ cl_bris_1: 'Radiateurs', cl_bris_2: 'Chauffage actuel', cl_bris_3: 'Ballon d’eau chaude', cl_bris_4: 'Photo supplémentaire 1', cl_bris_5: 'Photo supplémentaire 2', cl_bris_6: 'Photo supplémentaire 3' })
+const COURT_PHOTO: Record<string, string> = { cl_bris_1: 'Radiateurs', cl_bris_2: 'Chauffage', cl_bris_3: 'Ballon', cl_bris_4: 'Supp. 1', cl_bris_5: 'Supp. 2', cl_bris_6: 'Supp. 3' }
 
 /** 02/12/2026 : envoyer au client le lien pour laisser un avis Google (e-mail seulement) */
 function AvisGoogle({ envoyer, email }: { envoyer: () => Promise<string>; email: string | null }) {
@@ -2085,9 +2121,12 @@ function AvisGoogle({ envoyer, email }: { envoyer: () => Promise<string>; email:
 
 /** 02/12/2026 : redemander au client une ou plusieurs photos / pièces (e-mail + SMS avec son lien ; marquées « à refaire » dans son espace) */
 const aDemander = (_z: Zone): { k: string; nom: string; aide: string; ic: string; photo: boolean }[] => [
-  { k: 'cl_carte_grise', nom: 'Avis d’impôt', aide: 'Le dernier avis d’impôt, toutes les pages', ic: '🧾', photo: true },
-  { k: 'cl_memo_assurance', nom: 'Taxe foncière', aide: 'La dernière taxe foncière', ic: '🏠', photo: true },
-  { k: 'cl_identite', nom: 'Carte d’identité', aide: 'Recto et verso, lisible', ic: '🪪', photo: true },
+  { k: 'cl_carte_grise', nom: 'Avis d’impôt', aide: 'Le dernier avis d’impôt, toutes les pages', ic: '🧾', photo: false },
+  { k: 'cl_memo_assurance', nom: 'Taxe foncière', aide: 'La dernière taxe foncière', ic: '🏠', photo: false },
+  { k: 'cl_identite', nom: 'Carte d’identité', aide: 'Recto et verso, lisible', ic: '🪪', photo: false },
+  { k: 'cl_bris_1', nom: 'Photo des radiateurs', aide: 'Un radiateur en entier', ic: '🌡️', photo: true },
+  { k: 'cl_bris_2', nom: 'Photo du chauffage actuel', aide: 'La chaudière ou l’appareil de chauffage', ic: '🔥', photo: true },
+  { k: 'cl_bris_3', nom: 'Photo du ballon d’eau chaude', aide: 'Le ballon en entier, avec son étiquette', ic: '🚿', photo: true },
 ]
 function DemanderPhotos({ envoyer, zone }: { envoyer: (slots: string[], note: string) => Promise<string>; zone: Zone }) {
   const A_DEMANDER = aDemander(zone)
@@ -2095,12 +2134,12 @@ function DemanderPhotos({ envoyer, zone }: { envoyer: (slots: string[], note: st
   const photos = A_DEMANDER.filter((x) => x.photo).map((x) => x.k)
   const toutes = photos.every((p) => choix.includes(p))
   const bascule = (k: string) => setChoix((c) => (c.includes(k) ? c.filter((x) => x !== k) : [...c, k]))
-  if (!ouvert) return <>{msg && <p className={msg.ok ? 'okmsg' : 'error'} role="status">{msg.t}</p>}<button type="button" className="btn saisie-renvoyer" onClick={() => { setOuvert(true); setMsg(null) }}>📄 Redemander un document au client</button></>
+  if (!ouvert) return <>{msg && <p className={msg.ok ? 'okmsg' : 'error'} role="status">{msg.t}</p>}<button type="button" className="btn saisie-renvoyer" onClick={() => { setOuvert(true); setMsg(null) }}>📷 Demander une photo ou un document au client</button></>
   return (
     <div className="dp">
       <div className="dp-tete">
         <div><b>Que demander au client ?</b><span>Touchez une ou plusieurs pièces.</span></div>
-        <button type="button" className="dp-tout" onClick={() => setChoix((c) => (toutes ? c.filter((x) => !photos.includes(x)) : [...new Set([...c, ...photos])]))}>{toutes ? 'Tout décocher' : 'Les 3 documents'}</button>
+        <button type="button" className="dp-tout" onClick={() => setChoix((c) => (toutes ? c.filter((x) => !photos.includes(x)) : [...new Set([...c, ...photos])]))}>{toutes ? 'Tout décocher' : 'Les 3 photos'}</button>
       </div>
       <div className="dp-grille" role="group" aria-label="Pièces à demander">{A_DEMANDER.map((x) => {
         const on = choix.includes(x.k)

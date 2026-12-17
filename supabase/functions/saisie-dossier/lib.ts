@@ -67,6 +67,7 @@ export type Requete = { action: 'info'; token: string }
   | { action: 'pose_infos'; token: string; session: string; id: string; poseur: string | null; date: string | null }
   | { action: 'pose'; token: string; session: string; id: string; date: string | null; heure: string | null; fin: string | null; poseur: string | null }
   | { action: 'constapp'; token: string; session: string; id: string }
+  | { action: 'lien_client'; token: string; session: string; id: string }
   | { action: 'adresse_rdv'; token: string; session: string; id: string; adresse: string | null; lat: number | null; lon: number | null; insee: string | null; commune: string | null }
   | { action: 'pieces'; token: string; session: string; id: string }
   | { action: 'avis'; token: string; session: string; id: string }
@@ -195,7 +196,7 @@ export function parseRequete(raw: string, now = new Date()): { ok: true; req: Re
     if (!hote || endpoint.length > 1000 || !PUSH_HOTES.test(hote) || !b64u(p256dh, 40, 200) || !b64u(auth, 10, 100)) return { ok: false, error: 'Abonnement invalide.' }
     return { ok: true, req: { action: 'abonner', token: o.token, session, sub: { endpoint, p256dh: p256dh as string, auth: auth as string } } }
   }
-  if (o.action === 'pose_infos' || o.action === 'pose' || o.action === 'constapp' || o.action === 'fiche' || o.action === 'resume' || o.action === 'messages' || o.action === 'ecrire' || o.action === 'annuler_message' || o.action === 'piece' || o.action === 'renvoyer' || o.action === 'etape' || o.action === 'circonstances' || o.action === 'calibrage' || o.action === 'rdv' || o.action === 'rappel' || o.action === 'rappel_annuler' || o.action === 'principe' || o.action === 'cadeau' || o.action === 'merci' || o.action === 'facturer' || o.action === 'cession' || o.action === 'cadeau_regle' || o.action === 'adresse_rdv' || o.action === 'souhaits' || o.action === 'lieu' || o.action === 'photos_client' || o.action === 'pieces' || o.action === 'avis') {
+  if (o.action === 'lien_client' || o.action === 'pose_infos' || o.action === 'pose' || o.action === 'constapp' || o.action === 'fiche' || o.action === 'resume' || o.action === 'messages' || o.action === 'ecrire' || o.action === 'annuler_message' || o.action === 'piece' || o.action === 'renvoyer' || o.action === 'etape' || o.action === 'circonstances' || o.action === 'calibrage' || o.action === 'rdv' || o.action === 'rappel' || o.action === 'rappel_annuler' || o.action === 'principe' || o.action === 'cadeau' || o.action === 'merci' || o.action === 'facturer' || o.action === 'cession' || o.action === 'cadeau_regle' || o.action === 'adresse_rdv' || o.action === 'souhaits' || o.action === 'lieu' || o.action === 'photos_client' || o.action === 'pieces' || o.action === 'avis') {
     if (typeof o.id !== 'string' || !UUID.test(o.id)) return { ok: false, error: 'Dossier introuvable.' }
     const id = o.id.toLowerCase()
     if (o.action === 'circonstances') { if (typeof o.texte === 'string') { const v = verifierCirconstances(o.texte); if (!v.ok) return { ok: false, error: `Circonstances : ${v.raison}` } } }
@@ -243,6 +244,7 @@ export function parseRequete(raw: string, now = new Date()): { ok: true; req: Re
     }
     // 17/12/2026 (Eco Habitat) : pose fixée depuis le CRM (date, heure, poseur ; confirmée d'office) et lien ConstApp
     if (o.action === 'constapp') return { ok: true, req: { action: 'constapp', token: o.token, session, id } }
+    if (o.action === 'lien_client') return { ok: true, req: { action: 'lien_client', token: o.token, session, id } }
     if (o.action === 'pose_infos' || o.action === 'pose') {
       const D = (x: unknown) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null
       const T = (x: unknown) => typeof x === 'string' && /^\d{2}:\d{2}$/.test(x) ? x : null
@@ -328,6 +330,9 @@ export const PHOTOS_DEMANDABLES: Record<string, string> = {
   cl_carte_grise: 'l’avis d’impôt',
   cl_memo_assurance: 'la taxe foncière',
   cl_identite: 'la carte d’identité',
+  cl_bris_1: 'une photo de vos radiateurs',
+  cl_bris_2: 'une photo de votre chauffage actuel',
+  cl_bris_3: 'une photo de votre ballon d’eau chaude',
 }
 
 /** 17/12/2026 (Eco Habitat) : plus de photos du véhicule, seulement les 3 documents */
