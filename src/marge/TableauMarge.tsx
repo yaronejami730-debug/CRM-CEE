@@ -33,7 +33,7 @@ export default function TableauMarge() {
       supabase.from('dossier_marges').select('dossier_id,lignes'),
       lireReglagesMarge(),
       // 11/12/2026 : coût d'acquisition par client = pub ÷ clients venus des leads seulement (règle du propriétaire)
-      supabase.from('leads').select('dossier_id').eq('kind', 'client').like('source', 'LeadGold%').not('dossier_id', 'is', null).limit(5000),   // pub seulement (pas les « Rappel manuel »)
+      supabase.from('leads').select('dossier_id').eq('kind', 'client').not('source', 'in', '("Rappel manuel","Retour terrain du technicien")').not('dossier_id', 'is', null).limit(5000),   // pub seulement (pas les « Rappel manuel »)
     ]).then(([d, m, reg, ld]) => {
       if (d.error || m.error) { setErr('Rentabilité indisponible.'); return }
       // 10/12/2026 : marge du dossier SANS acquisition (règle du propriétaire) ; les anciennes marges la comptaient, on la rajoute

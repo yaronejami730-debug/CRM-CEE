@@ -344,7 +344,7 @@ Deno.serve(async (req) => {
       return json(req, 200, { ok: true, contact: ct.id })
     }
     if (p.req.action === 'leads') {
-      const lireL = (plus: string) => fetch(`${url}/rest/v1/leads?kind=eq.client&do_not_contact=eq.false&source=like.LeadGold*&select=dossier_id,id,contact_prenom,contact_nom,telephone,email,plaque,ville,code_postal,source,campagne,annonce,formulaire,plateforme,vehicule,dommage,notes,statut,etat,next_callback_at,call_count,last_call_at,demande_at,created_at${plus}&order=demande_at.desc.nullslast,created_at.desc&limit=1000`, { headers: H })
+      const lireL = (plus: string) => fetch(`${url}/rest/v1/leads?kind=eq.client&do_not_contact=eq.false&source=not.in.(%22Rappel%20manuel%22,%22Retour%20terrain%20du%20technicien%22)&select=dossier_id,id,contact_prenom,contact_nom,telephone,email,plaque,ville,code_postal,source,campagne,annonce,formulaire,plateforme,vehicule,dommage,notes,statut,etat,next_callback_at,call_count,last_call_at,demande_at,created_at${plus}&order=demande_at.desc.nullslast,created_at.desc&limit=1000`, { headers: H })
       let r = await lireL(',commentaire,brouillon')   // SQL 141
       if (!r.ok) r = await lireL('')
       if (!r.ok) return json(req, 502, { error: 'Leads indisponibles. Réessayez.' })

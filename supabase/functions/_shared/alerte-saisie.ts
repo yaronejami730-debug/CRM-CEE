@@ -86,7 +86,7 @@ export async function pousserBureau(env: (k: string) => string, url: string, H: 
  *  puis relances normales (attente comptée depuis 8 h). */
 export async function relancesLeads(env: (k: string) => string, url: string, H: Record<string, string>, now = new Date()): Promise<number> {
   const f = fenetre(now)
-  const r = await fetch(`${url}/rest/v1/leads?kind=eq.client&source=like.LeadGold*&ouvert_at=is.null&dossier_id=is.null&do_not_contact=eq.false&statut=eq.Nouveau&relance_n=lt.12&created_at=gt.${encodeURIComponent(new Date(now.getTime() - 36 * 3600_000).toISOString())}&select=id,created_at,relance_n,relance_at,contact_prenom,contact_nom,telephone,email,plaque,source&limit=50`, { headers: H })
+  const r = await fetch(`${url}/rest/v1/leads?kind=eq.client&source=not.in.(%22Rappel%20manuel%22,%22Retour%20terrain%20du%20technicien%22)&ouvert_at=is.null&dossier_id=is.null&do_not_contact=eq.false&statut=eq.Nouveau&relance_n=lt.12&created_at=gt.${encodeURIComponent(new Date(now.getTime() - 36 * 3600_000).toISOString())}&select=id,created_at,relance_n,relance_at,contact_prenom,contact_nom,telephone,email,plaque,source&limit=50`, { headers: H })
   if (!r.ok) return 0
   type L = { id: string; created_at: string; relance_n: number; relance_at: string | null; contact_prenom: string | null; contact_nom: string | null; telephone: string | null; email: string | null; plaque: string | null; source: string | null }
   const leads = (await r.json()) as L[]
@@ -115,7 +115,7 @@ export async function relancesLeads(env: (k: string) => string, url: string, H: 
   // ===== Soirée : le bureau rappelle-t-il le soir ? =====
   let soirSansRelance = false
   if (f === 'soiree') {
-    const hist = await fetch(`${url}/rest/v1/leads?kind=eq.client&source=like.LeadGold*&created_at=gt.${encodeURIComponent(new Date(now.getTime() - 30 * 86400_000).toISOString())}&select=created_at,ouvert_at&limit=1000`, { headers: H })
+    const hist = await fetch(`${url}/rest/v1/leads?kind=eq.client&source=not.in.(%22Rappel%20manuel%22,%22Retour%20terrain%20du%20technicien%22)&created_at=gt.${encodeURIComponent(new Date(now.getTime() - 30 * 86400_000).toISOString())}&select=created_at,ouvert_at&limit=1000`, { headers: H })
     soirSansRelance = !rappelleLeSoir(hist.ok ? ((await hist.json()) as { created_at: string; ouvert_at: string | null }[]) : []).oui
   }
 
