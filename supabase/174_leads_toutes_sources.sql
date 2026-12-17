@@ -10,3 +10,4 @@ do $$ declare r record; def text; begin
     execute def;
   end loop;
 end $$;
+grant execute on function public.est_lead_pub(text) to authenticated, service_role;

@@ -2917,3 +2917,5 @@ alter table public.dossiers drop constraint if exists dossiers_categorie_revenus
 update public.dossiers set categorie_revenus = 'superieur' where categorie_revenus = 'classique';
 alter table public.dossiers add constraint dossiers_categorie_revenus_chk
   check (categorie_revenus is null or categorie_revenus in ('tres_modeste', 'modeste', 'intermediaire', 'superieur'));
+
+grant execute on function public.est_lead_pub(text) to authenticated, service_role;
