@@ -51,7 +51,7 @@ export default function AppShell() {
   return (
     <div className="shell">
       <aside className="sidebar">
-        <div className="side-logo"><img className="logo-img" src="/logo-couleur.png" alt="Eco Habitat" /></div>
+        <div className="side-logo"><img className="logo-img" src="/eh-logo.png" alt="Eco Habitat" /></div>
         <nav aria-label="Navigation principale">
           {main.map((i) => <NavLink key={i.to} to={i.to} end={i.end} className={({ isActive }) => cls({ isActive: isActive || (!!i.actifSur && loc.pathname.startsWith(i.actifSur)) })}><span className="nav-l"><span className="nav-ic">{i.icon}</span>{i.label}</span>{badge(i.to)}</NavLink>)}
           {plus.length > 0 && <>

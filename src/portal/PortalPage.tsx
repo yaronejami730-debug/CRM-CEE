@@ -399,7 +399,7 @@ export default function PortalPage() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="portal">
-      <img src="/logo-couleur.png" alt={MARQUE} className="logo" />
+      <img src="/eh-logo.png" alt={MARQUE} className="logo" />
       {children}
     </div>
   )

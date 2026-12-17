@@ -19,7 +19,7 @@ const params = new URLSearchParams(location.search)
 function Page() {
   return (
     <div className="app">
-      <header className="brand-only"><img className="logo-img" src="/logo-couleur.png" alt="" /></header>
+      <header className="brand-only"><img className="logo-img" src="/eh-logo.png" alt="" /></header>
       <div className="toolbar">
         <div className="searchbox"><SearchIcon /><input className="search" type="search" placeholder="Rechercher une plaque…" /></div>
         <button className="btn primary add"><PlusIcon /> Nouveau dossier</button>

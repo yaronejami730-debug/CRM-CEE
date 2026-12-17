@@ -21,7 +21,7 @@ export default function ChangePassword({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="login">
-      <img className="logo-img big" src="/logo-couleur.png" alt="Eco Habitat" />
+      <img className="logo-img big" src="/eh-logo.png" alt="Eco Habitat" />
       <form className="card login-card" onSubmit={submit}>
         <h1>Choisis ton mot de passe</h1>
         <p className="muted">Tu t’es connecté avec un mot de passe temporaire. Choisis-en un personnel : {MIN_PASSWORD} caractères minimum.</p>

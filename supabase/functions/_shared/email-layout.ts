@@ -1,12 +1,12 @@
 // Gabarit HTML commun des e-mails (compatible clients mail : tables, styles en ligne, 600 px).
-// Le logo est servi par l'app (public/logo-couleur.png) : il faut donc une URL absolue publique (PORTAL_BASE_URL).
+// Le logo est servi par l'app (public/eh-logo.png) : il faut donc une URL absolue publique (PORTAL_BASE_URL).
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 // Même identité que le site remplacement-parebrise-paris.fr : fond crème rosé, encre quasi noire, orange-rouge, coins arrondis, Manrope.
 const INK = '#17171A', ACCENT = '#4E8A2A', MUTED = '#5E5955', BG = '#F7F9F5', LINE = '#ECE3DE', FONT = "Manrope,'Segoe UI',Arial,Helvetica,sans-serif"
 
 export interface LayoutOptions {
-  /** URL de base publique de l'app (logo : <base>/logo-couleur.png) */
+  /** URL de base publique de l'app (logo : <base>/eh-logo.png) */
   baseUrl: string
   /** Texte d'aperçu affiché dans la liste de la boîte mail */
   preheader?: string
@@ -23,7 +23,7 @@ export interface LayoutOptions {
 }
 
 export function emailLayout(o: LayoutOptions): string {
-  const logo = `${o.baseUrl.replace(/\/+$/, '')}/logo-couleur.png`   // PNG : le WebP n'est pas lu par tous les clients mail
+  const logo = `${o.baseUrl.replace(/\/+$/, '')}/eh-logo.png`   // PNG : le WebP n'est pas lu par tous les clients mail
   const cta = o.cta
     ? `<tr><td align="center" style="padding:8px 32px 28px"><a href="${esc(o.cta.url)}" class="c-accent" style="background:${ACCENT};color:#ffffff;text-decoration:none;padding:16px 32px;border-radius:999px;font-family:${FONT};font-weight:800;font-size:16px;display:inline-block">${esc(o.cta.label)}</a></td></tr>`
     : ''

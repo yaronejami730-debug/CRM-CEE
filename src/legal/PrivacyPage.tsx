@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   const id = [e.forme && `${e.forme}${e.capital ? ` au capital de ${e.capital} €` : ''}`, e.siren && `SIREN ${e.siren}`, e.rcs && `RCS ${e.rcs}`, e.tva && `TVA ${e.tva}`].filter(Boolean).join(' · ')
   return (
     <div className="legal">
-      <header><img src="/logo-couleur.png" alt="Eco Habitat" /></header>
+      <header><img src="/eh-logo.png" alt="Eco Habitat" /></header>
       <main>
         <h1>Politique de confidentialité et mentions légales</h1>
         <p className="maj">Dernière mise à jour : {MAJ}</p>

@@ -291,7 +291,7 @@ function Shell({ children, large, cloche, nav }: { children: React.ReactNode; la
   useBarreClavier()
   const haut = (
     <div className="saisie-haut">
-      <button type="button" className="logo-btn" onClick={() => window.dispatchEvent(new Event('saisie-accueil'))} aria-label="Retour aux dossiers"><img src="/logo-couleur.png" alt="Eco Habitat" className="logo" /></button>
+      <button type="button" className="logo-btn" onClick={() => window.dispatchEvent(new Event('saisie-accueil'))} aria-label="Retour aux dossiers"><img src="/eh-logo.png" alt="Eco Habitat" className="logo" /></button>
       {nav ? <div className="sx-actions">
         <button type="button" className="sx-btn" aria-label="Rechercher un dossier" onClick={() => { nav.aller('dossiers'); window.setTimeout(() => window.dispatchEvent(new Event('saisie-chercher')), 60) }}><Search aria-hidden="true" /><span className="sx-btn-txt">Rechercher</span></button>
         {nav.principe

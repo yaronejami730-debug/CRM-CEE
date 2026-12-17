@@ -131,7 +131,7 @@ function preparerWebApp(): void {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return <div className="portal apporteur tech-app"><img src="/logo-couleur.png" alt="Eco Habitat" className="logo" />{children}<DocViewerHost /></div>
+  return <div className="portal apporteur tech-app"><img src="/eh-logo.png" alt="Eco Habitat" className="logo" />{children}<DocViewerHost /></div>
 }
 
 export default function TechPage() {

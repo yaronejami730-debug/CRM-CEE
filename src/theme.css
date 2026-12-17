@@ -240,13 +240,13 @@ input.plate{display:block;border:2px solid var(--ink);border-radius:var(--r-md);
 @media(min-width:600px){.overlay{align-items:center}.sheet{border-radius:var(--r-xl)}}
 
 /* ---------- Connexion ---------- */
-.login-wrap{min-height:100vh;display:grid;background:var(--ink)}
+.login-wrap{min-height:100vh;display:grid;background:linear-gradient(160deg,#16260F 0%,#24401A 55%,#2F5520 100%)}
 .login-hero{position:relative;overflow:hidden;color:#fff;padding:28px 24px 34px;display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
 .login-hero::before{content:"";position:absolute;inset:0;opacity:.55;background-image:radial-gradient(circle,rgba(255,255,255,.5) 1.2px,transparent 1.7px);background-size:12px 12px;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 100% 100%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 80% 70% at 100% 100%,#000 0%,transparent 70%)}
-.login-hero .logo-img{position:relative;width:170px;height:auto}
+.login-hero .logo-img{position:relative;width:210px;height:auto}
 .login-hero h2{position:relative;color:#fff;font-size:26px;line-height:1.2;max-width:420px;margin-top:28px}
-.login-hero p{position:relative;color:#B9C6DD;max-width:420px;margin-top:10px}
+.login-hero p{position:relative;color:#C9DCBD;max-width:420px;margin-top:10px}
 .wiper{position:absolute;right:-70px;bottom:-110px;width:520px;height:520px;pointer-events:none}
 .wiper .arm{transform-box:view-box;transform-origin:440px 500px;animation:sweep 1.7s cubic-bezier(.45,0,.25,1) .3s 1 both}
 @keyframes sweep{0%{transform:rotate(-78deg)}55%{transform:rotate(6deg)}100%{transform:rotate(-4deg)}}

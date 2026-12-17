@@ -44,20 +44,11 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <section className="login-hero" aria-hidden="false">
-        <img className="logo-img" src="/logo-white.png" alt="Eco Habitat" />
+        <img className="logo-img" src="/eh-logo-blanc.png" alt="Eco Habitat" />
         <div>
-          <h2>Chaque pare-brise, prouvé photo par photo.</h2>
-          <p>Dossiers, photos horodatées, signatures et calibrage réunis, du rendez-vous jusqu’au dossier assureur.</p>
+          <h2>Chaque dossier de rénovation, suivi de bout en bout.</h2>
+          <p>Leads, qualification, pièces du client, visite technique et pose réunis, du premier appel jusqu’au dossier CEE.</p>
         </div>
-        {/* balayage d'essuie-glace : le seul mouvement de l'interface, joué une fois à l'ouverture */}
-        <svg className="wiper" viewBox="0 0 520 520" aria-hidden="true">
-          <path d="M 49 417 A 400 400 0 0 1 482 102" fill="none" stroke="#fff" strokeOpacity=".18" strokeWidth="1.5" strokeDasharray="3 7" />
-          <g className="arm">
-            <line x1="440" y1="500" x2="440" y2="250" stroke="#fff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" />
-            <rect x="436" y="96" width="8" height="170" rx="4" fill="#4E8A2A" />
-            <circle cx="440" cy="500" r="9" fill="#fff" fillOpacity=".85" />
-          </g>
-        </svg>
       </section>
       <section className="login-panel">
         {parCode ? (

@@ -32,7 +32,7 @@ export function texteQr(d: InfosEtiquette): string {
 // Helvetica (WinAnsi) : on remplace ce qu'elle ne sait pas écrire
 const winAnsi = (s: string) => s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E -ÿ]/g, '')
 
-/** logo : octets PNG du logo (public/logo-couleur.png) ; absent (tests), le nom est écrit en texte */
+/** logo : octets PNG du logo (public/eh-logo.png) ; absent (tests), le nom est écrit en texte */
 export async function etiquettePdf(d: InfosEtiquette, logo?: Uint8Array): Promise<Blob> {
   const pdf = await PDFDocument.create()
   pdf.setTitle(`Étiquette ${d.plaque ?? d.numero ?? ''}`.trim())
@@ -75,7 +75,7 @@ export async function etiquettePdf(d: InfosEtiquette, logo?: Uint8Array): Promis
 
 /** Ouvre / télécharge l'étiquette */
 export async function telechargerEtiquette(d: InfosEtiquette) {
-  const logo = await fetch('/logo-couleur.png').then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => (b ? new Uint8Array(b) : undefined)).catch(() => undefined)
+  const logo = await fetch('/eh-logo.png').then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => (b ? new Uint8Array(b) : undefined)).catch(() => undefined)
   const blob = await etiquettePdf(d, logo)
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

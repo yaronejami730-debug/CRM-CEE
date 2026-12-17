@@ -24,7 +24,7 @@ export async function fichePdf(i: InfosSinistre): Promise<Uint8Array> {
   const f = await pdf.embedFont(StandardFonts.Helvetica), fb = await pdf.embedFont(StandardFonts.HelveticaBold)
   const rouge = rgb(0.81, 0.23, 0.07), encre = rgb(0.09, 0.09, 0.1), gris = rgb(0.37, 0.35, 0.33)
   try {
-    const png = await (await fetch('/logo-couleur.png')).arrayBuffer(), img = await pdf.embedPng(png), h = 34, l = (img.width / img.height) * h
+    const png = await (await fetch('/eh-logo.png')).arrayBuffer(), img = await pdf.embedPng(png), h = 34, l = (img.width / img.height) * h
     p.drawImage(img, { x: 48, y: 842 - 48 - h, width: l, height: h })
   } catch { p.drawText('ECO HABITAT', { x: 48, y: 780, size: 16, font: fb, color: rouge }) }
   let y = 730

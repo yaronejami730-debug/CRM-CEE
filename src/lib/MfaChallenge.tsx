@@ -26,7 +26,7 @@ export default function MfaChallenge({ onDone }: { onDone: () => void }) {
 
   return (
     <div className="login">
-      <img className="logo-img big" src="/logo-couleur.png" alt="Eco Habitat" />
+      <img className="logo-img big" src="/eh-logo.png" alt="Eco Habitat" />
       <form onSubmit={verify} className="card login-card">
         <h1>Vérification en deux étapes</h1>
         <p className="muted">Saisis le code à 6 chiffres affiché par ton application d’authentification.</p>

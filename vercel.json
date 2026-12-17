@@ -106,19 +106,6 @@
       ]
     },
     {
-      "source": "/(logo-navy|logo-white|logo-couleur)\\.png",
-      "headers": [
-        {
-          "key": "Cross-Origin-Resource-Policy",
-          "value": "cross-origin"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=86400"
-        }
-      ]
-    },
-    {
       "source": "/(index.html|app.html|app|sw.js|manifest.webmanifest|workbox-.*\\.js)",
       "headers": [
         {
@@ -129,15 +116,6 @@
     },
     {
       "source": "/fonts/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/(icon-192|icon-512|logo-navy|logo-white|logo-couleur|reseauglass-logo)\\.png",
       "headers": [
         {
           "key": "Cache-Control",
@@ -190,6 +168,19 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/(eh-[a-z0-9-]+)\\.png",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
         }
       ]
     }
