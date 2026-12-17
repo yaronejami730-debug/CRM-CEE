@@ -63,3 +63,6 @@ verify_jwt = false
 
 [functions.leads-pub]
 verify_jwt = false
+
+[functions.pieces-purge]
+verify_jwt = false

@@ -174,7 +174,7 @@ export default function DossierList() {
     // 15/12/2026 : cession « pas encore signée » visible dans la liste (à faire signer, sans bloquer le rendez-vous)
     const ce = isStaff && d.cession_signee === false && !d.date_intervention && !TERMINES.includes(d.statut) ? <span className="chip orange" title="Recontacter le client pour signer la cession de créance">✍️ Cession à faire signer</span> : null
     const bd = isStaff && d.verif_bdg ? <span className={`chip ${d.verif_bdg === 'ok' ? 'green' : d.verif_bdg === 'refuse' ? 'red' : 'orange'}`}>{{ ok: '✅ Assuré BDG', assure_attente: '🟡 Assuré · attente assurance', attente: '⏳ Vérif en attente', refuse: '❌ Non assuré BDG' }[d.verif_bdg]}</span> : null
-    return pl || fl || ce || bd ? <>{bd}{pl}{ce}{fl}</> : null }
+    void ce; return pl || fl || bd ? <>{bd}{pl}{fl}</> : null }
   const rdv = (d: Dossier) => d.date_intervention ? `${new Date(`${d.date_intervention.slice(0, 10)}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'short' })}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5).replace(':00', 'h').replace(':', 'h')}` : ''}` : null
   const client = (d: Dossier) => [d.client_prenom, d.client_nom].filter(Boolean).join(' ') || d.client_telephone || 'Client non renseigné'
   const vehicle = (d: Dossier) => [d.marque, d.modele].filter(Boolean).join(' ') || 'Véhicule non renseigné'

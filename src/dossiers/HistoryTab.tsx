@@ -81,7 +81,7 @@ export default function HistoryTab({ dossierId, profiles }: { dossierId: string;
         E.push({ key: `i${i.id}`, at: i.done_at, qui: u?.nom ?? 'Utilisateur', role: u ? ROLE[u.role] : undefined, icone: i.resultat === 'ko' ? '❗' : '☑️', ton: i.resultat === 'ko' ? 'alerte' : 'normal',
           titre: `Checklist : ${i.step_label}`, detail: r, lat: i.lat, lng: i.lng, precision: i.accuracy })
       }
-      const QUOI: Record<string, [string, string]> = { message: ['💬', 'Message'], cession: ['✍️', 'Cession de créance'], verif_bdg: ['🛡️', 'Vérif BDG'], etape: ['🔄', 'Étape du dossier'], lien_envoye: ['🔗', 'Lien envoyé au client'], lien_ouvert: ['👀', 'Lien ouvert par le client'],
+      const QUOI: Record<string, [string, string]> = { message: ['💬', 'Message'], verif_bdg: ['🛡️', 'Vérif BDG'], etape: ['🔄', 'Étape du dossier'], lien_envoye: ['🔗', 'Lien envoyé au client'], lien_ouvert: ['👀', 'Lien ouvert par le client'],
         creation: ['🆕', 'Dossier créé'], document: ['📄', 'Document'], appel: ['📞', 'Appel'], photo: ['📷', 'Photo du client'], statut: ['🔄', 'Statut'], rdv: ['📅', 'Rendez-vous'], photo_tech: ['📸', 'Photo du technicien'],
         tech_envoye: ['🛠️', 'Envoyé au technicien'], pose: ['🧰', 'Pose'], declaration: ['🗂️', 'Déclaration'], rappel: ['⏰', 'Rappel'], calibrage: ['📐', 'Calibrage'], creneaux: ['🗓️', 'Créneaux'], technicien: ['🛠️', 'Technicien'],
         cadeau: ['🎁', 'Cadeau'], whatsapp: ['🟢', 'WhatsApp'] }

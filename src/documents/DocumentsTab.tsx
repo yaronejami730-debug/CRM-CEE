@@ -121,7 +121,7 @@ export default function DocumentsTab({ dossier, onChange }: { dossier: Dossier; 
       <input ref={fileRef} type="file" accept="application/pdf,.pdf" multiple hidden onChange={(e) => { if (e.target.files) void sendFiles(e.target.files); e.target.value = '' }} />
 
       <section className="bloc">
-        <h3>📄 Documents <span className="muted small">cession de créance, ordre de réparation, documents signés…</span></h3>
+        <h3>📄 Documents <span className="muted small">devis, facture, attestation sur l’honneur, documents signés…</span></h3>
         <button type="button" className={`dropzone ${over ? 'over' : ''}`} disabled={busy || !online}
           onClick={() => choisir('signe_electroniquement', 'reseauglass')}
           onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}

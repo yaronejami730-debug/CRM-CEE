@@ -406,7 +406,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 }
 
 const Rgpd = () => (
-  <p className="rgpd">🔒 Vos informations sont chiffrées (connexion sécurisée SSL).</p>
+  <p className="rgpd">🔒 Vos documents (avis d’impôt, taxe foncière, carte d’identité) sont chiffrés à l’envoi et pendant leur conservation, et lisibles seulement par l’équipe qui traite votre dossier. Ils sont <b>supprimés définitivement 6 mois après la pose</b> de votre pompe à chaleur.</p>
 )
 
 // ---------------------------------------------------------------- Étape 1 : date du sinistre

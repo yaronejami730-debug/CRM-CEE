@@ -4,9 +4,55 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import type { Dossier } from './types'
+import { distKm } from '../rdv/suggestions'
 
-type Poseur = { id: string; label: string }
-type D = Dossier & { tech_contact_id?: string | null; heure_intervention?: string | null }
+// Distances indicatives (17/12/2026) : à vol d'oiseau × 1,3 ≈ route. Géocodage IGN (data.geopf.fr, déjà autorisé), gardé en mémoire.
+type Pt = { lat: number; lon: number }
+const geoCache = new Map<string, Promise<Pt | null>>()
+function geocode(q: string): Promise<Pt | null> {
+  const k = q.trim().toLowerCase()
+  if (!k) return Promise.resolve(null)
+  if (!geoCache.has(k)) geoCache.set(k, fetch(`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=1`)
+    .then((r) => (r.ok ? r.json() : null)).then((j) => { const c = j?.features?.[0]?.geometry?.coordinates; return c ? { lon: c[0], lat: c[1] } : null }).catch(() => null))
+  return geoCache.get(k)!
+}
+const route = (a: Pt, b: Pt) => Math.round(distKm(a, b) * 1.3)
+type Autre = { id: string; numero: string | null; client_nom: string | null; client_adresse: string | null; date_intervention: string; heure_intervention: string | null; rdv_lat: number | null; rdv_lon: number | null }
+type Ligne = { cle: string; titre: string; km: number | null }
+
+function Distances({ d, date, poseur, depart }: { d: D; date: string; poseur: string; depart: string | null }) {
+  const [lignes, setLignes] = useState<Ligne[] | null>(null)
+  useEffect(() => {
+    if (!date || !poseur) { setLignes(null); return }
+    let vivant = true
+    void (async () => {
+      const ici = d.rdv_lat != null && d.rdv_lon != null ? { lat: d.rdv_lat, lon: d.rdv_lon } : await geocode(d.client_adresse ?? '')
+      const j = new Date(`${date}T12:00:00`), du = new Date(j), au = new Date(j); du.setDate(j.getDate() - 3); au.setDate(j.getDate() + 3)
+      const { data } = await supabase.from('dossiers').select('id,numero,client_nom,client_adresse,date_intervention,heure_intervention,rdv_lat,rdv_lon')
+        .eq('tech_contact_id', poseur).neq('id', d.id).gte('date_intervention', du.toISOString().slice(0, 10)).lte('date_intervention', au.toISOString().slice(0, 10) + 'T23:59').order('date_intervention')
+      const out: Ligne[] = []
+      if (depart) { const p = await geocode(depart); out.push({ cle: 'dep', titre: `Depuis le point de départ du poseur (${depart})`, km: ici && p ? route(p, ici) : null }) }
+      for (const a of (data ?? []) as Autre[]) {
+        const p = a.rdv_lat != null && a.rdv_lon != null ? { lat: a.rdv_lat, lon: a.rdv_lon } : await geocode(a.client_adresse ?? '')
+        out.push({ cle: a.id, titre: `${new Date(a.date_intervention).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })} · ${a.numero ?? ''} ${a.client_nom ?? ''} · ${a.client_adresse ?? 'adresse ?'}`, km: ici && p ? route(p, ici) : null })
+      }
+      if (vivant) setLignes(out)
+    })()
+    return () => { vivant = false }
+  }, [d.id, d.client_adresse, d.rdv_lat, d.rdv_lon, date, poseur, depart])
+  if (!lignes) return null
+  return (
+    <div className="pose-dist">
+      <b>📏 Distances (indicatif, ≈ route)</b>
+      {!d.client_adresse && d.rdv_lat == null && <p className="muted small">Adresse du logement manquante : distances impossibles.</p>}
+      {lignes.length === 0 ? <p className="muted small">Aucune autre pose de ce poseur 3 jours avant ou après.</p> :
+        <ul>{lignes.map((l) => <li key={l.cle}><span>{l.titre}</span><b>{l.km == null ? '—' : `≈ ${l.km} km`}</b></li>)}</ul>}
+    </div>
+  )
+}
+
+type Poseur = { id: string; label: string; ville: string | null }
+type D = Dossier & { tech_contact_id?: string | null; heure_intervention?: string | null; rdv_lat?: number | null; rdv_lon?: number | null }
 const HEURES = ['07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '13:30', '14:00']
 /** Fin indicative de la pose : la journée (8 h après l'arrivée, au plus tard 19 h). */
 export const finPose = (h: string) => { const [a, b] = h.split(':').map(Number); const m = Math.min((a ?? 8) * 60 + (b ?? 0) + 8 * 60, 19 * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}` }
@@ -22,9 +68,9 @@ export default function PoseCee({ dossier, onChange }: { dossier: Dossier; onCha
   const [busy, setBusy] = useState(false)
   useEffect(() => { setDate(d.date_intervention?.slice(0, 10) ?? ''); setHeure(d.heure_intervention?.slice(0, 5) ?? '08:00'); setPoseur(d.tech_contact_id ?? '') }, [d.id, d.date_intervention, d.heure_intervention, d.tech_contact_id])
   useEffect(() => {
-    void supabase.from('contacts').select('id,prenom,nom,entreprise').in('type', ['Technicien', 'Partenaire technicien']).neq('statut', 'Inactif').order('entreprise').order('nom')
-      .then(({ data }) => setPoseurs(((data ?? []) as { id: string; prenom: string | null; nom: string | null; entreprise: string | null }[])
-        .map((c) => ({ id: c.id, label: c.entreprise || [c.prenom, c.nom].filter(Boolean).join(' ') || 'Poseur' }))))
+    void supabase.from('contacts').select('id,prenom,nom,entreprise,ville').in('type', ['Technicien', 'Partenaire technicien']).neq('statut', 'Inactif').order('entreprise').order('nom')
+      .then(({ data }) => setPoseurs(((data ?? []) as { id: string; prenom: string | null; nom: string | null; entreprise: string | null; ville: string | null }[])
+        .map((c) => ({ id: c.id, label: c.entreprise || [c.prenom, c.nom].filter(Boolean).join(' ') || 'Poseur', ville: c.ville }))))
   }, [])
 
   const fixee = !!(d.date_intervention && d.tech_contact_id)
@@ -62,6 +108,7 @@ export default function PoseCee({ dossier, onChange }: { dossier: Dossier; onCha
           {poseurs.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
       </div>
       {!poseurs.length && <p className="muted small">Aucun poseur : ajoutez-le dans « Équipe » (type Technicien).</p>}
+      <Distances d={d} date={date} poseur={poseur} depart={poseurs.find((p) => p.id === poseur)?.ville ?? null} />
       <p className="muted small">Pose à la journée. Le poseur n’a rien à accepter : la date est confirmée dès l’enregistrement.</p>
       <div className="row">
         <button className="btn primary" disabled={busy}>{busy ? 'Enregistrement…' : fixee ? 'Modifier la pose' : 'Fixer la pose'}</button>

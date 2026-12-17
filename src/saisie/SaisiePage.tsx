@@ -753,7 +753,6 @@ function Recherche({ token, session, onOuvrir }: { token: string; session: strin
           <li key={d.id} className={`sx-ligne-e e-${etapeValide(d.etape_bureau)}${pret(d) === 2 ? ' rg-flash complet' : pret(d) === 1 ? ' rg-flash' : ''}`}><button type="button" onClick={() => onOuvrir(d.id)}>
             <span><b>{[d.client_prenom, d.client_nom].filter(Boolean).join(' ') || 'Client'}</b><span className="muted small">{d.numero} · {dateFr(d.created_at)}{d.client_telephone ? ` · ${telFr(d.client_telephone)}` : ''}{d.plaque ? ` · ${d.plaque}` : ''}{d.date_intervention ? ` · 📅 ${dateFr(d.date_intervention)}${d.heure_intervention ? ` ${d.heure_intervention.slice(0, 5)}` : ''}` : ''}</span></span>
             {d.verif_bdg && <span className={`rg-badge bdg v-${d.verif_bdg}`}>{VERIF_BDG[d.verif_bdg].ic} {VERIF_BDG[d.verif_bdg].nom}</span>}
-            {d.cession_signee === false && !d.date_intervention && <span className="rg-badge cession" title="Recontacter le client pour signer la cession de créance">✍️ Cession à faire signer</span>}
             {pret(d) === 2 ? <span className="rg-badge complet" title="Avis d’impôt, attestation, photos et kilométrage reçus">🟢 Complet · à envoyer</span> : pret(d) === 1 ? <span className="rg-badge" title="Avis d’impôt + attestation reçues">🟡 Avis d’impôt + attestation · à envoyer</span> : <span className="rg-fin">{d.alerte_plaque && <span className="rg-mini alerte" title={d.alerte_plaque}>⚠️ Plaque</span>}{etats.get(d.id)?.pieces === 'complet' && <span className="rg-mini" title="Avis d’impôt, attestation, photos et kilométrage reçus">✓ Complet</span>}<EtapeChip etape={d.etape_bureau} /></span>}
           </button></li>
         ))}
@@ -1212,7 +1211,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
         {err && <p className="error" role="alert">{err}</p>}
         {!d && !err && <p className="muted">Chargement…</p>}
         {d && f && <>
-          <div className="fiche-titre"><h1>{[d.client_prenom, d.client_nom].filter(Boolean).join(' ') || 'Client'}</h1><div className="fiche-titre-actions">{onAutreVoiture && <button type="button" className="btn secondary autre-voiture" title="Créer un dossier pour une autre plaque, au nom du même client" onClick={() => onAutreVoiture({ prenom: d.client_prenom, nom: d.client_nom, telephone: d.client_telephone, email: d.client_email, adresse: d.client_adresse })}>🚗 Autre voiture</button>}{!d.date_intervention && d.statut !== 'Annulé' && <PriseRdvBouton cle={id} api={cessionSaisie} onAller={() => { const z = document.getElementById('zone-rdv'); z?.scrollIntoView({ behavior: 'smooth', block: 'start' }); z?.classList.add('surbrillance'); window.setTimeout(() => z?.classList.remove('surbrillance'), 3000) }} />}</div></div>
+          <div className="fiche-titre"><h1>{[d.client_prenom, d.client_nom].filter(Boolean).join(' ') || 'Client'}</h1><div className="fiche-titre-actions">{onAutreVoiture && <button type="button" className="btn secondary autre-voiture" title="Créer un dossier pour une autre plaque, au nom du même client" onClick={() => onAutreVoiture({ prenom: d.client_prenom, nom: d.client_nom, telephone: d.client_telephone, email: d.client_email, adresse: d.client_adresse })}>🚗 Autre voiture</button>}</div></div>
           <p className="muted small" style={{ margin: 0 }}>Dossier {d.numero} · créé le {dateFr(d.created_at)}</p>
           <div style={{ margin: '6px 0 0' }}><EtapeChip etape={f.etape} /></div>
           <div id="zone-pieces" className="zone">
@@ -1546,18 +1545,14 @@ function SuiviDossier({ token, session, id, onFiche }: { token: string; session:
   if (!f) return null
   const d = f.dossier
   const a = (cle: string) => (d as unknown as Record<string, unknown>)[cle]
-  const cg = f.pieces.some((x) => x.quoi === 'carte_grise'), att = f.pieces.some((x) => x.quoi === 'attestation'), photos = f.pieces.filter((x) => x.quoi === 'photo').length
+  const cg = f.pieces.some((x) => x.quoi === 'carte_grise'), att = f.pieces.some((x) => x.quoi === 'attestation'), ident = f.pieces.some((x) => (x.quoi as string) === 'identite')
   const ETAPES: { t: string; e: 'ok' | 'attente' | 'alerte' | 'neutre' }[] = [
     { t: f.envoye ? (f.ouvert ? 'Lien ouvert par le client' : 'Lien envoyé') : 'Lien pas envoyé', e: f.envoye ? 'ok' : 'attente' },
-    { t: cg ? 'Avis d’impôt reçue' : 'Avis d’impôt manquante', e: cg ? 'ok' : 'attente' },
-    { t: att ? 'Attestation reçue' : 'Attestation manquante', e: att ? 'ok' : 'attente' },
-    { t: photos ? `${photos} photo${photos > 1 ? 's' : ''} du bris` : 'Photos manquantes', e: photos >= 3 ? 'ok' : 'attente' },
-    ...(d.alerte_plaque ? [{ t: 'Plaque à vérifier', e: 'alerte' as const }] : []),
-    { t: d.calibrage_reponse === 'oui' ? 'Calibrage : oui' : d.calibrage_reponse === 'non' ? 'Calibrage : non' : 'Calibrage ?', e: d.calibrage_reponse ? 'ok' : 'attente' },
-    { t: d.cession_signee ? 'Cession signée' : d.cession_signee === false ? 'Cession pas signée' : 'Cession ?', e: d.cession_signee ? 'ok' : 'attente' },
-    { t: d.rg_dossier ? `Réseau Glace n° ${d.rg_dossier}` : 'Pas encore chez Réseau Glace', e: d.rg_dossier ? 'ok' : 'neutre' },
+    { t: cg ? 'Avis d’impôt reçu' : 'Avis d’impôt manquant', e: cg ? 'ok' : 'attente' },
+    { t: att ? 'Taxe foncière reçue' : 'Taxe foncière manquante', e: att ? 'ok' : 'attente' },
+    { t: ident ? 'Carte d’identité reçue' : 'Carte d’identité manquante', e: ident ? 'ok' : 'attente' },
     { t: d.date_intervention ? `Pose le ${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : 'Pose pas encore fixée', e: d.date_intervention ? 'ok' : 'attente' },
-    { t: f.technicien ? `Technicien : ${f.technicien.nom}` : d.tech_contact_id ? 'Technicien affecté' : 'Pas de technicien', e: d.tech_contact_id ? 'ok' : 'neutre' },
+    { t: f.technicien ? `Poseur : ${f.technicien.nom}` : d.tech_contact_id ? 'Poseur affecté' : 'Pas de poseur', e: d.tech_contact_id ? 'ok' : 'neutre' },
     ...(d.pose_suspendue_at ? [{ t: 'Pose suspendue', e: 'alerte' as const }] : []),
     { t: d.acquis_at || a('tech_done_at') ? 'Pose faite' : 'Pose à faire', e: d.acquis_at || a('tech_done_at') ? 'ok' : 'neutre' },
     ...(d.cadeau_id ? [{ t: d.cadeau_remis_at ? 'Cadeau réglé / envoyé' : d.cadeau_annonce_at ? 'Cadeau promis, pas encore réglé' : 'Cadeau choisi', e: d.cadeau_remis_at ? 'ok' as const : 'attente' as const }] : []),
