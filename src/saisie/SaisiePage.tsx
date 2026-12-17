@@ -1293,7 +1293,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           {/* 15/12/2026 (propriétaire) : le calibrage (oui / non) se renseigne dans le CRM, pas dans la saisie (elle ne peut pas le savoir) */}
           {/* 10/12/2026 : la saisie propose le rendez-vous (souhaits de la cliente → calibreur → technicien) ; la saisie confirme (le CRM peut aussi) */}
           {/* 17/12/2026 (Eco Habitat) : la pose se fixe dans le CRM (lien au menu complet, code CRM) ; les télépros la voient seulement */}
-          {VUES_LIEN === null ? <div className="card step-card"><h2>📅 La pose</h2>
+          {VUES_LIEN === null && !!lireProfil(token)?.nom ? <div className="card step-card"><h2>📅 La pose</h2>
             <PoseCee dossier={d as unknown as Dossier} onChange={() => void charger()} api={poseApi} />
             <ConstAppBouton dossierId={id} lienVia={async () => (await appel<{ lien?: string }>({ action: 'constapp', token, session, id })).lien ?? null} />
           </div> : ligne('Pose', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}

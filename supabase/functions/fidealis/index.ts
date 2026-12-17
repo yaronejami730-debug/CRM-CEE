@@ -58,7 +58,8 @@ Deno.serve(async (req) => {
   const p = (await req.json().catch(() => ({}))) as { action?: string; dossier?: string }
   if (p.action !== 'lien' || !UUID.test(p.dossier ?? '')) return json(400, { error: 'Requête invalide.' })
   // L'utilisateur doit pouvoir lire ce dossier avec ses propres droits (RLS) : bureau ou poseur affecté
-  const r = await fetch(`${url}/rest/v1/dossiers?id=eq.${p.dossier}&select=id,numero,client_nom,client_prenom,client_adresse,client_telephone,client_email,rdv_commune`, { headers: { apikey: anon || svc, Authorization: auth } })
+  const interne = auth === `Bearer ${svc}`   // appel de saisie-dossier (lien CRM déjà contrôlé là-bas)
+  const r = await fetch(`${url}/rest/v1/dossiers?id=eq.${p.dossier}&select=id,numero,client_nom,client_prenom,client_adresse,client_telephone,client_email,rdv_commune`, { headers: interne ? H : { apikey: anon || svc, Authorization: auth } })
   const d = r.ok ? ((await r.json()) as Record<string, string | null>[])[0] : undefined
   if (!d) return json(403, { error: 'Dossier inaccessible.' })
   const sha1 = hex(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(cle)))

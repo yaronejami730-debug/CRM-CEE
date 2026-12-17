@@ -211,6 +211,7 @@ Deno.serve(async (req) => {
       return json(req, 200, { jeton: secret, ...(await creerSession(`${secret}:${code}`)) })
     }
     const lien = await lireLien(p.req.token, secret, url, H)
+    const lienAcces = lien   // 17/12/2026 : nom distinct (un « let lien » local plus bas masque celui-ci)
     if (!lien) {
       if (!(await hit(`saisie-bad:${ip}`, 10, 3600))) return json(req, 429, { error: 'Trop de demandes. Réessayez dans quelques minutes.' })
       return json(req, 404, { error: 'Ce lien n’est plus valable.' })
@@ -680,7 +681,7 @@ Deno.serve(async (req) => {
       }
       // 17/12/2026 (Eco Habitat) : la pose et ConstApp, réservés au lien CRM (menu complet) : les télépros ne fixent pas les poses
       if (p.req.action === 'pose_infos' || p.req.action === 'pose' || p.req.action === 'constapp') {
-        if (lien.vues !== null) return json(req, 403, { error: 'Réservé au CRM.' })
+        if (!lienAcces || lienAcces.vues !== null || !lienAcces.nom) return json(req, 403, { error: 'Réservé au CRM.' })   // lien nominatif au menu complet (code CRM), pas le lien télépro principal
         if (p.req.action === 'constapp') {
           const r = await fetch(`${url}/functions/v1/fidealis`, { method: 'POST', headers: { Authorization: `Bearer ${svc}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'lien', dossier: id }) }).catch(() => null)
           const j = r ? ((await r.json().catch(() => ({}))) as { lien?: string; error?: string }) : {}
