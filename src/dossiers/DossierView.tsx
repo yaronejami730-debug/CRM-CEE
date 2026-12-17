@@ -41,7 +41,8 @@ import Appels from './Appels'
 import RappelCrm from '../rappel/RappelCrm'
 import { e164 } from '../../supabase/functions/ringover/lib.ts'
 import { appelerRingover, lancerAppelCrm } from '../lib/ringover'
-import SinistreCRM from './SinistreCRM'
+import QualifResume from './QualifResume'
+import { CATEGORIE_LABEL } from '../../supabase/functions/_shared/cee'
 import Circonstances from './Circonstances'
 import CalibrageQuestion from './CalibrageQuestion'
 import { verifierCirconstances } from '../../supabase/functions/_shared/circonstances-regle'
@@ -51,7 +52,7 @@ import { cessionCrm } from './MoteurRdv'
 import VerifBdg from './VerifBdg'
 import { surMajBdg } from '../lib/bdgDirect'
 const DispatchSheet = lazy(() => import('../dispatch/DispatchSheet'))
-const RdvPanel = lazy(() => import('../rdv/RdvPanel'))
+import PoseCee from './PoseCee'
 const PriseRdv = lazy(() => import('../rdv/PriseRdv'))
 const PhotosTech = lazy(() => import('../tech/TechCrm').then((m) => ({ default: m.PhotosTech })))
 const MessagerieTech = lazy(() => import('../tech/TechCrm').then((m) => ({ default: m.MessagerieTech })))
@@ -60,7 +61,9 @@ const AnalyseIA = lazy(() => import('./AnalyseIA'))
 const MargeDossier = lazy(() => import('../marge/MargeDossier'))
 const TechCrm = lazy(() => import('../tech/TechCrm'))
 
+// 17/12/2026 (Eco Habitat) : CEE, plus de calibreur, de photos (système horodaté à part), de checklist ni de marge vitrage
 const ALL_TABS = ['Infos', 'Pièces', 'Technicien', 'Calibreur', 'Messages', 'Checklist', 'Photos', 'Documents', 'Marge', 'Historique'] as const
+const CACHES_CEE = new Set<string>(['Calibreur', 'Checklist', 'Photos', 'Marge'])
 type Tab = (typeof ALL_TABS)[number]
 
 export default function DossierView() {
@@ -95,7 +98,7 @@ export default function DossierView() {
 function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: string) => void; load: () => Promise<void> }) {
   const { isAdmin, isStaff, role, session } = useAuth()
   const { techniciens, calibreurs, ready: refsReady } = useRefs()
-  const [tab, setTab] = useState<Tab>(role === 'technicien' || role === 'calibreur' ? 'Checklist' : new URLSearchParams(location.search).get('onglet') === 'messages' ? 'Messages' : new URLSearchParams(location.search).get('onglet') === 'calibreur' ? 'Calibreur' : 'Infos')   // tout le bureau (administrateur, opérateur, télépro) arrive sur les informations du dossier ; le technicien et le calibreur sur leur checklist
+  const [tab, setTab] = useState<Tab>(role === 'technicien' || role === 'calibreur' ? 'Infos' : new URLSearchParams(location.search).get('onglet') === 'messages' ? 'Messages' : new URLSearchParams(location.search).get('onglet') === 'calibreur' ? 'Calibreur' : 'Infos')   // tout le bureau (administrateur, opérateur, télépro) arrive sur les informations du dossier ; le technicien et le calibreur sur leur checklist
   const loc = useLocation()
   const [exporting, setExporting] = useState(false)
   const [dispatch, setDispatch] = useState<null | 'tech' | 'calibreur'>(null)
@@ -116,7 +119,7 @@ function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: s
   // 15/12/2026 (propriétaire) : Historique en onglet, à côté de Marge (administrateur) : tout ce qui s'est passé sur le dossier, qui, quand
   // bureau (25/11/2026) : plus de Checklist ; l'onglet Photos montre les 4 photos du technicien pour l'expert
   // 25/11/2026 : onglet « Marge » (calculateur de marge du dossier), administrateur seulement
-  const TABS = ALL_TABS.filter((t) => (isAdmin || t !== 'Historique') && (isStaff || t !== 'Documents') && (!isStaff || t !== 'Checklist') && (isAdmin || t !== 'Marge') && (isStaff || (t !== 'Technicien' && t !== 'Calibreur' && t !== 'Pièces')))
+  const TABS = ALL_TABS.filter((t) => !CACHES_CEE.has(t) && (isAdmin || t !== 'Historique') && (isStaff || t !== 'Documents') && (!isStaff || t !== 'Checklist') && (isAdmin || t !== 'Marge') && (isStaff || (t !== 'Technicien' && t !== 'Calibreur' && t !== 'Pièces')))
   const [menu, setMenu] = useState(false)
   const [sec, setSec] = useState<Record<string, boolean>>({})
   const [cloture, setCloture] = useState<{ busy: boolean; err: string }>({ busy: false, err: '' })
@@ -261,16 +264,11 @@ function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: s
       )}
 
       <section className="dossier-head">
-        {isStaff && d.cession_signee === false && !d.date_intervention && <p className="cession-alerte" role="alert">✍️ <b>Cession de créance pas encore signée.</b> Dites au client : <i>« Vous serez recontacté pour signer la cession de créance. »</i> Les créneaux se proposent quand même (bouton « Demander au bureau de la faire signer » dans Rendez-vous).</p>}
-        {isStaff && d.alerte_plaque && <p className="alerte-plaque" role="alert">⚠️ <b>Attention, problème sur ce dossier :</b> {d.alerte_plaque} <span className="muted">Rien n’est bloqué : vérifiez l’avis d’impôt et l’attestation dans les pièces du client.</span></p>}
         <div className="dossier-top">
           <div className="dossier-id">
-            <Plate value={d.plaque} size="lg" />
-            <div><h1>{[d.marque, d.modele].filter(Boolean).join(' ') || 'Véhicule non renseigné'}</h1>
-              <p className="sub">{d.numero}{d.client_nom ? ` — ${[d.client_prenom, d.client_nom].filter(Boolean).join(' ')}` : ''} · {vitrageLabel(d.vitrage)}</p></div>
+            <div><h1>{[d.client_prenom, d.client_nom].filter(Boolean).join(' ') || 'Client non renseigné'}</h1>
+              <p className="sub">{d.numero}{d.rdv_commune ? ` · ${d.rdv_commune}` : ''}{(d as { categorie_revenus?: string | null }).categorie_revenus ? ` · ${CATEGORIE_LABEL[(d as unknown as { categorie_revenus: keyof typeof CATEGORIE_LABEL }).categorie_revenus] ?? ''}` : ''}</p></div>
           </div>
-          {/* 16/12/2026 (propriétaire) : Vérif BDG d'un coup d'œil, en haut à droite, dès l'ouverture du dossier */}
-          {isStaff && <VerifBdg compact dossierId={d.id} valeur={d.verif_bdg} onFait={() => void load()} />}
           <div className="head-actions">{isStaff && e164(d.client_telephone) && <a className="btn primary btn-appel" href={`tel:+${e164(d.client_telephone)}`} title={`Appeler ${d.client_telephone} avec Ringover`} onClick={(e) => { if (appelerRingover(d.client_telephone, lancerAppelCrm)) e.preventDefault() }}>📞 Appeler</a>}{isStaff && ['Nouveau', 'Infos client reçues', 'Garantie vérifiée', 'Accord assureur'].includes(d.statut) && <EtapeChip etape={d.etape_bureau} />}<StatusChip statut={d.statut} simple={!isStaff} />{isStaff && !d.date_intervention && d.statut !== 'Annulé' && d.statut !== 'Clos' && <PriseRdvBouton cle={d.id} api={{ lire: () => cessionCrm.lire(d.id), repondre: (v) => cessionCrm.repondre(d.id, v) }} onAller={() => { setTab('Technicien'); window.setTimeout(() => document.getElementById('bloc-rdv')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250) }} />}{isStaff && !(d as { acquis_at?: string | null }).acquis_at && !!d.date_intervention && d.date_intervention.slice(0, 10) <= paris(new Date()).jour && !['Annulé', 'Clos'].includes(d.statut) && <button type="button" className="btn small btn-pose-finie" title="L’intervention est passée : confirmez la pose (onglet Technicien)" onClick={() => { setTab('Technicien'); setTimeout(() => document.querySelector('.tc-pose')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200) }}>✓ Pose terminée ?</button>}{reponse ? <span className={`chip ${reponse.tone}`} title={reponse.detail}>{reponse.label}</span> : chip && !termine && <span className={`chip ${chip.tone}`}>{chip.label}</span>}</div>
         </div>
         {/* 25/11/2026 : en haut, les étapes du dossier (celles du bureau), plus le statut technique */}
@@ -278,20 +276,6 @@ function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: s
         {/* 10/12/2026 : le rendez-vous de pose (et le calibrage) en haut du dossier, dès qu'il est confirmé ; « en cours de recherche » avant.
             « Pose terminée ? » comparait avec la date UTC (entre minuit et 1 h, la veille) : jour de Paris maintenant. */}
         {isStaff && <RdvEnTete dossier={d} />}
-        {/* 02/12/2026 : les circonstances toujours visibles en haut du dossier ; en rouge si la saisie ne les a pas écrites */}
-        {isStaff && <div className={`dv-circ${verifierCirconstances(d.contexte_sinistre).ok ? '' : ' manque'}`} id="dv-circ">
-          <Circonstances obligatoire texte={d.contexte_sinistre} enregistrer={async (t) => {
-            const { error } = await supabase.from('dossiers').update({ contexte_sinistre: t || null }).eq('id', d.id)
-            if (error) throw new Error('Enregistrement impossible.')
-            refresh()
-          }} />
-        </div>}
-        {/* 09/12/2026 : « Nécessite un calibrage ? » dès la création du dossier, entre les circonstances et le résumé */}
-        {isStaff && <CalibrageQuestion valeur={d.calibrage_reponse} dossier={d} enregistrer={async (v) => {
-          const { error } = await supabase.from('dossiers').update({ calibrage_reponse: v, calibrage_requis: v === 'oui' }).eq('id', d.id)
-          if (error) throw new Error('Enregistrement impossible.')
-          refresh()
-        }} />}
         {/* 25/11/2026 : « À faire maintenant » remplacé par l'analyse de l'IA (demande du propriétaire) */}
         {isStaff ? (<>
           <Suspense fallback={null}><AnalyseIA dossierId={d.id} etape={d.etape_bureau ?? 'nouveau'} telephone={d.client_telephone} onChange={refresh} aller={(o) => setTab(o)} poseFaite={blocageTech(d) !== null} /></Suspense>
@@ -312,11 +296,11 @@ function Body({ d, msg, setMsg, load }: { d: Dossier; msg: string; setMsg: (s: s
         {tab === 'Infos' && !isStaff && <InfoReadOnly d={d} />}
         {/* 25/11/2026 : plus de blocs à déplier, tout est à plat, dans l'ordre du parcours. Ancien « Rendez-vous et technicien » et « Suivi » retirés (anciens comptes) */}
         {tab === 'Infos' && isStaff && <div className="blocs">
-          <section className="bloc" id="sec-sinistre"><h3>Le sinistre</h3><SinistreCRM d={d} onChange={refresh} /></section>
+          <section className="bloc" id="sec-qualif"><h3>🏠 Qualification CEE</h3><QualifResume d={d} /></section>
           <section className="bloc" id="sec-commande"><h3>🔧 Commande et pose de la PAC</h3><CommandePac dossier={d} onChange={refresh} /></section>
           <section className="bloc" id="sec-appels"><h3>📞 Appels</h3>{!termine && <RappelCrm dossierId={d.id} email={d.client_email} />}<Appels dossierId={d.id} telephone={d.client_telephone} /></section>
-          <section className="bloc" id="sec-infos"><h3>📋 Client, véhicule, assurance</h3><DossierForm dossier={d} techniciens={techniciens} calibreurs={calibreurs} onSave={save} /></section>
-          <section className="bloc" id="sec-prix"><h3>📍 Lieu, météo et prix</h3><Suspense fallback={null}><RdvPanel dossier={d} onChange={refresh} /></Suspense></section>
+          <section className="bloc" id="sec-infos"><h3>📋 Client et logement</h3><DossierForm dossier={d} techniciens={techniciens} calibreurs={calibreurs} onSave={save} /></section>
+          <section className="bloc" id="sec-prix"><h3>📅 La pose</h3><PoseCee dossier={d} onChange={refresh} /></section>
           <section className="bloc bloc-cloture" id="sec-cloture"><h3>🔒 Clôture du dossier</h3>
             {termine
               ? <p>Dossier <b>{d.statut === 'Annulé' ? 'annulé' : 'clôturé'}</b>. Il est conservé <b>12 mois</b>, puis supprimé définitivement du serveur.</p>

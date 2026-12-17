@@ -145,7 +145,7 @@ describe('attestation : PDF', () => {
   })
 
   it('avec le logo (chargé comme dans le navigateur) : toujours une page, pas de nom en texte', async () => {
-    const logo = readFileSync(process.cwd() + '/public/eh-logo.png')
+    const logo = readFileSync(process.cwd() + '/public/eh2-logo.png')
     vi.stubGlobal('fetch', async () => new Response(logo))
     const { pdf, txt } = await rendu(base({ type: 'cheque', emetteur: 'Cadhoc', numero: '1' }))
     expect(pdf.getPageCount()).toBe(1)

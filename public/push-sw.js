@@ -7,8 +7,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(Promise.all([
     self.registration.showNotification(d.title || 'Eco Habitat', {
       body: typeof d.body === 'string' ? d.body : 'Nouveau message',   // 09/12/2026 : corps vide permis (« 🟠 Nouveau lead »)
-      icon: typeof d.icon === 'string' && /^\/notif\/[a-z-]+\.png$/.test(d.icon) ? d.icon : '/eh-icon-192.png',   // 09/12/2026 : logo de couleur selon le type (saisie)
-      badge: '/eh-badge-96.png', tag: d.tag || 'saisie', renotify: true, data: { url: d.url || '/' },
+      icon: typeof d.icon === 'string' && /^\/notif\/[a-z-]+\.png$/.test(d.icon) ? d.icon : '/eh2-icon-192.png',   // 09/12/2026 : logo de couleur selon le type (saisie)
+      badge: '/eh2-badge-96.png', tag: d.tag || 'saisie', renotify: true, data: { url: d.url || '/' },
     }),
     self.clients.matchAll({ type: 'window', includeUncontrolled: true })
       .then((cs) => cs.forEach((c) => c.postMessage({ type: 'push', url: d.url || '/' }))).catch(() => undefined),

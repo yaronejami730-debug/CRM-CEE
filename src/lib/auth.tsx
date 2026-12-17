@@ -40,7 +40,7 @@ function Notice({ title, text, onRetry }: { title: string; text: string; onRetry
   // 11/12/2026 : « Réessayer » en premier quand l'échec peut venir du réseau : « Se déconnecter » faisait perdre la session pour rien
   return (
     <div className="login">
-      <img className="logo-img big" src="/eh-logo.png" alt="Eco Habitat" />
+      <img className="logo-img big" src="/eh2-logo.png" alt="Eco Habitat" />
       <div className="card login-card"><h1>{title}</h1><p className="muted">{text}</p>
         {onRetry && <button className="btn primary" onClick={onRetry}>Réessayer</button>}
         <button className={onRetry ? 'btn' : 'btn primary'} style={onRetry ? { marginTop: 8 } : undefined} onClick={() => supabase.auth.signOut()}>Se déconnecter</button></div>

@@ -63,7 +63,7 @@ describe('e-mail 2 « préparation de votre dossier »', () => {
     const m = prep({ prenom: 'Jean', assureur: 'MAIF' })
     expect(m.subject).toBe('Eco Habitat : votre demande est prise en charge')
     expect(m.html).toContain('>Votre demande est prise en charge</h1>'); expect(m.html).toContain('Un conseiller a pris connaissance de votre demande : voici les documents à préparer.')
-    expect(m.html).toContain('eh-logo.png'); expect(m.html).toContain('dans le cadre de votre demande.')
+    expect(m.html).toContain('eh2-logo.png'); expect(m.html).toContain('dans le cadre de votre demande.')
     expect(m.text.startsWith(`Bonjour Jean,\n\n${INTRO}`)).toBe(true)
   })
   it('très court : 3 éléments, ni photos, ni déroulé, ni espace client, ni signature en plus du pied de page', () => {

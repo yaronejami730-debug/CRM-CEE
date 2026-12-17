@@ -6,7 +6,7 @@ import { dateTimeFR } from './types'
 // « Suivi du lien » (bouton 👁 de Pièces du client, 22/11/2026) : tout ce qui s'est passé sur le lien du client, du plus récent au plus ancien.
 // Envois et désactivations (client_tokens), relances automatiques (lien_relances), et chaque action du client sur son portail
 // (portal_events, SQL 74) : ouverture, étape vue, étape passée, pièce envoyée, champs remplis, choix WhatsApp, déclaration.
-const ETAPE: Record<string, string> = { date: 'Date du sinistre', carte_grise: 'Avis d’impôt', assurance: 'Taxe foncière', photo_plan_large: 'Photo du pare-brise en entier', photo_gros_plan: 'Photo en gros plan', photo_interieur: 'Photo de l’intérieur', adresse: 'Adresse d’intervention', recap: 'Récapitulatif', done: 'Confirmation' }
+const ETAPE: Record<string, string> = { avis_impot: 'Avis d’impôt', taxe_fonciere: 'Taxe foncière', identite: 'Carte d’identité', date: 'Date', carte_grise: 'Avis d’impôt', assurance: 'Taxe foncière', photo_plan_large: 'Photo du pare-brise en entier', photo_gros_plan: 'Photo en gros plan', photo_interieur: 'Photo de l’intérieur', adresse: 'Adresse d’intervention', recap: 'Récapitulatif', done: 'Confirmation' }
 const CHAMP: Record<string, string> = { date_sinistre: 'date du sinistre', adresse: 'adresse d’intervention', assureur: 'assurance', nom: 'nom', prenom: 'prénom', email: 'e-mail', telephone: 'téléphone', immatriculation: 'plaque', vin: 'VIN', n_contrat: 'n° de contrat' }
 const CANAL: Record<string, string> = { email: 'e-mail', sms: 'SMS', 'email+sms': 'SMS + e-mail', manuel: 'à la main' }
 type Ligne = { at: string; icone: string; texte: string; ton?: 'ok' | 'alerte' | 'neutre' }

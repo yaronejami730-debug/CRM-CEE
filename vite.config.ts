@@ -62,7 +62,7 @@ export default defineConfig({
     VitePWA({
       // 'prompt' : la nouvelle version attend que l'utilisateur clique « Mettre à jour » (voir main.tsx), au lieu de recharger tous les onglets
       registerType: 'prompt',
-      includeAssets: ['eh-logo-carre.png', 'eh-logo-blanc.png'],
+      includeAssets: ['eh2-logo-carre.png', 'eh2-logo-blanc.png'],
       manifest: {
         name: 'Eco Habitat',
         short_name: 'Eco Habitat',
@@ -74,8 +74,8 @@ export default defineConfig({
         // 11/12/2026 : même couleur que <meta name="theme-color"> d'app.html (avant : orange ici, beige dans la page → barre et écran de lancement différents)
         theme_color: '#F7F9F5',
         icons: [
-          { src: '/eh-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: '/eh-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
+          { src: '/eh2-icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: '/eh2-icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
         ],
       },
       workbox: {

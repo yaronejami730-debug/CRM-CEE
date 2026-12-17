@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { CATEGORIE_COURT } from '../../supabase/functions/_shared/cee'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
 import { ETAT, ETATS, aCompter, aTraiter, niveauNrp } from '../saisie/etatsLead'
@@ -13,7 +14,7 @@ import LeadsStats, { type LeadsStatsData } from '../stats/LeadsStats'
 // « Appeler » qui ouvre Ringover dans le navigateur avec le numéro, les notifications sur cet ordinateur, et les statistiques
 // (jour par jour jusqu'à la pose, provenance, dépenses pub).
 interface Lead {
-  id: string; contact_prenom: string | null; contact_nom: string | null; telephone: string | null; email: string | null; plaque: string | null
+  id: string; fiche_estimee?: string | null; contact_prenom: string | null; contact_nom: string | null; telephone: string | null; email: string | null; plaque: string | null
   ville: string | null; code_postal: string | null; source: string | null; vehicule: string | null; dommage: string | null; notes: string | null
   statut: string; etat: string; next_callback_at?: string | null; call_count: number; last_call_at: string | null; demande_at: string | null; created_at: string; dossier_id: string | null; dossier_numero: string | null
 }
@@ -121,13 +122,13 @@ export default function LeadsCRM() {
           {vus.map((x) => {
             const [s, cls] = src(x.source), e = etatDe(x)
             const nom = [x.contact_prenom, x.contact_nom].filter(Boolean).join(' ')
-            const demande = [x.dommage, x.vehicule, [x.code_postal, x.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · ')
+            const demande = [[x.code_postal, x.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · ')
             return (
               <div key={x.id} role="row" className={`ldl-l${e === 'nouveau' ? ' neuf' : ''}`}>
                 <span className="ldl-src"><span className={`ld-src ${cls}`}>{s}</span></span>
                 <span className="ldl-nom"><b>{nom || x.email || 'Contact'}</b>{x.email && nom ? <small>{x.email}</small> : null}</span>
                 <span className="ldl-tel">{x.telephone ? <a href={`tel:${telFr(x.telephone).replace(/\s/g, '')}`} onClick={(ev) => { if (appelerRingover(x.telephone, lancerAppelCrm)) ev.preventDefault(); void statut(x, null, true) }}>{telFr(x.telephone)}</a> : '—'}</span>
-                <span className="ldl-dem">{demande || '—'}</span>
+                <span className="ldl-dem">{x.fiche_estimee ? <span className={`fiche-est f-${x.fiche_estimee}`} title="Fiche estimée d’après la pub / la data (pas le vrai RFR) : à confirmer à la saisie">≈ {CATEGORIE_COURT[x.fiche_estimee as keyof typeof CATEGORIE_COURT] ?? ''}</span> : null}{demande || (x.fiche_estimee ? '' : '—')}</span>
                 <span className="ldl-quand" title={new Date(x.demande_at ?? x.created_at).toLocaleString('fr-FR')}>{ilYa(x.demande_at ?? x.created_at)}</span>
                 <span className="ldl-etat">
                   {e === 'dossier' ? <span className="ld-etat-sel g-gagne e-dossier">Dossier {x.dossier_numero ?? 'créé'}</span>

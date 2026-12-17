@@ -17,10 +17,10 @@ type RGB = [number, number, number]
 const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]
 /** Couleurs d'un document. Par défaut : bleu marine (documents officiels). « rouge » : la DA du CRM (src/theme.css). */
 export interface Theme { accent: RGB; ink: RGB; shade: RGB; grey: RGB; fact: RGB; logo: string }
-export const THEME_MARINE: Theme = { accent: [0.04, 0.16, 0.36], ink: [0.08, 0.13, 0.24], shade: [0.93, 0.95, 0.98], grey: [0.42, 0.47, 0.56], fact: [0.04, 0.16, 0.36], logo: 'eh-logo-carre.png' }
-export const THEME_ROUGE: Theme = { accent: hex('#4E8A2A'), ink: hex('#17171A'), shade: hex('#EDF5E6'), grey: hex('#5E5955'), fact: hex('#17171A'), logo: 'eh-logo.png' }
+export const THEME_MARINE: Theme = { accent: [0.04, 0.16, 0.36], ink: [0.08, 0.13, 0.24], shade: [0.93, 0.95, 0.98], grey: [0.42, 0.47, 0.56], fact: [0.04, 0.16, 0.36], logo: 'eh2-logo-carre.png' }
+export const THEME_ROUGE: Theme = { accent: hex('#4E8A2A'), ink: hex('#17171A'), shade: hex('#EDF5E6'), grey: hex('#5E5955'), fact: hex('#17171A'), logo: 'eh2-logo.png' }
 
-// Logo Eco Habitat (public/eh-logo-carre.png ou logo-couleur.png), chargé une seule fois par fichier. Sans logo (hors navigateur, hors ligne) : en-tête texte.
+// Logo Eco Habitat (public/eh2-logo-carre.png ou logo-couleur.png), chargé une seule fois par fichier. Sans logo (hors navigateur, hors ligne) : en-tête texte.
 const logoBytes = new Map<string, Promise<Uint8Array | null>>()
 function loadLogo(file: string): Promise<Uint8Array | null> {
   let p = logoBytes.get(file)

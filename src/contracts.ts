@@ -21,7 +21,7 @@ export const CLIENT_PHOTO_SLOTS = [
 export type ClientPhotoKey = (typeof CLIENT_PHOTO_SLOTS)[number]['key']
 /** Libellés des pièces du client côté équipe. CEE (SQL 170) : clés internes conservées, cl_carte_grise = avis d'impôt, cl_memo_assurance = taxe foncière. */
 export const CLIENT_SLOT_LABEL: Record<string, string> = {
-  cl_carte_grise: 'Avis d’impôt', cl_memo_assurance: 'Taxe foncière', cl_identite: 'Carte d’identité', cl_bris_2: 'Photo 1 · gros plan de l’impact', cl_bris_3: 'Photo 2 · kilométrage (compteur)', cl_bris_1: 'Photo 3 · voiture de face, plaque visible',
+  cl_carte_grise: 'Avis d’impôt', cl_memo_assurance: 'Taxe foncière', cl_identite: 'Carte d’identité', cl_bris_2: 'Photo 1', cl_bris_3: 'Photo 2', cl_bris_1: 'Photo 3',
   cl_bris_4: 'Photo supplémentaire 1', cl_bris_5: 'Photo supplémentaire 2', cl_bris_6: 'Photo supplémentaire 3', cl_vin: 'VIN',
 }
 /** 09/12/2026 : mêmes libellés, adaptés à ce que la saisie a coché (custode, vitre gauche, lunette…) */

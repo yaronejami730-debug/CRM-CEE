@@ -44,7 +44,7 @@ export default function Login() {
   return (
     <div className="login-wrap">
       <section className="login-hero" aria-hidden="false">
-        <img className="logo-img" src="/eh-logo-blanc.png" alt="Eco Habitat" />
+        <img className="logo-img" src="/eh2-logo-blanc.png" alt="Eco Habitat" />
         <div>
           <h2>Chaque dossier de rénovation, suivi de bout en bout.</h2>
           <p>Leads, qualification, pièces du client, visite technique et pose réunis, du premier appel jusqu’au dossier CEE.</p>

@@ -1,10 +1,10 @@
 // Qualification CEE (pompe à chaleur, Coup de pouce Chauffage) : questions de la saisie, barème de revenus, catégorie du foyer.
 // Logique pure, partagée par la saisie (src/saisie), le CRM et la fonction saisie-dossier. Testée par vitest (src/edge/cee.test.ts).
 //
-// Barème : plafonds de ressources Anah 2025 (« ancien barème », demandé par le propriétaire le 17/12/2026 en attendant le nouveau).
-// Source : Anah, plafonds applicables depuis le 1er janvier 2025 (relevés le 17/12/2026). Les 4 fiches :
+// Barème : plafonds de ressources Anah en vigueur depuis le 1er janvier 2026 (« ancien barème » : le nouveau barème 2027 n'est pas encore
+// appliqué, demandé par le propriétaire le 17/12/2026). Source : Anah, janvier 2026 (relevé sur hellowatt.fr le 17/12/2026). Les 4 fiches :
 //   bleue = très modeste, jaune = modeste, violette = intermédiaire, rose = supérieur (au-dessus du plafond intermédiaire).
-// Revenu = somme des revenus fiscaux de référence (RFR) de tout le foyer. Changer le barème : remplacer BAREME et BAREME_VALIDITE.
+// Revenu = somme des revenus fiscaux de référence (RFR) de tout le foyer. Passer au barème 2027 : remplacer BAREME et BAREME_VALIDITE.
 
 export type Zone = 'idf' | 'hors_idf'
 export type Categorie = 'tres_modeste' | 'modeste' | 'intermediaire' | 'superieur'
@@ -13,19 +13,19 @@ type Plafonnee = Exclude<Categorie, 'superieur'>
 /** Plafonds pour 1 à 5 personnes, puis montant par personne supplémentaire. */
 export const BAREME: Record<Plafonnee, Record<Zone, { base: readonly [number, number, number, number, number]; plus: number }>> = {
   tres_modeste: {
-    idf: { base: [23768, 34884, 41893, 48914, 55961], plus: 7038 },
-    hors_idf: { base: [17173, 25115, 30206, 35285, 40388], plus: 5094 },
+    idf: { base: [24031, 35270, 42357, 49455, 56580], plus: 7116 },
+    hors_idf: { base: [17363, 25393, 30540, 35676, 40835], plus: 5151 },
   },
   modeste: {
-    idf: { base: [28933, 42463, 51000, 59549, 68123], plus: 8568 },
-    hors_idf: { base: [22015, 32197, 38719, 45234, 51775], plus: 6525 },
+    idf: { base: [29253, 42933, 51564, 60208, 68877], plus: 8663 },
+    hors_idf: { base: [22259, 32553, 39148, 45735, 52348], plus: 6598 },
   },
   intermediaire: {
-    idf: { base: [40404, 59394, 71060, 83637, 95758], plus: 12122 },
-    hors_idf: { base: [30844, 45340, 54592, 63844, 73098], plus: 9254 },
+    idf: { base: [40851, 60051, 71846, 84562, 96817], plus: 12257 },
+    hors_idf: { base: [31185, 45842, 55196, 64550, 73907], plus: 9357 },
   },
 }
-export const BAREME_VALIDITE = 'Barème Anah 2025 (ancien barème, en attendant le nouveau)'
+export const BAREME_VALIDITE = 'Ancien barème : plafonds 2026 (le nouveau barème 2027 n’est pas encore appliqué)'
 
 export const CATEGORIE_LABEL: Record<Categorie, string> = {
   tres_modeste: 'Fiche bleue · très modeste', modeste: 'Fiche jaune · modeste', intermediaire: 'Fiche violette · intermédiaire', superieur: 'Fiche rose · supérieur',

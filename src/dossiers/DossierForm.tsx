@@ -114,9 +114,7 @@ export default function DossierForm({ dossier, techniciens, calibreurs, onSave, 
     e.preventDefault()
     setOk('')
     // Plaque facultative (souvent inconnue au début : le client la donne via son avis d’impôt) ; si elle est saisie, elle doit être au bon format.
-    if (f.plaque && !isPlate(f.plaque)) { setErr('Plaque invalide (format AA-123-AA).'); plateRef.current?.focus(); return }
     // Base : plaque obligatoire dès que le dossier dépasse « Accord assureur » (contrainte dossiers_plaque_requise_chk)
-    if (dossier && !f.plaque && !['Nouveau', 'Infos client reçues', 'Garantie vérifiée', 'Accord assureur', 'Annulé'].includes(dossier.statut)) { setErr('Plaque obligatoire à partir du statut « Planifié ».'); plateRef.current?.focus(); return }
     // Création : seuls le téléphone et l'e-mail du client sont obligatoires (le lien du portail part par là).
     if (!dossier && !/^(0|\+?33|0033)[1-9]\d{8}$/.test(f.client_telephone.replace(/[\s.-]/g, ''))) { setErr('Téléphone du client obligatoire (10 chiffres, ex. 06 12 34 56 78).'); return }
     if (!dossier && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.client_email.trim())) { setErr('E-mail du client obligatoire.'); return }
@@ -180,6 +178,8 @@ export default function DossierForm({ dossier, techniciens, calibreurs, onSave, 
 
   return (
     <form onSubmit={submit} className="dform">
+      {/* 17/12/2026 (Eco Habitat) : CEE, plus de véhicule ni d’assurance */}
+      {false as boolean && <>
       <fieldset><legend>Véhicule</legend>
         <label>Plaque (facultatif)<input ref={plateRef} className="plate" value={f.plaque} placeholder="AB-123-CD" autoCapitalize="characters"
           onChange={(e) => set('plaque', formatPlate(e.target.value))} /></label>
@@ -206,14 +206,16 @@ export default function DossierForm({ dossier, techniciens, calibreurs, onSave, 
         </div>
       </fieldset>
 
+      </>}
       <fieldset><legend>Client</legend>
         <div className="row2">{inp('client_prenom', 'Prénom')}{inp('client_nom', 'Nom')}</div>
         <div className="row2">{inp('client_telephone', 'Téléphone', { type: 'tel' })}{inp('client_email', 'Email', { type: 'email' })}</div>
-        {inp('client_adresse', 'Adresse (avis d’impôt)')}
+        {inp('client_adresse', 'Adresse du logement')}
         <AdresseInput value={f.rdv_adresse} geo={!!(f.rdv_lat && f.rdv_lon)} onChange={(a) => setF((p) => ({ ...p, rdv_adresse: a.adresse, rdv_lat: a.lat != null ? String(a.lat) : '', rdv_lon: a.lon != null ? String(a.lon) : '',
           rdv_code_insee: a.insee ?? '', rdv_commune: a.commune ?? '' }))} />
       </fieldset>
 
+      {false as boolean && <>
       <fieldset><legend>Assurance</legend>
         {inp('assureur', 'Compagnie')}
         <div className="row2">{inp('n_contrat', 'N° de contrat')}{inp('n_sinistre', 'N° de sinistre')}</div>
@@ -249,8 +251,9 @@ export default function DossierForm({ dossier, techniciens, calibreurs, onSave, 
         </div>
       </fieldset>
 
-      <fieldset><legend>Intervention</legend>
-        {dossier && <p className="hint">Date, heure et technicien : dans « Rendez-vous et technicien », plus haut.</p>}
+      </>}
+      <fieldset><legend>Pose</legend>
+        {dossier && <p className="hint">Date, heure et poseur : dans l’onglet « Technicien ».</p>}
         {!dossier && <>
         <div className="row2">{inp('date_intervention', 'Date', { type: 'date' })}
           <label>Créneau<select value={f.creneau} onChange={(e) => set('creneau', e.target.value)}>
@@ -262,15 +265,6 @@ export default function DossierForm({ dossier, techniciens, calibreurs, onSave, 
           {f.technicien_id && !techniciens.some((p) => p.id === f.technicien_id) && <option value={f.technicien_id} disabled>{techniciens.length ? 'Technicien inconnu' : '…'}</option>}
           {techniciens.map((p) => <option key={p.id} value={p.id}>{p.nom ?? p.id.slice(0, 6)}</option>)}</select></label>
         </>}
-        {/* 11/12/2026 : l'Eurocode sert à reconnaître ce vitrage sur les factures VSF (onglet Documents / Marge) */}
-        {inp('ref_pare_brise', 'Eurocode du vitrage commandé (ex. 2436AGNMV)')}
-        <label className="chk"><input type="checkbox" checked={!!f.calibrage_requis} onChange={(e) => set('calibrage_requis', e.target.checked ? '1' : '')} /> Calibrage requis</label>
-        {f.calibrage_requis && (
-          <label>Sous-traitant de calibrage<select value={f.calibreur_id} onChange={(e) => set('calibreur_id', e.target.value)}>
-            <option value="">—</option>
-            {f.calibreur_id && !calibreurs.some((c) => c.id === f.calibreur_id) && <option value={f.calibreur_id} disabled>{calibreurs.length ? 'Calibreur inconnu' : '…'}</option>}
-            {calibreurs.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
-        )}
       </fieldset>
 
       <div className="form-bar">

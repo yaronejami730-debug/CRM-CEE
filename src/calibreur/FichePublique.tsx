@@ -34,7 +34,7 @@ export default function FichePublique() {
   return (
     <div className="fc"><div className="fc-wrap">
       <div className="fc-demo"><b>APERÇU</b> : fausses données. Rien n’est envoyé.</div>
-      <img className="fc-logo" src="/eh-logo.png" alt="Eco Habitat" />
+      <img className="fc-logo" src="/eh2-logo.png" alt="Eco Habitat" />
 
       {etape !== 'fiche' && (
         <section><div className="fc-gate">

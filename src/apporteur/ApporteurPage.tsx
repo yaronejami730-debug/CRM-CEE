@@ -179,7 +179,7 @@ export default function ApporteurPage() {
 function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="portal apporteur">
-      <img src="/eh-logo.png" alt="Eco Habitat" className="logo" />
+      <img src="/eh2-logo.png" alt="Eco Habitat" className="logo" />
       {children}
     </div>
   )

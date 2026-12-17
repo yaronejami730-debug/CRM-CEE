@@ -52,7 +52,7 @@ const crmDemo = (): Plugin => ({
         if (b.action === 'abonner') return send(200, { ok: true })
         if (b.action === 'messages') return send(200, { messages: msgs })
         if (b.action === 'ecrire') { msgs.push({ id: msgs.length + 1, moi: true, qui: 'Moi', texte: String((b as { texte?: string }).texte ?? ''), le: new Date().toISOString() }); return send(200, { ok: true }) }
-        if (b.action === 'piece') { res.setHeader('Content-Type', 'image/png'); return res.end(fs.readFileSync(path.resolve(__dirname, 'public/eh-logo.png'))) }
+        if (b.action === 'piece') { res.setHeader('Content-Type', 'image/png'); return res.end(fs.readFileSync(path.resolve(__dirname, 'public/eh2-logo.png'))) }
         if (b.action === 'create') return send(200, { ok: true, numero: 'EPB-2026-DEMO', envoi: 'email+sms' })
         send(400, { error: 'Requête invalide.' })
       })

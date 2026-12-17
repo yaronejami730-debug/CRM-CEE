@@ -345,7 +345,8 @@ Deno.serve(async (req) => {
     }
     if (p.req.action === 'leads') {
       const lireL = (plus: string) => fetch(`${url}/rest/v1/leads?kind=eq.client&do_not_contact=eq.false&source=not.in.(%22Rappel%20manuel%22,%22Retour%20terrain%20du%20technicien%22)&select=dossier_id,id,contact_prenom,contact_nom,telephone,email,plaque,ville,code_postal,source,campagne,annonce,formulaire,plateforme,vehicule,dommage,notes,statut,etat,next_callback_at,call_count,last_call_at,demande_at,created_at${plus}&order=demande_at.desc.nullslast,created_at.desc&limit=1000`, { headers: H })
-      let r = await lireL(',commentaire,brouillon')   // SQL 141
+      let r = await lireL(',commentaire,brouillon,fiche_estimee')   // SQL 141, 176
+      if (!r.ok) r = await lireL(',commentaire,brouillon')
       if (!r.ok) r = await lireL('')
       if (!r.ok) return json(req, 502, { error: 'Leads indisponibles. Réessayez.' })
       // leads LeadGold seulement (28/11/2026 : plus les landings), du plus récent au plus ancien d'après leur date d'arrivée
@@ -809,7 +810,7 @@ Deno.serve(async (req) => {
         try { lien = portalLink(env('PORTAL_BASE_URL').replace(/\/+$/, ''), new TextDecoder().decode(await decryptBytes(ring, unb64(t.token_chiffre), `portail:${t.id}`))) } catch { /* lien illisible : non affiché */ }
       }
       const { pieces, demandes } = await piecesP
-      const champs = ['merci_a_envoyer', 'merci_envoye_at', 'tech_done_at', 'cadeau_id', 'cadeau_nom', 'cadeau_choisi_at', 'cadeau_annonce_at', 'date_intervention', 'heure_intervention', 'acquis_at', 'id', 'numero', 'statut', 'created_at', 'client_prenom', 'client_nom', 'client_telephone', 'client_email', 'client_adresse', 'elements_endommages', 'contexte_sinistre',
+      const champs = ['qualif', 'zone_revenus', 'categorie_revenus', 'pac_modele', 'telepro', 'lead_source', 'merci_a_envoyer', 'merci_envoye_at', 'tech_done_at', 'cadeau_id', 'cadeau_nom', 'cadeau_choisi_at', 'cadeau_annonce_at', 'date_intervention', 'heure_intervention', 'acquis_at', 'id', 'numero', 'statut', 'created_at', 'client_prenom', 'client_nom', 'client_telephone', 'client_email', 'client_adresse', 'elements_endommages', 'contexte_sinistre',
         'date_sinistre', 'date_declaration', 'lieu_sinistre', 'date_intervention', 'heure_intervention', 'plaque', 'marque', 'modele', 'assureur', 'franchise',
         // 02/12/2026 : presque tout le CRM dans la fiche de la saisie
         'vin', 'annee', 'n_contrat', 'n_sinistre', 'rg_dossier', 'calibrage_reponse', 'tech_contact_id', 'tech_envoye_at', 'pose_suspendue_at', 'pose_suspendue_raison', 'pose_suspendue_note', 'tech_facturation_at', 'nrp', 'source', 'vitrage',

@@ -1,4 +1,5 @@
 import { telFr } from '../lib/telFr'
+import { CATEGORIE_COURT } from '../../supabase/functions/_shared/cee'
 import { ongletDeLUrl, selectionDeLUrl, texteSelection, type Selection } from './lienProfond'
 import { ChoixVueRG, useVueRG } from '../ui/VueRG'
 import { aidePlanLarge, courtPlanLarge, titreGrosPlan, zoneDossier, type Zone } from '../../supabase/functions/_shared/photos-vitrage'
@@ -39,7 +40,8 @@ import { abonnerPush, CONSIGNE_IPHONE, ecouterMessages, installee, iPhone, prepa
 import InstallerApp from './InstallerApp'
 import QualifCee from './QualifCee'
 import { QUALIF_VIDE, zoneDe, type Qualif } from '../../supabase/functions/_shared/cee'
-import CadeauChoix from '../ui/CadeauChoix'
+import QualifResume from '../dossiers/QualifResume'
+import type { Dossier } from '../dossiers/types'
 import { OuiNon } from '../ui/Choix'
 import ApercuPiece, { IconeAttestation, IconeCarteGrise, IconePhotos } from './ApercuPiece'
 import { CIRCONSTANCES_MIN } from '../../supabase/functions/saisie-dossier/lib'
@@ -291,7 +293,7 @@ function Shell({ children, large, cloche, nav }: { children: React.ReactNode; la
   useBarreClavier()
   const haut = (
     <div className="saisie-haut">
-      <button type="button" className="logo-btn" onClick={() => window.dispatchEvent(new Event('saisie-accueil'))} aria-label="Retour aux dossiers"><img src="/eh-logo.png" alt="Eco Habitat" className="logo" /></button>
+      <button type="button" className="logo-btn" onClick={() => window.dispatchEvent(new Event('saisie-accueil'))} aria-label="Retour aux dossiers"><img src="/eh2-logo.png" alt="Eco Habitat" className="logo" /></button>
       {nav ? <div className="sx-actions">
         <button type="button" className="sx-btn" aria-label="Rechercher un dossier" onClick={() => { nav.aller('dossiers'); window.setTimeout(() => window.dispatchEvent(new Event('saisie-chercher')), 60) }}><Search aria-hidden="true" /><span className="sx-btn-txt">Rechercher</span></button>
         {nav.principe
@@ -596,7 +598,7 @@ export default function SaisiePage() {
       vider()
     }} />}</Shell>
   if (vue === 'dossiers') return <Shell large cloche={cloche} nav={nav}>{annonce && <div className="ld-annonce" role="status"><span>{annonce}</span><button type="button" aria-label="Fermer" onClick={() => setAnnonce('')}>✕</button></div>}{!grandEcran() && <div className="sb-notif"><Notifications token={token} session={session} vapid={config?.vapid ?? ''} simple /></div>}<Recherche token={token} session={session} onOuvrir={ouvrir} /></Shell>
-  if (vue === 'fiche') return <Shell large cloche={cloche} nav={nav}><FicheClient token={token} session={session} id={id} onAutreVoiture={autreVoiture} onOuvrir={(i) => aller('fiche', i)} onRetour={() => (profondeur() > 0 ? history.back() : aller('dossiers'))} /></Shell>
+  if (vue === 'fiche') return <Shell large cloche={cloche} nav={nav}><FicheClient token={token} session={session} id={id} onOuvrir={(i) => aller('fiche', i)} onRetour={() => (profondeur() > 0 ? history.back() : aller('dossiers'))} /></Shell>
 
   if (fait) return (
     <Shell cloche={cloche} nav={nav}>
@@ -791,7 +793,7 @@ function AgendaSaisie({ token, session, onOuvrir, onLeads, onCreer }: { token: s
 }
 
 // ===== Leads des publicités Meta / Google (26/11/2026) =====
-export interface Lead { id: string; contact_prenom: string | null; contact_nom: string | null; telephone: string | null; email: string | null; plaque: string | null; ville: string | null; code_postal: string | null
+export interface Lead { id: string; fiche_estimee?: string | null; contact_prenom: string | null; contact_nom: string | null; telephone: string | null; email: string | null; plaque: string | null; ville: string | null; code_postal: string | null
   source: string | null; campagne: string | null; annonce: string | null; formulaire: string | null; plateforme: string | null; vehicule: string | null; dommage: string | null; notes: string | null
   statut: string; etat?: string; next_callback_at?: string | null; dossier_id?: string | null; call_count: number; last_call_at: string | null; demande_at: string | null; created_at: string
   dossier_etape?: string | null; dossier_numero?: string | null
@@ -915,7 +917,7 @@ function Leads({ token, session, onCreer, onOuvrir }: { token: string; session: 
         {vus.map((x) => {
           const [src, cls] = SOURCE_LEAD(x.source)
           const nom = [x.contact_prenom, x.contact_nom].filter(Boolean).join(' ')
-          const demande = [x.dommage, x.vehicule, [x.code_postal, x.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · ')
+          const demande = [[x.code_postal, x.ville].filter(Boolean).join(' ')].filter(Boolean).join(' · ')
           return (
             <div key={x.id} role="row" className={`ldl-l${onglet === 'a' || (onglet === 'dossiers' && x.dossier_id && onOuvrir) ? ' ld-clic' : ''}${etatDe(x) === 'nouveau' ? ' neuf' : ''}${onglet === 'a' && perdu(x) ? ' ldl-gris' : ''}${onglet === 'a' && prioritaire(x) ? ' ldl-prio' : ''}${onglet === 'a' ? rappelLigne(x) : ''}${onglet === 'dossiers' ? ` ldl-dos e-${etapeValide(x.dossier_etape)}` : ''}`} onClick={(e) => {
               if ((e.target as HTMLElement).closest('a,button,select')) return
@@ -929,7 +931,7 @@ function Leads({ token, session, onCreer, onOuvrir }: { token: string; session: 
               <span className="ldl-tel">{x.telephone ? <a href={`tel:${telCompact(x.telephone)}`} onClick={(e) => { if (appelerRingover(x.telephone, lancerAppel)) e.preventDefault(); if (onglet === 'a') void marquer(x, 'appele') }}>{telFr(x.telephone)}</a> : <span className="ld-manque">pas de numéro</span>}
                 {/* 02/12/2026 : nombre d'appels bien visible (+1 à chaque appui sur Appeler ou sur le numéro) */}
                 <span key={x.call_count} className={`ldl-appels${x.call_count ? '' : ' zero'}`}>{x.call_count ? `📞 ${x.call_count} appel${x.call_count > 1 ? 's' : ''}` : 'Pas encore appelé'}</span></span>
-              <span className="ldl-dem"><span className={`ld-src ${cls}`}>{src}</span>{demande ? <span className="ldl-dem-t">{demande}</span> : null}</span>
+              <span className="ldl-dem"><span className={`ld-src ${cls}`}>{src}</span>{x.fiche_estimee ? <span className={`fiche-est f-${x.fiche_estimee}`} title="Fiche estimée d’après la pub / la data (pas le vrai RFR) : à confirmer à la saisie">≈ {CATEGORIE_COURT[x.fiche_estimee as keyof typeof CATEGORIE_COURT] ?? ''}</span> : null}{demande ? <span className="ldl-dem-t">{demande}</span> : null}</span>
               <span className="ldl-quand" title={new Date(x.demande_at ?? x.created_at).toLocaleString('fr-FR')}>{ilYa(x.demande_at ?? x.created_at)}</span>
               <span className="ldl-etat">
                 {etatDe(x) === 'dossier' ? (x.dossier_etape !== undefined ? <span className={`etape e-${etapeValide(x.dossier_etape)}`}>{nomEtape(x.dossier_etape)}</span> : <span className="ld-etat-sel g-gagne e-dossier">Dossier créé</span>) : <select className={`ld-etat-sel g-${ETAT[etatDe(x)]?.groupe ?? 'traiter'} e-${etatDe(x)}`} value={etatDe(x)} aria-label="Statut du lead" onClick={(e) => e.stopPropagation()} onChange={(e) => { if (e.target.value === 'rappeler') setRappelDe(x); else void marquer(x, 'etat', e.target.value) }}>
@@ -1211,14 +1213,8 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
         {!d && !err && <p className="muted">Chargement…</p>}
         {d && f && <>
           <div className="fiche-titre"><h1>{[d.client_prenom, d.client_nom].filter(Boolean).join(' ') || 'Client'}</h1><div className="fiche-titre-actions">{onAutreVoiture && <button type="button" className="btn secondary autre-voiture" title="Créer un dossier pour une autre plaque, au nom du même client" onClick={() => onAutreVoiture({ prenom: d.client_prenom, nom: d.client_nom, telephone: d.client_telephone, email: d.client_email, adresse: d.client_adresse })}>🚗 Autre voiture</button>}{!d.date_intervention && d.statut !== 'Annulé' && <PriseRdvBouton cle={id} api={cessionSaisie} onAller={() => { const z = document.getElementById('zone-rdv'); z?.scrollIntoView({ behavior: 'smooth', block: 'start' }); z?.classList.add('surbrillance'); window.setTimeout(() => z?.classList.remove('surbrillance'), 3000) }} />}</div></div>
-          <AutresVoitures id={id} tel={d.client_telephone} email={d.client_email} onOuvrir={onOuvrir} />
           <p className="muted small" style={{ margin: 0 }}>Dossier {d.numero} · créé le {dateFr(d.created_at)}</p>
           <div style={{ margin: '6px 0 0' }}><EtapeChip etape={f.etape} /></div>
-          {/* 15/12/2026 : cession pas signée → prévenu AVANT d'appeler le client, avec la phrase à lui dire */}
-          {d.cession_signee === false && !d.date_intervention && <p className="cession-alerte" role="alert">✍️ <b>Cession de créance pas encore signée.</b> Dites au client : <i>« Vous serez recontacté pour signer la cession de créance. »</i> Les créneaux se proposent quand même (bouton « Demander au bureau de la faire signer » dans Rendez-vous).</p>}
-          {/* 16/12/2026 : Vérif BDG décidée au CRM, visible par le téléprospecteur */}
-          <VerifBdgBandeau valeur={(d as { verif_bdg?: 'ok' | 'assure_attente' | 'attente' | 'refuse' | null }).verif_bdg} />
-          {d.alerte_plaque && <p className="alerte-plaque" role="alert">⚠️ <b>Attention, problème sur ce dossier :</b> {d.alerte_plaque} <span className="muted">Rien n’est bloqué : vérifiez l’avis d’impôt et l’attestation.</span></p>}
           <div id="zone-pieces" className="zone">
           <h2>Ses documents</h2>
           <p className="muted small" style={{ margin: '-4px 0 6px' }}>Ce que le client a envoyé dans son lien (ou ajouté par vous). Les photos redemandées sont plus bas.</p>
@@ -1264,7 +1260,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
             </div>
           </div>}
           </div>
-          {demandesVues.length > 0 && <div id="zone-photos" className="zone">
+          {false as boolean && demandesVues.length > 0 && <div id="zone-photos" className="zone">
           <h2>Photos demandées au client</h2>
           <p className="muted small" style={{ margin: '-4px 0 6px' }}>Les nouvelles photos que vous avez redemandées par e-mail et SMS. Mises à jour en direct dès que le client les envoie.</p>
           <div className="saisie-pieces">{demandesVues.map((dm) => {
@@ -1292,10 +1288,8 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           <div id="zone-rdv-bloc" className="zone">
           {/* 15/12/2026 (propriétaire) : le calibrage (oui / non) se renseigne dans le CRM, pas dans la saisie (elle ne peut pas le savoir) */}
           {/* 10/12/2026 : la saisie propose le rendez-vous (souhaits de la cliente → calibreur → technicien) ; la saisie confirme (le CRM peut aussi) */}
-          <div id="zone-rdv" className="zone"><RdvSaisie token={token} session={session} id={id} dossier={d as { id: string; calibrage_reponse?: string | null; date_intervention?: string | null; rdv_moteur_at?: string | null }} /></div>
-          {ligne('Véhicule', [d.marque, d.modele, d.plaque].filter(Boolean).join(' '))}
-          {ligne('Assureur', d.assureur)}
-          {ligne('Rendez-vous', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}
+          {/* 17/12/2026 (Eco Habitat) : la pose se fixe dans le CRM ; la saisie la voit seulement */}
+          {ligne('Pose', d.date_intervention ? `${dateFr(d.date_intervention)}${d.heure_intervention ? ` à ${d.heure_intervention.slice(0, 5)}` : ''}` : null)}
           </div>
         </>}
       </div>
@@ -1324,18 +1318,10 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
         </div>
         <div className="card step-card saisie-infos">
             <div id="zone-vehicule" className="zone">
-            <h2>Véhicule, assurance et intervention</h2>
-            {ligne('Plaque', d.plaque ? <Plate value={d.plaque} /> : <span className="muted">Pas encore renseignée</span>)}
-            {ligne('VIN', d.vin ? <b className="tech-vin">{d.vin}</b> : <span className="muted">Pas encore disponible</span>)}
-            {ligne('Véhicule', [d.marque, d.modele, d.annee].filter(Boolean).join(' ') || null)}
-            {ligne('Assureur', d.assureur)}
-            {ligne('N° de contrat', d.n_contrat)}
-            {ligne('N° de sinistre', d.n_sinistre)}
-            {ligne('Franchise', d.franchise != null ? `${Number(d.franchise).toLocaleString('fr-FR')} €` : null)}
-            {ligne('Dossier Réseau Glace', d.rg_dossier ? `n° ${d.rg_dossier}` : null)}
+            <h2>La pose</h2>
+            {ligne('Pompe à chaleur', (d as { pac_modele?: string | null }).pac_modele ?? null)}
             {ligne('Statut', d.statut)}
-            {ligne('Technicien', f.technicien ? `${f.technicien.nom}${f.technicien.telephone ? ` · ${telFr(f.technicien.telephone)}` : ''}` : d.tech_contact_id ? 'Affecté' : <span className="muted">Pas encore affecté</span>)}
-            {ligne('Calibrage caméra', d.calibrage_reponse === 'oui' ? 'Oui' : d.calibrage_reponse === 'non' ? 'Non' : null)}
+            {ligne('Poseur', f.technicien ? `${f.technicien.nom}${f.technicien.telephone ? ` · ${telFr(f.technicien.telephone)}` : ''}` : d.tech_contact_id ? 'Affecté' : <span className="muted">Pas encore affecté</span>)}
             {d.pose_suspendue_at && ligne('Pose suspendue', `${d.pose_suspendue_raison === 'rupture_piece' ? 'Pièce en rupture' : d.pose_suspendue_raison === 'client_absent' ? 'Client absent' : d.pose_suspendue_raison === 'client_refuse' ? 'Le client refuse' : d.pose_suspendue_raison === 'meteo' ? 'Météo' : 'Autre'}${d.pose_suspendue_note ? ` : ${d.pose_suspendue_note}` : ''}`)}
             {ligne('Client acquis', d.acquis_at ? `oui, posé le ${dateFr(d.acquis_at)}` : null)}
             {ligne('Facturation technicien', d.tech_facturation_at ? `appel à facturation envoyé le ${dateFr(d.tech_facturation_at)}` : null)}
@@ -1344,16 +1330,10 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
             {ligne('Relances sans réponse (NRP)', d.nrp ? String(d.nrp) : null)}
             </div>
         </div>
-        {/* 15/12/2026 (propriétaire) : le sinistre puis l'étape, juste sous « Véhicule, assurance et intervention » */}
+        {/* 17/12/2026 (Eco Habitat) : la qualification CEE remplace « Le sinistre » */}
         <div id="zone-sinistre" className="card step-card zone">
-        <h2>Le sinistre</h2>
-        {!d.lieu_sinistre?.trim() && <p className="saisie-obligatoire" role="alert">⚠️ À compléter absolument : le lieu du sinistre (où cela s’est passé).</p>}
-        {ligne('Date du sinistre', dateFr(d.date_sinistre) || <span className="muted">Pas encore renseigné</span>)}
-        {ligne('Déjà déclaré à l’assurance ?', reponseDeclaration(d.date_declaration, d.created_at) ?? <span className="muted">Pas encore renseigné</span>)}
-        <LieuFiche lieu={d.lieu_sinistre ?? null} enregistrer={async (l, insee) => { await appel({ action: 'lieu', token, session, id, lieu: l, lieu_insee: insee }); setFiche({ ...f, dossier: { ...d, lieu_sinistre: l } }) }} />
-        {ligne('Éléments endommagés', d.elements_endommages?.length ? d.elements_endommages.join(' · ') : <span className="muted">Pas encore renseigné</span>)}
-        <Circonstances obligatoire texte={d.contexte_sinistre} enregistrer={async (t) => { await appel({ action: 'circonstances', token, session, id, texte: t }); setFiche({ ...f, dossier: { ...d, contexte_sinistre: t || null } }) }} />
-        <AvisExpert token={token} session={session} texte={d.contexte_sinistre ?? ''} lieu={d.lieu_sinistre} elements={d.elements_endommages} />
+        <h2>🏠 Qualification CEE</h2>
+        <QualifResume d={d as unknown as Dossier} />
         </div>
         <div id="zone-etape" className="card step-card saisie-etapes zone">
           <h2>Où en est le dossier</h2>
@@ -1364,20 +1344,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
           <p className="muted small" style={{ margin: '6px 0 0' }}>{etapeBusy ? 'Enregistrement…' : ETAPES_BUREAU.find((e) => e.cle === (f.etape ?? 'nouveau'))?.aide}</p>
           {etapeErr && <p className="error" role="alert">{etapeErr}</p>}
         </div>
-        {/* 15/12/2026 (propriétaire) : la question Réseau Glace, à droite sous « Véhicule, assurance et intervention » */}
-        <EnvoiRG token={token} session={session} id={id} f={f} busy={!!etapeBusy} onEnvoye={() => void changerEtape('chez_rg')} />
-        <div id="zone-cadeau" className="card step-card zone">
-          <h2>Cadeau du client</h2>
-          <p className="muted small" style={{ margin: '-4px 0 8px' }}>Une fois l’accord de l’assurance reçu et les documents signés : choisissez le cadeau convenu avec le client.</p>
-          <CadeauChoix actuel={d.cadeau_id ?? null} annonceAt={d.cadeau_annonce_at} suggestion={!!d.acquis_at || (!!d.date_intervention && d.date_intervention.slice(0, 10) < new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date()))}
-            onChoisir={async (c, fait) => { const r = await appel<{ sms?: boolean; email?: boolean }>({ action: 'cadeau', token, session, id, cadeau: c, fait }); setFiche({ ...f, dossier: { ...d, cadeau_id: c, cadeau_annonce_at: c && (r.sms || r.email) ? new Date().toISOString() : d.cadeau_annonce_at } }); return r }}
-            suivi={d.cadeau_id && d.cadeau_annonce_at ? { le: d.cadeau_remis_at ?? null, par: d.cadeau_remis_par,
-              onRegle: async (fait) => { const r = await appel<{ le: string | null }>({ action: 'cadeau_regle', token, session, id, fait }); setFiche({ ...f, dossier: { ...d, cadeau_remis_at: r.le, cadeau_remis_par: fait ? 'Saisie' : null } }) },
-              deposerFacture: (fi) => deposerDocSaisie(token, session, id, 'cadeau', fi) } : undefined} />
-          <MerciSaisie aEnvoyer={!!d.merci_a_envoyer && !d.merci_envoye_at} envoyeLe={d.merci_envoye_at ?? null}
-            envoyer={async () => { const r = await appel<{ merci?: { sms?: boolean; email?: boolean } | null }>({ action: 'merci', token, session, id }); setFiche({ ...f, dossier: { ...d, merci_a_envoyer: false, merci_envoye_at: new Date().toISOString() } }); return r.merci ?? null }} />
-        </div>
-        {f.etape === 'attente_facturation' && <div id="zone-avis" className="card step-card zone">
+        {f.etape === 'termine_paye' && <div id="zone-avis" className="card step-card zone">
           <h2>⭐ Avis Google</h2>
           <p className="muted small" style={{ margin: '-4px 0 8px' }}>Pendant l’appel : « Je vous envoie tout de suite un e-mail pour laisser un avis ». E-mail seulement, pas de SMS.</p>
           <AvisGoogle envoyer={async () => (await appel<{ le: string }>({ action: 'avis', token, session, id })).le} email={d.client_email} />
@@ -1390,8 +1357,7 @@ function FicheClient({ token, session, id, onRetour, onAutreVoiture, onOuvrir }:
 /** Messagerie du dossier avec Eco Habitat (comme WhatsApp) : le bureau lit et répond dans le CRM, onglet Messages. Temps réel. */
 /** 16/12/2026 : coches WhatsApp : 🕓 en cours, ✓ envoyé, ✓✓ reçu par le bureau, ✓✓ bleu vu */
 /** 16/12/2026 (propriétaire) : le client est-il sur son lien en ce moment, et à quelle étape ? (le lien se relit toutes les 15 s) */
-const NOM_ETAPE_LIEN: Record<string, string> = { date: 'Date du sinistre', carte_grise: 'Avis d’impôt', assurance: 'Taxe foncière', photo_gros_plan: 'Photo gros plan de l’impact',
-  photo_interieur: 'Photo du compteur (kilométrage)', photo_plan_large: 'Photo plan large', adresse: 'Adresse', recap: 'Récapitulatif (avant d’envoyer)', done: 'Terminé : dossier envoyé' }
+const NOM_ETAPE_LIEN: Record<string, string> = { avis_impot: 'Avis d’impôt', taxe_fonciere: 'Taxe foncière', identite: 'Carte d’identité', carte_grise: 'Avis d’impôt', assurance: 'Taxe foncière', adresse: 'Adresse des travaux', recap: 'Récapitulatif (avant d’envoyer)', done: 'Terminé : dossier envoyé' }
 function LienEnDirect({ f }: { f: Fiche }) {
   const [, tic] = useState(0)
   useEffect(() => { const t = window.setInterval(() => tic((x) => x + 1), 15_000); return () => window.clearInterval(t) }, [])

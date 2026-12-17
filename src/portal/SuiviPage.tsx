@@ -52,7 +52,7 @@ export default function SuiviPage() {
 
   return (
     <div className="portal">
-      <img src="/eh-logo.png" alt="Eco Habitat" className="logo" />
+      <img src="/eh2-logo.png" alt="Eco Habitat" className="logo" />
       {err && <div className="card"><h1>Suivi indisponible</h1><p className="muted">{err}</p></div>}
       {!s && !err && !gate && <p className="muted" style={{ textAlign: 'center' }}>Chargement…</p>}
       {!s && !err && gate && (

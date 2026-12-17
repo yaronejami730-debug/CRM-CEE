@@ -25,7 +25,7 @@ export default function ResetPassword() {
 
   return (
     <div className="login">
-      <img className="logo-img big" src="/eh-logo-blanc.png" alt="Eco Habitat" />
+      <img className="logo-img big" src="/eh2-logo-blanc.png" alt="Eco Habitat" />
       <form className="card login-card" onSubmit={submit}>
         <h1>Nouveau mot de passe</h1>
         {!tokenHash ? <p className="error" role="alert">Lien incomplet. Redemandez une réinitialisation depuis la page de connexion.</p> : done ? <p className="okmsg" role="status">Mot de passe enregistré. Connexion…</p> : (<>

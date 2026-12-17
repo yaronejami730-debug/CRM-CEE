@@ -120,8 +120,8 @@ export default function DossierList() {
   }, [isStaff, rows])
   const aEnvoyerRG = (d: Dossier) => !!pieces[d.id] && ['nouveau', 'attente_documents', 'attente_verif_rg'].includes(etapeValide(d.etape_bureau))
   const flash = (d: Dossier) => (!pieces[d.id] ? null : aEnvoyerRG(d)
-    ? <span className={`rg-badge crm${pieces[d.id] === 2 ? ' complet' : ''}`} title="Pièces reçues, dossier pas encore envoyé à Réseau Glace">{pieces[d.id] === 2 ? '🟢 Complet · à envoyer à Réseau Glace' : '🟡 Avis d’impôt + attestation · à envoyer à Réseau Glace'}</span>
-    : pieces[d.id] === 2 ? <span className="rg-mini" title="Avis d’impôt, attestation, photos et kilométrage reçus">✓ Complet</span> : null)
+    ? <span className={`rg-badge crm${pieces[d.id] === 2 ? ' complet' : ''}`} title="Documents du client reçus">{pieces[d.id] === 2 ? '🟢 Documents reçus' : '🟡 Une partie des documents reçue'}</span>
+    : pieces[d.id] === 2 ? <span className="rg-mini" title="Avis d’impôt, taxe foncière et carte d’identité reçus">✓ Complet</span> : null)
   const bulle = (d: Dossier) => (nonLus[d.id] ? <span className="chip orange" title="Messages de l’équipe non lus">💬 {nonLus[d.id]}</span> : null)
 
   // Dossiers venus d'un lien d'apporteur d'affaires : le nom du technicien apporteur, lu une fois par fiche
